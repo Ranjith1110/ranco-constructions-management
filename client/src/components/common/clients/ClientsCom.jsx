@@ -137,7 +137,7 @@ const ClientsCom = () => {
                                             <div className="flex items-center gap-3">
                                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--cms-line) bg-(--cms-subtle) text-(--cms-muted)"><FiBriefcase size={15} /></div>
                                                 <div className="flex min-w-0 flex-col">
-                                                    <button type="button" onClick={() => open(c.id)} className="truncate text-left font-bold text-(--cms-ink) hover:text-(--cms-accent)">{c.name}</button>
+                                                    <button type="button" onClick={() => open(c.id)} className="truncate text-left font-bold text-(--cms-ink) hover:text-(--cms-accent-text)">{c.name}</button>
                                                     <span className="truncate text-xs font-medium text-(--cms-muted)">{c.company || '—'}</span>
                                                 </div>
                                             </div>
@@ -162,8 +162,8 @@ const ClientsCom = () => {
                                         <td data-label="Created" className="px-4 py-3 text-[13px] font-medium text-(--cms-ink-2)">{new Date(c.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</td>
                                         <td data-label="" className="px-4 py-3 text-right">
                                             <div className="flex justify-end gap-3">
-                                                <button type="button" onClick={() => open(c.id)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">View <FiArrowRight size={12} /></button>
-                                                {capabilities.addClient && <button type="button" onClick={() => navigate(rolePath(`/clients/${c.id}/edit`))} className="text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">Edit</button>}
+                                                <button type="button" onClick={() => open(c.id)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">View <FiArrowRight size={12} /></button>
+                                                {capabilities.addClient && <button type="button" onClick={() => navigate(rolePath(`/clients/${c.id}/edit`))} className="text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">Edit</button>}
                                                 {capabilities.deleteClient && <button type="button" aria-label={`Delete ${c.name}`} onClick={() => setToDelete(c)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-danger) transition-colors hover:opacity-80"><FiTrash2 size={13} /> Delete</button>}
                                             </div>
                                         </td>

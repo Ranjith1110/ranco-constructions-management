@@ -1,3 +1,4 @@
+import { useTheme } from './themeContext';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiChevronsLeft, FiChevronsRight, FiLogOut, FiMoreHorizontal, FiX } from 'react-icons/fi';
@@ -46,17 +47,20 @@ const readCollapsed = () => {
     }
 };
 
-const Brand = ({ compact = false }) => (
-    <>
-        <img src="/logo.png" alt="" className="cms-sidebar-logo" />
-        {!compact && (
-            <div className="min-w-0">
-                <p className="cms-sidebar-title">Vasantha</p>
-                <p className="cms-sidebar-subtitle">Construction Management</p>
-            </div>
-        )}
-    </>
-);
+const Brand = ({ compact = false }) => {
+    const { brandLogo } = useTheme();
+    return (
+        <>
+            <img src={brandLogo ?? '/logo.png'} alt="" className="cms-sidebar-logo" data-custom={brandLogo ? 'true' : undefined} />
+            {!compact && (
+                <div className="min-w-0">
+                    <p className="cms-sidebar-title">Ranco</p>
+                    <p className="cms-sidebar-subtitle">Construction Management</p>
+                </div>
+            )}
+        </>
+    );
+};
 
 // Collapsed-rail tooltips are fixed-position so the nav can scroll without clipping them.
 const placeTip = (event) => {

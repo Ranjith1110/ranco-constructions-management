@@ -212,10 +212,10 @@ const LeadsCom = () => {
                 </div>
 
                 <div className="cms-panel flex shrink-0 items-center overflow-hidden">
-                    <button type="button" aria-pressed={view === 'board'} onClick={() => changeView('board')} className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-colors ${view === 'board' ? 'bg-(--cms-brand-fill) text-white' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
+                    <button type="button" aria-pressed={view === 'board'} onClick={() => changeView('board')} className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-colors ${view === 'board' ? 'bg-(--cms-brand-fill) text-(--cms-on-brand)' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
                         <FiTrello size={14} /> Board
                     </button>
-                    <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')} className={`flex items-center gap-2 border-l border-(--cms-line) px-4 py-2 text-xs font-semibold transition-colors ${view === 'list' ? 'bg-(--cms-brand-fill) text-white' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
+                    <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')} className={`flex items-center gap-2 border-l border-(--cms-line) px-4 py-2 text-xs font-semibold transition-colors ${view === 'list' ? 'bg-(--cms-brand-fill) text-(--cms-on-brand)' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
                         <FiList size={14} /> List
                     </button>
                 </div>

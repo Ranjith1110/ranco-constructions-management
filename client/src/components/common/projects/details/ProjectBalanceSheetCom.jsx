@@ -64,7 +64,7 @@ const ProjectBalanceSheetCom = ({ project, notify, onOpenTab }) => {
                 <>
                     <p className="text-xs text-(--cms-muted)">Showing {periodNote} · {data.period.timezone}. Contract figures are for the whole project; cash figures are for the selected period.</p>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <StatCard label="Original budget" value={formatINR(c.total_budget)} note={c.approved_variations ? `Revised contract ${formatINR(c.revised_contract)}` : 'No approved variations'} tone="text-(--cms-accent)" />
+                        <StatCard label="Original budget" value={formatINR(c.total_budget)} note={c.approved_variations ? `Revised contract ${formatINR(c.revised_contract)}` : 'No approved variations'} tone="text-(--cms-accent-text)" />
                         <StatCard label="Money in (period)" value={formatINR(c.money_in)} note={`Client receipts to date ${formatINR(c.client_receipts_to_date)}`} tone="text-(--cms-success)" />
                         <StatCard label="Payments released (period)" value={formatINR(c.money_out)} note={`Budget remaining ${formatINR(c.budget_remaining)}`} tone="text-(--cms-danger)" />
                         <StatCard label="Closing cash balance" value={formatINR(c.cash_balance)} note={`Outstanding from client ${formatINR(c.outstanding_from_client)}`} />
@@ -118,7 +118,7 @@ const ProjectBalanceSheetCom = ({ project, notify, onOpenTab }) => {
                                                 <td className="px-4 py-2.5">
                                                     <span className="break-words text-(--cms-ink)">{r.particulars}</span>
                                                     <span className="block text-xs text-(--cms-muted)">
-                                                        {tab && onOpenTab ? <button type="button" className="font-semibold text-(--cms-accent) hover:underline" onClick={() => onOpenTab(tab)}>{sourceLabel}</button> : sourceLabel}
+                                                        {tab && onOpenTab ? <button type="button" className="font-semibold text-(--cms-accent-text) hover:underline" onClick={() => onOpenTab(tab)}>{sourceLabel}</button> : sourceLabel}
                                                         {r.party ? ` · ${r.party}` : ''}{r.reference ? ` · Ref ${r.reference}` : ''}
                                                     </span>
                                                 </td>

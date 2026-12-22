@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import { startDateSql } from '../utils/attendanceEligibility.js';
 import pool from '../config/db.js';
 import * as authModel from '../models/authModel.js';
@@ -47,9 +48,9 @@ async function loadRun(db, id, { lock = false } = {}) {
 export async function prerequisites(user) {
     requireAdmin(user);
     const [staff, salaries, joined] = await Promise.all([
-        pool.query("SELECT COUNT(*)::int AS n FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1)", [INTERNAL_ROLES]),
+        pool.query(`SELECT COUNT(*)::int AS n FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) AND ${worksOnBusinessData()}`, [INTERNAL_ROLES]),
         pool.query("SELECT COUNT(*)::int AS n FROM staff_salary_profiles s JOIN users u ON u.id = s.user_id WHERE u.deleted_at IS NULL AND u.status = 'active'"),
-        pool.query("SELECT COUNT(*)::int AS n FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) AND joining_date IS NOT NULL", [INTERNAL_ROLES]),
+        pool.query(`SELECT COUNT(*)::int AS n FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) AND joining_date IS NOT NULL AND ${worksOnBusinessData()}`, [INTERNAL_ROLES]),
     ]);
     const missing = 'Not available';
     const attn = (await pool.query("SELECT (SELECT COUNT(*)::int FROM staff_attendance_sessions) AS sessions, (cardinality((SELECT weekly_off_days FROM staff_attendance_policy WHERE id = 1)) > 0 OR EXISTS (SELECT 1 FROM staff_holidays)) AS configured")).rows[0];
@@ -78,7 +79,7 @@ export async function listStaff(user) {
            FROM users u LEFT JOIN staff_salary_profiles s ON s.user_id = u.id
            LEFT JOIN (SELECT user_id, SUM(amount) AS advanced FROM staff_advances GROUP BY 1) a ON a.user_id = u.id
            LEFT JOIN (SELECT user_id, SUM(amount) AS recovered FROM staff_advance_recoveries GROUP BY 1) r ON r.user_id = u.id
-          WHERE u.deleted_at IS NULL AND u.role = ANY($1) ORDER BY u.status, u.name`, [INTERNAL_ROLES]);
+          WHERE u.deleted_at IS NULL AND u.role = ANY($1) AND ${worksOnBusinessData('u')} ORDER BY u.status, u.name`, [INTERNAL_ROLES]);
     return { staff: rows };
 }
 
@@ -88,7 +89,7 @@ export async function setSalary(actor, userId, body, ip) {
     const amount = v.money(body.monthly_salary, 'Monthly salary');
     if (!(amount > 0)) throw bad(400, 'Monthly salary must be greater than zero');
     const effective = v.date(body.effective_from ?? v.today(), 'Effective from');
-    const staff = (await pool.query('SELECT id, role, deleted_at FROM users WHERE id = $1', [userId])).rows[0];
+    const staff = (await pool.query(`SELECT id, role, deleted_at FROM users WHERE id = $1 AND ${worksOnBusinessData()}`, [userId])).rows[0];
     if (!staff || staff.deleted_at || !INTERNAL_ROLES.includes(staff.role)) throw bad(404, 'Staff member not found');
     await withTransaction(async (db) => {
         await db.query(
@@ -160,7 +161,7 @@ export async function calculateRun(actor, id, ip) {
         const staff = (await db.query(
             `SELECT u.id, u.name, u.joining_date::text AS joining_date, ${startDateSql('u')}::text AS attendance_start, s.monthly_salary, s.effective_from::text AS effective_from
                FROM users u JOIN staff_salary_profiles s ON s.user_id = u.id
-              WHERE u.deleted_at IS NULL AND u.status = 'active' AND u.role = ANY($1) AND s.effective_from <= $2 AND ${startDateSql('u')} <= $2`, [INTERNAL_ROLES, end])).rows;
+              WHERE u.deleted_at IS NULL AND u.status = 'active' AND u.role = ANY($1) AND ${worksOnBusinessData('u')} AND s.effective_from <= $2 AND ${startDateSql('u')} <= $2`, [INTERNAL_ROLES, end])).rows;
         if (!staff.length) throw bad(409, 'No eligible staff. Enter monthly salaries (Payroll → Staff salaries) for active staff who joined on or before the end of the month, then calculate again.', 'NO_ELIGIBLE_STAFF');
         const keep = staff.map((s) => s.id);
         await db.query('DELETE FROM payroll_lines WHERE run_id = $1 AND NOT (user_id = ANY($2))', [id, keep]);
@@ -316,7 +317,7 @@ export async function createAdvance(actor, body, requestKey, ip) {
     const notes = v.text(body.notes, 'Notes', { max: 500 });
     const k = key(requestKey);
     return withTransaction(async (db) => {
-        const staff = (await db.query('SELECT id, role, status, deleted_at FROM users WHERE id = $1', [userId])).rows[0];
+        const staff = (await db.query(`SELECT id, role, status, deleted_at FROM users WHERE id = $1 AND ${worksOnBusinessData()}`, [userId])).rows[0];
         if (!staff || staff.deleted_at || !INTERNAL_ROLES.includes(staff.role)) throw bad(404, 'Staff member not found');
         if (staff.status !== 'active') throw bad(409, 'Advances can be paid only to active staff', 'INACTIVE_STAFF');
         if (k) {

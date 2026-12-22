@@ -6,7 +6,6 @@ import { HomeRedirect, ProtectedRoute, PublicOnly, RequireSignIn } from '../comp
 
 // Screens shared by several roles (role differences come from the role config)
 import AuditTrailCom from '../components/common/auditTrail/AuditTrailCom';
-import WorkflowCom from '../components/common/workflow/WorkflowCom';
 import AssetsCom from '../components/common/assets/AssetsCom';
 import AttendanceCom from '../components/common/attendance/AttendanceCom';
 import StaffMonitorPage from '../components/common/attendance/monitor/StaffMonitorPage';
@@ -46,12 +45,15 @@ import VendorsCom from '../components/common/vendors/VendorsCom';
 // Role-specific screens
 import AdminSettingsCom from '../components/admin/AdminSettingsCom';
 import AdminAddNewUsersCom from '../components/admin/user/AdminAddNewUsersCom';
-import AdminUserRoleAccessCom from '../components/admin/user/AdminUserRoleAccessCom';
 import AdminUsersCom from '../components/admin/user/AdminUsersCom';
 import ProjectManagerEditProjectCom from '../components/project_manager/project_manager_projects/ProjectManagerEditProjectCom';
 import SiteEngineerDashboardCom from '../components/site_engineer/SiteEngineerDashboardCom';
 import SiteEngineerLeadsCom from '../components/site_engineer/site_engineer_leads/SiteEngineerLeadsCom';
 import VendorBidInvitationsCom from '../components/vendor/vendor_bid_invitations/VendorBidInvitationsCom';
+import AdminFormCom from '../components/superAdmin/AdminFormCom';
+import AdminManagementCom from '../components/superAdmin/AdminManagementCom';
+import ColorPaletteCom from '../components/superAdmin/ColorPaletteCom';
+import RolesMatrixCom from '../components/superAdmin/RolesMatrixCom';
 
 const AppRoutes = () => {
   return (
@@ -62,6 +64,15 @@ const AppRoutes = () => {
 
       {/* Public enquiry form: no sign-in, outside every workspace layout */}
       <Route path="/enquiry" element={<PublicEnquiryCom />} />
+
+      {/* Super Admin Routes */}
+      <Route path="/super-admin" element={<ProtectedRoute workspace="super-admin"><RoleLayout role="super-admin" /></ProtectedRoute>}>
+        <Route index element={<AdminManagementCom />} />
+        <Route path="admins/add" element={<AdminFormCom />} />
+        <Route path="admins/:id/edit" element={<AdminFormCom />} />
+        <Route path="roles-matrix" element={<RolesMatrixCom />} />
+        <Route path="palette" element={<ColorPaletteCom />} />
+      </Route>
 
       {/* Admin Routes */}
       <Route path="/admin" element={<ProtectedRoute workspace="admin"><RoleLayout role="admin" /></ProtectedRoute>}>
@@ -122,9 +133,7 @@ const AppRoutes = () => {
         <Route path="staff-attendance" element={<StaffAttendanceCom />} />
         <Route path="users/add" element={<AdminAddNewUsersCom />} />
         <Route path="users/:id/edit" element={<AdminAddNewUsersCom />} />
-        <Route path="users/role-access" element={<AdminUserRoleAccessCom />} />
         <Route path="audit-trail" element={<AuditTrailCom />} />
-        <Route path="workflow" element={<WorkflowCom />} />
 
         {/* 10. Admin Settings Route */}
         <Route path="company-settings" element={<AdminSettingsCom />} />

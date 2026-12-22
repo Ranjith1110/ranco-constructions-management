@@ -43,7 +43,7 @@ export const ClientInvoicesTab = ({ clientId }) => {
                                 <td className="px-4 py-3 font-bold">{i.invoice_no}</td><td className="px-4 py-3">{i.project_name}</td><td className="px-4 py-3">{formatDate(i.invoice_date)}</td><td className="px-4 py-3">{i.due_date ? formatDate(i.due_date) : '—'}</td>
                                 <td className="px-4 py-3 text-right tabular-nums">{formatINR(i.gross_amount)}</td><td className="px-4 py-3 text-right tabular-nums">{formatINR(i.paid_amount)}</td><td className="px-4 py-3 text-right tabular-nums">{formatINR(i.outstanding_amount)}</td>
                                 <td className="px-4 py-3"><Badge tone={statusOf(i).tone}>{statusOf(i).label}</Badge>{i.overdue && <> <Badge tone="danger">Overdue</Badge></>}</td>
-                                <td className="px-4 py-3 whitespace-nowrap"><button type="button" className="me-2 text-xs font-bold text-(--cms-accent)" onClick={run(() => viewInvoice(i))}>View</button><button type="button" className="text-xs font-bold text-(--cms-accent)" onClick={run(() => downloadInvoice(i))}>PDF</button></td>
+                                <td className="px-4 py-3 whitespace-nowrap"><button type="button" className="me-2 text-xs font-bold text-(--cms-accent-text)" onClick={run(() => viewInvoice(i))}>View</button><button type="button" className="text-xs font-bold text-(--cms-accent-text)" onClick={run(() => downloadInvoice(i))}>PDF</button></td>
                             </tr>
                         ))}</tbody>
                     </table>

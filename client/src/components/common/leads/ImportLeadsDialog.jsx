@@ -60,8 +60,8 @@ const ImportLeadsDialog = ({ onClose, onImported }) => {
                     {!result && (
                         <>
                             <input ref={input} type="file" accept=".csv,text/csv" className="sr-only" onChange={choose} aria-label="CSV file" />
-                            <button type="button" onClick={() => input.current?.click()} disabled={busy} className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary bg-(--cms-selection) py-8 transition-colors hover:bg-blue-50 dark:border-(--cms-accent)/50 dark:hover:bg-blue-500/20">
-                                <FiFileText size={24} className="text-(--cms-accent)" />
+                            <button type="button" onClick={() => input.current?.click()} disabled={busy} className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary bg-(--cms-selection) py-8 transition-colors hover:bg-(--cms-selection) dark:border-(--cms-accent)/50 dark:hover:bg-(--cms-selection)0/20">
+                                <FiFileText size={24} className="text-(--cms-accent-text)" />
                                 <span className="text-[14px] font-bold text-(--cms-ink)">{file ? file.name : 'Choose a CSV file'}</span>
                                 <span className="text-xs font-medium text-(--cms-muted)">Columns: Name, Phone, Email, Company, Location, Project Type, Budget, Source, Priority, Requirement</span>
                             </button>

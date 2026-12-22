@@ -22,7 +22,7 @@ describe('login (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
     const user = await createUser({ role: 'accountant' });
     const res = await login({ email: ` ${user.email.toUpperCase()} `, password: user.password });
     assert.equal(res.status, 200);
-    assert.deepEqual(Object.keys(res.body.user).sort(), ['email', 'id', 'must_change_password', 'name', 'phone', 'role', 'status']);
+    assert.deepEqual(Object.keys(res.body.user).sort(), ['business_access', 'company_name', 'email', 'id', 'must_change_password', 'name', 'phone', 'role', 'status']);
     assert.equal(res.body.user.role, 'accountant');
     assert.ok(res.body.csrfToken);
     const cookie = res.headers['set-cookie'].find((line) => line.startsWith('cms_session='));

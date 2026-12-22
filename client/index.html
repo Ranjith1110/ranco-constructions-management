@@ -4,7 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png+xml" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vasantha | Construction Management</title>
+    <title>Ranco Construction Management</title>
+      <script>
+      // Apply the saved theme before first paint (same key and rule as ThemeProvider) to avoid a white flash in dark mode.
+      try {
+        if (localStorage.getItem('cms-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+          document.documentElement.style.backgroundColor = '#101715';
+        }
+        // The cached colour palette, so published colours are there from the first paint.
+        var palette = JSON.parse(localStorage.getItem('cms-palette') || 'null');
+        if (palette && typeof palette.css === 'string') {
+          var style = document.createElement('style');
+          style.id = 'cms-palette';
+          style.textContent = palette.css;
+          document.head.appendChild(style);
+        }
+      } catch (e) { /* storage unavailable: default theme */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>

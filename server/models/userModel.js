@@ -1,3 +1,4 @@
+import { companyOf } from '../utils/companyScope.js';
 import { ROLES } from '../config/roles.js';
 
 // User queries for authentication and the Admin user-management API. password_hash only ever leaves this file
@@ -5,7 +6,8 @@ import { ROLES } from '../config/roles.js';
 
 const COLUMNS = `u.id, u.name, u.email, u.phone, u.role, u.status, u.designation, u.department, u.employee_id,
     to_char(u.joining_date, 'YYYY-MM-DD') AS joining_date, u.must_change_password, u.last_login_at, u.password_changed_at,
-    u.created_by, u.updated_by, u.created_at, u.updated_at, u.version`;
+    u.created_by, u.updated_by, u.created_at, u.updated_at, u.version,
+    ${companyOf('u')} AS company_id, (SELECT name FROM companies WHERE id = ${companyOf('u')}) AS company_name`;
 
 export const SORT_COLUMNS = Object.freeze({
     name: 'lower(u.name)',
@@ -41,8 +43,8 @@ export async function getUserByEmail(db, email) {
     return rows[0] ?? null;
 }
 
-export async function listUsers(db, { search, role, status, sort, order, page, limit }) {
-    const where = ['u.deleted_at IS NULL'];
+export async function listUsers(db, { search, role, status, companyId, sort, order, page, limit }) {
+    const where = ['u.deleted_at IS NULL', "u.role <> 'super_admin'"];
     const params = [];
     if (search) {
         params.push(`%${escapeLike(search)}%`);
@@ -50,6 +52,7 @@ export async function listUsers(db, { search, role, status, sort, order, page, l
             OR u.employee_id ILIKE $${params.length} OR u.designation ILIKE $${params.length} OR u.department ILIKE $${params.length})`);
     }
     if (role) { params.push(role); where.push(`u.role = $${params.length}`); }
+    if (companyId) { params.push(companyId); where.push(`${companyOf('u')} = $${params.length}`); }
     if (status) { params.push(status); where.push(`u.status = $${params.length}`); }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const direction = order === 'asc' ? 'ASC' : 'DESC';
@@ -64,8 +67,8 @@ export async function listUsers(db, { search, role, status, sort, order, page, l
     return { rows, total };
 }
 
-export async function statistics(db) {
-    const { rows } = await db.query('SELECT role, status, count(*)::int AS n FROM users WHERE deleted_at IS NULL GROUP BY role, status');
+export async function statistics(db, companyId) {
+    const { rows } = await db.query(`SELECT role, status, count(*)::int AS n FROM users WHERE deleted_at IS NULL AND role <> 'super_admin' AND ${companyOf()} = $1 GROUP BY role, status`, [companyId]);
     const result = { total: 0, active: 0, inactive: 0, by_role: Object.fromEntries(ROLES.map((role) => [role, 0])) };
     for (const { role, status, n } of rows) {
         result.total += n;
@@ -79,10 +82,10 @@ export async function statistics(db) {
 export async function insertUser(db, v) {
     const { rows } = await db.query(
         `INSERT INTO users (name, email, password_hash, role, phone, status, designation, department, employee_id, joining_date,
-                            must_change_password, password_changed_at, created_by, updated_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, clock_timestamp(), $12, $12)
+                            must_change_password, password_changed_at, created_by, updated_by, company_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, clock_timestamp(), $12, $12, $13)
          RETURNING id`,
-        [v.name, v.email, v.passwordHash, v.role, v.phone, v.status, v.designation, v.department, v.employeeId, v.joiningDate, v.mustChangePassword, v.createdBy]
+        [v.name, v.email, v.passwordHash, v.role, v.phone, v.status, v.designation, v.department, v.employeeId, v.joiningDate, v.mustChangePassword, v.createdBy, v.companyId]
     );
     return getUser(db, rows[0].id);
 }
@@ -93,8 +96,8 @@ export async function lockActiveAdmins(db) {
     return rows.map((row) => row.id);
 }
 
-export async function countActiveAdmins(db) {
-    const { rows } = await db.query("SELECT count(*)::int AS n FROM users WHERE role = 'admin' AND status = 'active' AND deleted_at IS NULL");
+export async function countActiveAdmins(db, companyId) {
+    const { rows } = await db.query(`SELECT count(*)::int AS n FROM users WHERE role = 'admin' AND status = 'active' AND deleted_at IS NULL AND ${companyOf()} = $1`, [companyId]);
     return rows[0].n;
 }
 

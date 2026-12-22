@@ -3,9 +3,9 @@ import { FiAlignLeft, FiMail, FiMapPin, FiMessageCircle, FiPhone, FiUsers } from
 // Frontend view of the server's vocabulary (server/utils/leadConstants.js is the authority; ids must match).
 
 export const STAGES = [
-    { id: 'new', label: 'New', dot: 'bg-blue-500' },
-    { id: 'contacted', label: 'Contacted', dot: 'bg-slate-400' },
-    { id: 'qualified', label: 'Qualified', dot: 'bg-indigo-500' },
+    { id: 'new', label: 'New', dot: 'bg-(--cms-brand)' },
+    { id: 'contacted', label: 'Contacted', dot: 'bg-(--cms-muted)' },
+    { id: 'qualified', label: 'Qualified', dot: 'bg-(--cms-paid)' },
     { id: 'site_visit', label: 'Site Visit', dot: 'bg-amber-500' },
     { id: 'proposal_sent', label: 'Proposal Sent', dot: 'bg-orange-500' },
     { id: 'negotiation', label: 'Negotiation', dot: 'bg-fuchsia-500' },

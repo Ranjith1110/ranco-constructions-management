@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import pool from '../config/db.js';
 import * as authModel from '../models/authModel.js';
 import * as model from '../models/assetModel.js';
@@ -160,7 +161,7 @@ export async function deploy(actor, assetId, body, ip) {
         const meter = body.initial_meter === undefined || body.initial_meter === '' ? Number(asset.hour_meter) : optNum(body.initial_meter, 'Initial meter', { integerTenths: true });
         if (meter < Number(asset.hour_meter)) throw bad(422, `The initial meter cannot be below the asset's latest reading (${Number(asset.hour_meter)})`, 'METER_REDUCTION');
         if (responsible) {
-            const u = await db.query("SELECT id FROM users WHERE id = $1 AND deleted_at IS NULL AND role IN ('admin', 'project_manager', 'site_engineer')", [responsible]);
+            const u = await db.query(`SELECT id FROM users WHERE id = $1 AND deleted_at IS NULL AND role IN ('admin', 'project_manager', 'site_engineer') AND ${worksOnBusinessData()}`, [responsible]);
             if (!u.rows[0]) throw bad(400, 'Choose a valid responsible user');
         }
         // Rental terms are snapshotted: later edits to the asset never change the cost of past deployments.

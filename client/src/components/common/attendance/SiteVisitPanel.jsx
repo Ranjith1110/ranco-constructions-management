@@ -5,7 +5,7 @@ import { messageOf, useResource } from '../projects/projectHooks';
 import { attendanceApi } from './attendanceApi';
 import { REQUEST_TONE, longDate, newKey } from './attendanceFormat';
 
-const inputClasses = 'w-full rounded-lg border border-(--cms-line) bg-white px-3 py-2.5 text-[13px] font-medium text-(--cms-ink-2) shadow-sm outline-none transition-all duration-200 hover:border-(--cms-line-strong) focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60 dark:bg-(--cms-sunken) dark:placeholder:text-(--cms-muted) dark:focus:border-primary';
+const inputClasses = 'w-full rounded-lg border border-(--cms-line) bg-white px-3 py-2.5 text-[13px] font-medium text-(--cms-ink-2) shadow-sm outline-none transition-all duration-200 hover:border-(--cms-line-strong) focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-(--cms-subtle) disabled:opacity-60 dark:bg-(--cms-sunken) dark:placeholder:text-(--cms-muted) dark:focus:border-primary';
 
 /**
  * "Request a site visit" (the approved inline form). The form has one text box for the site and the reason; the request API
@@ -46,7 +46,7 @@ export const SiteVisitForm = ({ onSaved }) => {
             </div>
             <div className="mt-3 flex items-center justify-between gap-3">
                 <div>{sent && <span role="status" className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-success)"><FiCheckCircle size={14} aria-hidden="true" /> Site visit request sent</span>}</div>
-                <button type="submit" disabled={busy} className="rounded-lg bg-(--cms-brand-fill) px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-(--cms-brand-hover) disabled:opacity-60">{busy ? 'Sending…' : 'Send Request'}</button>
+                <button type="submit" disabled={busy} className="rounded-lg bg-(--cms-brand-fill) px-5 py-2.5 text-xs font-semibold text-(--cms-on-brand) transition-colors hover:bg-(--cms-brand-hover) disabled:opacity-60">{busy ? 'Sending…' : 'Send Request'}</button>
             </div>
             <FormError message={error} />
         </form>

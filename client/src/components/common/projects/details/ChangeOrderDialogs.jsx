@@ -112,7 +112,7 @@ export const ChangeOrderFormDialog = ({ projectId, phases, editing, onClose, onS
                                     <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((cur) => cur.filter((x) => x !== f))} className="text-(--cms-muted) hover:text-(--cms-danger)"><FiX size={12} /></button>
                                 </span>
                             ))}
-                            <button type="button" onClick={() => picker.current?.click()} className="flex h-8 items-center gap-1.5 rounded-md border border-dashed border-(--cms-line-strong) px-3 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent)"><FiUploadCloud size={14} /> Add files</button>
+                            <button type="button" onClick={() => picker.current?.click()} className="flex h-8 items-center gap-1.5 rounded-md border border-dashed border-(--cms-line-strong) px-3 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text)"><FiUploadCloud size={14} /> Add files</button>
                         </div>
                         <input ref={picker} type="file" name="files" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" className="hidden" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
                         {errors.files && <p role="alert" className="text-[12.5px] text-(--cms-danger)">{errors.files}</p>}

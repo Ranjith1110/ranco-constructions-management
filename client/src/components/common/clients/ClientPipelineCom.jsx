@@ -56,8 +56,8 @@ const ClientPipelineCom = () => {
                 <div role="group" aria-label="Filter by lead stage" className="custom-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
                     {[{ id: '', label: 'All stages', count: counts ? data.total_leads : null }, ...PIPELINE_STAGES.map((s) => ({ ...s, count: counts?.[s.id] ?? null }))].map((s) => (
                         <button key={s.id || 'all'} type="button" aria-pressed={stage === s.id} onClick={() => { setStage(s.id); setPage(1); }}
-                            className={`flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${stage === s.id ? 'border-primary bg-primary text-white' : 'border-(--cms-line) bg-(--cms-surface) text-(--cms-ink-2) hover:bg-(--cms-hover)'}`}>
-                            {s.label}<span className={`tabular-nums ${stage === s.id ? 'text-white/80' : 'text-(--cms-muted)'}`}>{s.count ?? '—'}</span>
+                            className={`flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${stage === s.id ? 'border-primary bg-primary text-(--cms-on-primary)' : 'border-(--cms-line) bg-(--cms-surface) text-(--cms-ink-2) hover:bg-(--cms-hover)'}`}>
+                            {s.label}<span className={`tabular-nums ${stage === s.id ? 'text-(--cms-on-primary)/80' : 'text-(--cms-muted)'}`}>{s.count ?? '—'}</span>
                         </button>
                     ))}
                 </div>
@@ -82,7 +82,7 @@ const ClientPipelineCom = () => {
                                     return (
                                         <tr key={r.lead_id} className="transition-colors duration-200 hover:bg-(--cms-subtle)">
                                             <td data-label="Customer" className="px-4 py-3">
-                                                <button type="button" onClick={() => navigate(rolePath(`/leads/${r.lead_id}`))} className="block max-w-56 truncate text-left font-bold text-(--cms-ink) hover:text-(--cms-accent)" title={r.name}>{r.name}</button>
+                                                <button type="button" onClick={() => navigate(rolePath(`/leads/${r.lead_id}`))} className="block max-w-56 truncate text-left font-bold text-(--cms-ink) hover:text-(--cms-accent-text)" title={r.name}>{r.name}</button>
                                                 <span className="block max-w-56 truncate text-xs font-medium text-(--cms-muted)">{r.company || '—'}</span>
                                             </td>
                                             <td data-label="Contact" className="px-4 py-3">
@@ -102,8 +102,8 @@ const ClientPipelineCom = () => {
                                             <td data-label="Created" className="px-4 py-3 text-[13px] font-medium text-(--cms-ink-2)">{dateText(r.created_at)}</td>
                                             <td data-label="" className="px-4 py-3 text-right">
                                                 <div className="flex justify-end gap-3">
-                                                    <button type="button" onClick={() => navigate(rolePath(`/leads/${r.lead_id}`))} className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">View lead <FiArrowRight size={12} /></button>
-                                                    {r.client_id && !r.client_deleted && <button type="button" onClick={() => navigate(rolePath(`/clients/${r.client_id}`))} className="text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">View client</button>}
+                                                    <button type="button" onClick={() => navigate(rolePath(`/leads/${r.lead_id}`))} className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">View lead <FiArrowRight size={12} /></button>
+                                                    {r.client_id && !r.client_deleted && <button type="button" onClick={() => navigate(rolePath(`/clients/${r.client_id}`))} className="text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">View client</button>}
                                                 </div>
                                             </td>
                                         </tr>

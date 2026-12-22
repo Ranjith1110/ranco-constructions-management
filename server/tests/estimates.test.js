@@ -333,7 +333,7 @@ describe('estimates and BOQ (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () =
     const copy = (await api('post', `/estimates/templates/${tid}/copy`, ctx.pm)).body.template;
     assert.match(copy.name, /\(copy\)$/);
     const exp = (await api('get', `/estimates/templates/${copy.id}/export`, ctx.pm)).body;
-    assert.equal(exp.format, 'vasantha-boq-template');
+    assert.equal(exp.format, 'ranco-boq-template');
     assert.equal((await api('post', '/estimates/templates/import', ctx.pm, exp)).status, 409); // same name
     assert.equal((await api('post', '/estimates/templates/import', ctx.pm, { ...exp, name: `${TEST_PREFIX} Imported ${uid()}` })).status, 201);
     assert.equal((await api('post', '/estimates/templates/import', ctx.pm, { name: 'x', data: {} })).status, 400);

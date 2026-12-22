@@ -7,7 +7,7 @@ import { EVENT_TYPES, LEAD_SOURCES, LEAD_STAGES, STAGE_LABELS } from '../utils/l
 import { withTransaction } from '../utils/transaction.js';
 import { FIELD_PARSERS } from './leadService.js';
 
-// CSV import / export for Lead Management. This is Vasantha's own design (the reference app's Import and Export buttons were never
+// CSV import / export for Lead Management. This is Ranco's own design (the reference app's Import and Export buttons were never
 // opened during the analysis): a documented column set, a dry-run preview, row-level validation, duplicates SKIPPED (never
 // overwritten), and spreadsheet-formula-safe output.
 

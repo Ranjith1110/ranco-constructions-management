@@ -7,7 +7,7 @@ import { statusOf } from './financeFormat';
 import { downloadInvoice, printInvoice, shareWhatsapp } from './invoiceActions';
 
 const STATUS_FILTERS = [['', 'All statuses'], ['draft', 'Draft'], ['unpaid', 'Unpaid'], ['partially_paid', 'Partially Paid'], ['paid', 'Paid'], ['overdue', 'Overdue'], ['cancelled', 'Cancelled']];
-const act = 'grid h-8 w-8 place-items-center rounded-md text-(--cms-muted) hover:bg-(--cms-hover) hover:text-(--cms-accent) disabled:opacity-40';
+const act = 'grid h-8 w-8 place-items-center rounded-md text-(--cms-muted) hover:bg-(--cms-hover) hover:text-(--cms-accent-text) disabled:opacity-40';
 
 /** Invoices & Payments list: search, status / date filters, and per-invoice actions that follow the invoice status and the user's role. */
 const InvoicesPanel = ({ invoices, summary, canPay, onView, onPay, onNew, onEmail, notify }) => {
@@ -45,7 +45,7 @@ const InvoicesPanel = ({ invoices, summary, canPay, onView, onPay, onNew, onEmai
                             <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <button type="button" onClick={() => onView(i)} className="text-[15px] font-bold text-(--cms-accent) hover:underline">{i.invoice_no ?? 'Draft'}</button>
+                                        <button type="button" onClick={() => onView(i)} className="text-[15px] font-bold text-(--cms-accent-text) hover:underline">{i.invoice_no ?? 'Draft'}</button>
                                         <Badge tone={statusOf(i).tone}>{statusOf(i).label}</Badge>
                                         {i.overdue && <Badge tone="danger">Overdue</Badge>}
                                         {i.tax_treatment === 'gst' && <Badge tone="info">GST {i.gst_rate}%</Badge>}

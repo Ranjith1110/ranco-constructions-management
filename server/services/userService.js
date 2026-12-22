@@ -1,9 +1,10 @@
 import pool from '../config/db.js';
-import { ROLES } from '../config/roles.js';
+import { ROLES, SUPER_ADMIN_ROLE } from '../config/roles.js';
 import * as authModel from '../models/authModel.js';
 import * as userModel from '../models/userModel.js';
 import { isDateString } from '../middleware/validateMiddleware.js';
 import { HttpError } from '../utils/httpError.js';
+import { findCompany } from './brandingService.js';
 import { generateTemporaryPassword, hashPassword, passwordProblem } from '../utils/passwords.js';
 import { withTransaction } from '../utils/transaction.js';
 
@@ -39,8 +40,13 @@ const parsePhone = (value) => {
     if (phone && (!PHONE.test(phone) || phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15)) throw new HttpError(400, 'Phone must have 7 to 15 digits');
     return phone;
 };
+// Roles the ordinary user API may hand out. Administrator accounts come only from the Super Admin's admin management, and
+// Super Admin accounts only from the terminal.
+const STAFF_ASSIGNABLE = ROLES.filter((r) => r !== 'admin');
+const adminManaged = () => new HttpError(403, 'Administrator accounts are managed by the Super Admin', 'ADMIN_MANAGED');
 const parseRole = (value) => {
-    if (!ROLES.includes(value)) throw new HttpError(400, `Role must be one of: ${ROLES.join(', ')}`);
+    if (value === 'admin' || value === SUPER_ADMIN_ROLE) throw adminManaged();
+    if (!STAFF_ASSIGNABLE.includes(value)) throw new HttpError(400, `Role must be one of: ${STAFF_ASSIGNABLE.join(', ')}`);
     return value;
 };
 const parseStatus = (value) => {
@@ -79,36 +85,56 @@ const conflict = (error) => {
 const notFound = () => new HttpError(404, 'User not found');
 const meta = (ip) => ({ ip });
 
+// `scope` says which accounts the calling API may touch: 'staff' is the administrator's /users API, 'admins' is the Super
+// Admin's admin management. Neither can ever reach a Super Admin account.
+function assertScope(target, actor, scope, { selfAllowed = false } = {}) {
+    if (!target || target.role === SUPER_ADMIN_ROLE || (scope === 'admins' && target.role !== 'admin')) throw notFound();
+    // An administrator sees and manages only their own company's accounts.
+    if (scope === 'staff' && target.company_id !== actor.companyId) throw notFound();
+    if (scope === 'staff' && target.role === 'admin' && !(selfAllowed && target.id === actor.id)) throw adminManaged();
+}
+
 export async function list(query) {
     const { rows, total } = await userModel.listUsers(pool, query);
     return { users: rows, pagination: { page: query.page, limit: query.limit, total, pages: Math.max(1, Math.ceil(total / query.limit)) } };
 }
 
-export const statistics = () => userModel.statistics(pool);
+export const statistics = (actor) => userModel.statistics(pool, actor.companyId);
 
-export async function get(id) {
+// The company a Super Admin assigns. It must exist and be active.
+async function assignableCompany(value) {
+    if (value === undefined || value === null || value === '') throw new HttpError(400, 'Choose a company');
+    const company = await findCompany(pool, value);
+    if (company.status !== 'active') throw new HttpError(409, 'This company is inactive');
+    return company.id;
+}
+
+export async function get(id, actor, scope = 'staff') {
     const user = await userModel.getUser(pool, id);
-    if (!user) throw notFound();
+    if (!user || user.role === SUPER_ADMIN_ROLE || (scope === 'admins' && user.role !== 'admin') || (scope === 'staff' && user.company_id !== actor.companyId)) throw notFound();
     return { user };
 }
 
-export async function create(body, actor, context) {
+export async function create(body, actor, context, scope = 'staff') {
     const values = {};
     for (const [field, parse] of Object.entries(PROFILE_PARSERS)) values[field] = parse(body?.[field]);
-    const role = parseRole(body?.role);
+    // Admin management never reads a role from the request: it always creates an admin who must change the password.
+    const role = scope === 'admins' ? 'admin' : parseRole(body?.role);
     const status = body?.status === undefined ? 'active' : parseStatus(body.status);
-    const mustChangePassword = parseBoolean(body?.must_change_password, true);
+    const mustChangePassword = scope === 'admins' ? true : parseBoolean(body?.must_change_password, true);
     const problem = passwordProblem(body?.password, { email: values.email, name: values.name });
     if (problem) throw new HttpError(400, problem);
 
+    // Never taken from an ordinary user's request: new staff join the creating administrator's own company.
+    const companyId = scope === 'admins' ? await assignableCompany(body?.company_id) : actor.companyId;
     const passwordHash = await hashPassword(body.password);
     try {
         return await withTransaction(async (client) => {
             const user = await userModel.insertUser(client, {
                 name: values.name, email: values.email, passwordHash, role, phone: values.phone, status, designation: values.designation,
-                department: values.department, employeeId: values.employee_id, joiningDate: values.joining_date, mustChangePassword, createdBy: actor.id,
+                department: values.department, employeeId: values.employee_id, joiningDate: values.joining_date, mustChangePassword, createdBy: actor.id, companyId,
             });
-            await authModel.recordAudit(client, { event: 'user_created', actorId: actor.id, targetId: user.id, detail: { role, status }, ...meta(context.ip) });
+            await authModel.recordAudit(client, { event: 'user_created', actorId: actor.id, targetId: user.id, detail: { role, status, company_id: companyId }, ...meta(context.ip) });
             return { user };
         });
     } catch (error) {
@@ -116,24 +142,27 @@ export async function create(body, actor, context) {
     }
 }
 
-export async function update(id, body, actor, context) {
+export async function update(id, body, actor, context, scope = 'staff') {
     const changes = {};
     for (const [field, parse] of Object.entries(PROFILE_PARSERS)) {
         if (body?.[field] !== undefined) changes[field] = parse(body[field]);
     }
-    if (!Object.keys(changes).length) throw new HttpError(400, 'Nothing to update');
+    // Only the Super Admin can move an administrator to another company; the ordinary user API never reads this.
+    const company = scope === 'admins' && body?.company_id !== undefined ? await assignableCompany(body.company_id) : null;
+    if (!Object.keys(changes).length && !company) throw new HttpError(400, 'Nothing to update');
     const expected = body?.version;
     if (expected !== undefined && !Number.isInteger(expected)) throw new HttpError(400, 'Version must be a whole number');
 
     try {
         return await withTransaction(async (client) => {
             const current = await userModel.getUser(client, id, { lock: true });
-            if (!current) throw notFound();
+            assertScope(current, actor, scope, { selfAllowed: true });
             if (expected !== undefined && expected !== current.version) {
                 throw new HttpError(409, 'This user was changed by someone else. Reload and try again.', 'STALE_USER');
             }
             const diff = {};
             for (const [field, value] of Object.entries(changes)) if ((current[field] ?? null) !== value) diff[field] = [current[field] ?? null, value];
+            if (company && company !== current.company_id) diff.company_id = [current.company_id, company];
             if (!Object.keys(diff).length) return { user: current, changed: false };
 
             const fields = Object.keys(diff);
@@ -143,6 +172,8 @@ export async function update(id, body, actor, context) {
                 [...fields.map((field) => diff[field][1]), actor.id, id]
             );
             await authModel.recordAudit(client, { event: 'user_updated', actorId: actor.id, targetId: id, detail: { fields }, before: Object.fromEntries(fields.map((f) => [f, diff[f][0]])), after: Object.fromEntries(fields.map((f) => [f, diff[f][1]])), ...meta(context.ip) });
+            // A new company means different branding and data access, so the old sessions end.
+            if (diff.company_id) await authModel.revokeUserSessions(client, id, 'company_changed');
             return { user: await userModel.getUser(client, id), changed: true };
         });
     } catch (error) {
@@ -156,19 +187,19 @@ async function protectLastAdmin(client, actor, target, becomesNonAdminOrInactive
     // The acting admin may have been deactivated or demoted while this request waited for the lock.
     const me = await userModel.getUser(client, actor.id);
     if (!me || me.status !== 'active' || me.role !== 'admin') throw new HttpError(403, 'Access denied for this role');
-    if (becomesNonAdminOrInactive && target.role === 'admin' && target.status === 'active' && (await userModel.countActiveAdmins(client)) <= 1) {
+    if (becomesNonAdminOrInactive && target.role === 'admin' && target.status === 'active' && (await userModel.countActiveAdmins(client, target.company_id)) <= 1) {
         throw new HttpError(409, `The last active administrator can not be ${action}`, 'LAST_ADMIN');
     }
 }
 
-export async function changeStatus(id, body, actor, context) {
+export async function changeStatus(id, body, actor, context, scope = 'staff') {
     const status = parseStatus(body?.status);
     if (id === actor.id) throw new HttpError(409, 'You can not change your own account status', 'SELF_CHANGE');
     return withTransaction(async (client) => {
         await userModel.lockActiveAdmins(client);
         const target = await userModel.getUser(client, id, { lock: true });
-        if (!target) throw notFound();
-        await protectLastAdmin(client, actor, target, status === 'inactive');
+        assertScope(target, actor, scope);
+        if (scope === 'staff') await protectLastAdmin(client, actor, target, status === 'inactive');
         if (target.status === status) return { user: target, changed: false };
 
         await client.query('UPDATE users SET status = $1, updated_by = $2, updated_at = clock_timestamp(), version = version + 1 WHERE id = $3', [status, actor.id, id]);
@@ -185,7 +216,7 @@ export async function changeRole(id, body, actor, context) {
     return withTransaction(async (client) => {
         await userModel.lockActiveAdmins(client);
         const target = await userModel.getUser(client, id, { lock: true });
-        if (!target) throw notFound();
+        assertScope(target, actor, 'staff');
         await protectLastAdmin(client, actor, target, role !== 'admin');
         if (target.role === role) return { user: target, changed: false };
 
@@ -197,12 +228,14 @@ export async function changeRole(id, body, actor, context) {
     });
 }
 
-export async function resetPassword(id, body, actor, context) {
+export async function resetPassword(id, body, actor, context, scope = 'staff') {
     if (id === actor.id) throw new HttpError(409, 'Use Change Password for your own account', 'SELF_CHANGE');
     return withTransaction(async (client) => {
         const target = await userModel.getUser(client, id, { lock: true });
-        if (!target) throw notFound();
+        assertScope(target, actor, scope);
         const supplied = body?.password;
+        // Admin management never sends a password back, so the Super Admin has to choose it.
+        if (scope === 'admins' && !supplied) throw new HttpError(400, 'Enter a temporary password');
         const password = supplied === undefined || supplied === null || supplied === '' ? generateTemporaryPassword() : supplied;
         const problem = passwordProblem(password, { email: target.email, name: target.name });
         if (problem) throw new HttpError(400, problem);
@@ -215,7 +248,7 @@ export async function resetPassword(id, body, actor, context) {
         const ended = await authModel.revokeUserSessions(client, id, 'password_reset');
         await authModel.recordAudit(client, { event: 'password_reset', actorId: actor.id, targetId: id, detail: { sessions_ended: ended }, ...meta(context.ip) });
         // The temporary password is shown to the administrator once, in this response only. It is never stored in clear text or logged.
-        return { user: await userModel.getUser(client, id), temporary_password: password };
+        return { user: await userModel.getUser(client, id), ...(scope === 'staff' ? { temporary_password: password } : {}) };
     });
 }
 
@@ -226,7 +259,7 @@ export async function remove(id, actor, context) {
     return withTransaction(async (client) => {
         await userModel.lockActiveAdmins(client);
         const target = await userModel.getUser(client, id, { lock: true });
-        if (!target) throw notFound(); // also what a repeated delete of the same user gets
+        assertScope(target, actor, 'staff'); // a repeated delete of the same user gets "not found" here
         await protectLastAdmin(client, actor, target, true, 'deleted');
 
         await client.query(

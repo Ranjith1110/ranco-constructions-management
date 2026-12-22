@@ -28,7 +28,7 @@ const LeadCard = ({ lead, busy, onMove, onDragStart }) => {
             <div className="mb-2 flex items-start justify-between gap-2">
                 <div className="min-w-0">
                     <h3 className="truncate text-sm font-bold text-(--cms-ink)">
-                        <Link to={rolePath(`/leads/${lead.id}`)} onClick={(e) => e.stopPropagation()} className="hover:text-(--cms-accent)">{lead.name}</Link>
+                        <Link to={rolePath(`/leads/${lead.id}`)} onClick={(e) => e.stopPropagation()} className="hover:text-(--cms-accent-text)">{lead.name}</Link>
                     </h3>
                     {detail && <p className="mt-0.5 truncate text-xs font-medium text-(--cms-muted)">{detail}</p>}
                 </div>

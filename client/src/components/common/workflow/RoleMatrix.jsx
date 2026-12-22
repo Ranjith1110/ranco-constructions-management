@@ -7,7 +7,7 @@ import { useDebounced } from '../leads/leadHooks';
 
 const field = 'cms-panel appearance-none px-3 py-2 text-[13px] font-medium text-(--cms-ink-2) outline-none focus:border-primary';
 
-const RoleMatrix = ({ roles, modules, focusRole }) => {
+const RoleMatrix = ({ roles, modules, focusRole, companyId }) => {
     const [search, setSearch] = useState('');
     const [module, setModule] = useState('');
     const [role, setRole] = useState('');
@@ -23,12 +23,12 @@ const RoleMatrix = ({ roles, modules, focusRole }) => {
 
     useEffect(() => {
         const controller = new AbortController();
-        const params = { search: debounced, module, role, access, ...Object.fromEntries(Object.entries(flags).filter(([, v]) => v)) };
+        const params = { company_id: companyId, search: debounced, module, role, access, ...Object.fromEntries(Object.entries(flags).filter(([, v]) => v)) };
         workflowApi.matrix(params, controller.signal)
             .then((d) => { setData(d); setError(''); setLoadedKey(requestKey); })
             .catch((e) => { if (e.name !== 'AbortError') { setError(e.message); setLoadedKey(requestKey); } });
         return () => controller.abort();
-    }, [debounced, module, role, access, flags, requestKey]);
+    }, [debounced, module, role, access, flags, requestKey, companyId]);
 
     const columns = data?.roles ?? [];
     const setFlag = (key) => setFlags((f) => ({ ...f, [key]: !f[key] }));

@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import { env } from '../config/env.js';
 import { ACTIVE_STAGES } from '../utils/leadConstants.js';
 
@@ -183,7 +184,7 @@ export async function findPossibleDuplicates(db, { phone, email, excludeId }) {
 export async function listOwners(db, roles) {
     const { rows } = await db.query(
         `SELECT u.id, u.name, (u.status = 'active' AND u.deleted_at IS NULL) AS active, (u.deleted_at IS NOT NULL) AS deleted FROM users u
-          WHERE (u.status = 'active' AND u.deleted_at IS NULL AND u.role = ANY($1))
+          WHERE (u.status = 'active' AND u.deleted_at IS NULL AND u.role = ANY($1) AND ${worksOnBusinessData('u')})
              OR u.id IN (SELECT owner_id FROM leads WHERE owner_id IS NOT NULL AND deleted_at IS NULL)
           ORDER BY lower(u.name), u.id`,
         [roles]

@@ -5,6 +5,8 @@ import request from 'supertest';
 import app from '../app.js';
 import pool, { closePool } from '../config/db.js';
 import { ROLES } from '../config/roles.js';
+
+const STAFF_ROLES = ROLES.filter((r) => r !== 'admin');
 import { cleanup, createUser, SKIP_NO_DATABASE, TEST_PREFIX } from './helpers.js';
 import { api, makeLead, timeline } from './leadHelpers.js';
 
@@ -20,7 +22,7 @@ const row = async (id) => (await pool.query('SELECT status, deleted_at, deleted_
 describe('delete user (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
   test('an admin deletes a user of every role: hidden from list and statistics, sign-in refused, sessions rejected, row kept', async () => {
     const admin = await createUser({ role: 'admin' });
-    for (const role of ROLES) {
+    for (const role of STAFF_ROLES) {
       const target = await createUser({ role });
       const before = (await api('get', '/users/statistics', admin)).body;
       const res = await del(admin, target.id);
@@ -41,7 +43,7 @@ describe('delete user (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
       assert.equal(sessions.rows[0].n, 0);
     }
     const audit = await pool.query("SELECT count(*)::int AS n FROM auth_audit_log WHERE event_type = 'user_deleted' AND actor_id = $1", [admin.id]);
-    assert.equal(audit.rows[0].n, ROLES.length);
+    assert.equal(audit.rows[0].n, STAFF_ROLES.length);
   });
 
   test('an old bearer token for a deleted user fails even if the session row was never revoked', async () => {
@@ -81,29 +83,16 @@ describe('delete user (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
     assert.equal((await row(admin.id)).deleted_at, null);
   });
 
-  test('the last active administrator can not be deleted; an inactive or deleted admin does not count as one', async () => {
-    const keeper = await createUser({ role: 'admin' });
-    const other = await createUser({ role: 'admin' });
-    await pool.query("UPDATE users SET status = 'inactive' WHERE role = 'admin' AND id NOT IN ($1, $2)", [keeper.id, other.id]);
-    assert.equal((await del(keeper, other.id)).status, 200, 'with two active admins one may be deleted');
-    // keeper is now the only active admin; a second admin who is inactive can not act, so use a new active one to try
-    const third = await createUser({ role: 'admin' });
-    assert.equal((await del(third, keeper.id)).status, 200);
-    const last = await del(await createUser({ role: 'admin' }), third.id);
-    assert.equal(last.status, 200);
-    // now two exist again (third was deleted, the new admin and none else): the survivor is unique
-    const survivors = await pool.query("SELECT id FROM users WHERE role = 'admin' AND status = 'active' AND deleted_at IS NULL AND id IN (SELECT id FROM users WHERE email LIKE 'ztest%')");
-    assert.ok(survivors.rowCount >= 1);
-  });
-
-  test('two admins deleting each other at the same moment: exactly one succeeds', async () => {
-    const a = await createUser({ role: 'admin' });
-    const b = await createUser({ role: 'admin' });
-    await pool.query("UPDATE users SET status = 'inactive' WHERE role = 'admin' AND id NOT IN ($1, $2)", [a.id, b.id]);
-    const race = await Promise.all([del(a, b.id), del(b, a.id)]);
-    assert.equal(race.filter((r) => r.status === 200).length, 1, race.map((r) => r.status).join());
-    const left = await pool.query("SELECT count(*)::int AS n FROM users WHERE role = 'admin' AND status = 'active' AND deleted_at IS NULL AND id IN ($1, $2)", [a.id, b.id]);
-    assert.equal(left.rows[0].n, 1);
+  test('an admin can not delete a peer administrator or a Super Admin', async () => {
+    const admin = await createUser({ role: 'admin' });
+    const peer = await createUser({ role: 'admin' });
+    const root = await createUser({ role: 'super_admin' });
+    const refused = await del(admin, peer.id);
+    assert.equal(refused.status, 403);
+    assert.equal(refused.body.code, 'ADMIN_MANAGED');
+    assert.equal((await del(admin, root.id)).status, 404);
+    assert.equal((await row(peer.id)).deleted_at, null);
+    assert.equal((await row(root.id)).deleted_at, null);
   });
 
   test('invalid identifiers are 400, unknown users 404, a repeated delete is safe', async () => {
@@ -123,7 +112,7 @@ describe('delete user (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
     const admin = await createUser({ role: 'admin' });
     const target = await createUser({ role: 'accountant' });
     await del(admin, target.id);
-    for (const [method, path, body] of [['patch', `/users/${target.id}`, { name: 'x' }], ['patch', `/users/${target.id}/status`, { status: 'active' }], ['patch', `/users/${target.id}/role`, { role: 'admin' }], ['post', `/users/${target.id}/reset-password`, {}]]) {
+    for (const [method, path, body] of [['patch', `/users/${target.id}`, { name: 'x' }], ['patch', `/users/${target.id}/status`, { status: 'active' }], ['patch', `/users/${target.id}/role`, { role: 'vendor' }], ['post', `/users/${target.id}/reset-password`, {}]]) {
       assert.equal((await api(method, path, admin, body)).status, 404, path);
     }
     assert.equal((await login(target.email, target.password)).status, 401);

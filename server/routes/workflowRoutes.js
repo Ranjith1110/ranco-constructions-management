@@ -2,9 +2,9 @@ import express from 'express';
 import * as c from '../controllers/workflowController.js';
 import { authorizeRoles, protect } from '../middleware/authMiddleware.js';
 
-// Read-only, administrator-only. This module describes access; it never grants, changes or enforces any.
+// Read-only, Super Admin only. This module describes access; it never grants, changes or enforces any.
 const router = express.Router();
-router.use(protect, authorizeRoles('admin'));
+router.use(protect, authorizeRoles('super_admin'));
 router.get('/roles', c.roles);
 router.get('/journey/:role', c.journey);
 router.get('/matrix', c.matrix);

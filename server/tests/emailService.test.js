@@ -32,7 +32,7 @@ describe('email configuration and sending (mocked transport: no real mail is sen
     assert.equal(result.accepted, true);
     const [m] = mail.sent;
     assert.equal(m.from.address, 'sender@example.test');
-    assert.equal(m.from.name, 'Vasantha Test');
+    assert.equal(m.from.name, 'Ranco Test');
     assert.equal(m.to, 'inbox@example.test');
     assert.equal(m.replyTo, 'asha@example.test');
     assert.equal(m.cc, undefined);
@@ -65,7 +65,7 @@ describe('email configuration and sending (mocked transport: no real mail is sen
     assert.equal(out.html.includes('<img src=x'), false);
     assert.equal(out.html.includes('href="http://evil.test"'), false);
     assert.equal(out.html.includes('&lt;script&gt;'), true);
-    assert.match(out.html, /#2C59A0/);
+    assert.match(out.html, /#0A3A34/);
     assert.match(out.html, /View Lead in Dashboard/);
     assert.match(out.html, /href="http:\/\/localhost:5173\/admin\/leads\/42"/);
     assert.equal(/token|password|jwt/i.test(out.html), false, 'no credentials in links');

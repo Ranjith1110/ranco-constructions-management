@@ -56,7 +56,7 @@ describe('config/env.js (each case runs in a fresh process)', () => {
   });
 
   test('test mode refuses a database whose name does not end in _test', () => {
-    const run = probe({ NODE_ENV: 'test', DB_NAME: 'vasantha_construction_management' });
+    const run = probe({ NODE_ENV: 'test', DB_NAME: 'ranco_construction_management' });
     assert.notEqual(run.status, 0);
     assert.match(run.err, /must end with "_test"/);
   });

@@ -21,6 +21,13 @@ export const ROLE_LABELS = Object.freeze({
     vendor: 'Vendor',
 });
 
+// The platform administrator. Deliberately NOT part of ROLES: ROLES is the set of business roles that the permission
+// matrix, workflow explorer, statistics and the ordinary user API work with, and none of them may see or assign this one.
+export const SUPER_ADMIN_ROLE = 'super_admin';
+export const SUPER_ADMIN_LABEL = 'Super Admin';
+/** Every role that may hold a session. */
+export const ACCOUNT_ROLES = Object.freeze([...ROLES, SUPER_ADMIN_ROLE]);
+
 export const isRole = (value) => typeof value === 'string' && ROLES.includes(value);
 
 export const DEFAULT_ROLE = 'site_engineer';

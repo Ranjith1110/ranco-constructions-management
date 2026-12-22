@@ -57,7 +57,7 @@ const FinanceOverview = ({ projects }) => {
                 <StatCard label="Income to date" value={<Money value={c.income_to_date} />} note="Money actually received" tone="text-(--cms-success)" />
                 <StatCard label="Cost to date" value={<Money value={c.cost_to_date} />} note="Money actually paid out" tone="text-(--cms-danger)" />
                 <StatCard label="Net cash" value={<Money value={c.net_cash} />} note="Income minus payments. Not accounting profit." />
-                <StatCard label="Outstanding invoices" value={<Money value={c.outstanding_invoices} />} note={`${c.outstanding_invoice_count} unpaid · ${formatINR(c.overdue_amount)} overdue`} tone="text-(--cms-accent)" />
+                <StatCard label="Outstanding invoices" value={<Money value={c.outstanding_invoices} />} note={`${c.outstanding_invoice_count} unpaid · ${formatINR(c.overdue_amount)} overdue`} tone="text-(--cms-accent-text)" />
             </div>
             <p className="text-xs text-(--cms-muted)">{data.definitions.net_cash} {data.definitions.outstanding_invoices}</p>
 
@@ -108,7 +108,7 @@ const FinanceOverview = ({ projects }) => {
                                 <tbody>
                                     {data.overdue_invoices.map((r) => (
                                         <tr key={r.id} className="border-b border-(--cms-line)">
-                                            <td className={td}><Link className="font-semibold text-(--cms-accent) hover:underline" to={rolePath(`/projects/${r.project_id}/finance`)}>{r.invoice_no}</Link></td>
+                                            <td className={td}><Link className="font-semibold text-(--cms-accent-text) hover:underline" to={rolePath(`/projects/${r.project_id}/finance`)}>{r.invoice_no}</Link></td>
                                             <td className={td}>{r.client_name}<span className="block text-xs text-(--cms-muted)">{r.project_name}</span></td>
                                             <td className={td}>{formatDate(r.due_date)}<span className="block text-xs text-(--cms-muted)">Issued {formatDate(r.invoice_date)}</span></td>
                                             <td className={`${td} text-end`}><Money value={r.gross_amount} /></td>
@@ -131,7 +131,7 @@ const FinanceOverview = ({ projects }) => {
                         <div className="mt-3 text-[13px] text-(--cms-muted)">
                             <p>No payroll run exists for {payroll.month.slice(0, 7)}.</p>
                             <p className="mt-1">{payroll.eligible_staff} staff have a salary on record.</p>
-                            <Link className="mt-3 inline-block font-semibold text-(--cms-accent) hover:underline" to={rolePath('/finance/payroll')}>Open Payroll →</Link>
+                            <Link className="mt-3 inline-block font-semibold text-(--cms-accent-text) hover:underline" to={rolePath('/finance/payroll')}>Open Payroll →</Link>
                         </div>
                     ) : (
                         <dl className="mt-3 grid grid-cols-2 gap-2 text-[13px]">

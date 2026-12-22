@@ -4,7 +4,7 @@
 import { embedFont, encodeText, textWidth } from './pdfFonts.js';
 
 const PAGE = { w: 595.28, h: 841.89, margin: 40 };
-const BRAND = '0.173 0.349 0.627'; // #2C59A0
+const BRAND = '0.173 0.349 0.627'; // #0A3A34
 
 const clean = (value) => String(value ?? '')
     // eslint-disable-next-line no-control-regex

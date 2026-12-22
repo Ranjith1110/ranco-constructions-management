@@ -99,5 +99,5 @@ export async function exportReport(user, report, q, format, ip) {
     const title = label[report];
     if (format === 'xlsx') return buildXlsx([{ name: title, rows: [[{ v: `${title} - ${v.today()}`, style: 'bold' }], [], d.head.map((h) => ({ v: h, style: 'head' })), ...d.rows] }]);
     const cell = (x) => String(x && typeof x === 'object' ? x.v : x ?? '');
-    return buildPdf({ title: `Vasantha Construction Management - ${title}`, subtitle: [`Generated ${v.today()}`], sections: [{ table: { columns: d.head.map((h) => ({ title: h, width: 1 })), rows: d.rows.map((r) => r.map(cell)) } }] });
+    return buildPdf({ title: `Ranco Construction Management - ${title}`, subtitle: [`Generated ${v.today()}`], sections: [{ table: { columns: d.head.map((h) => ({ title: h, width: 1 })), rows: d.rows.map((r) => r.map(cell)) } }] });
 }

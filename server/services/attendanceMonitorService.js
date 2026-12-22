@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import pool from '../config/db.js';
 import { STAFF_ATTENDANCE_ROLES } from '../config/attendanceConfig.js';
 import { env } from '../config/env.js';
@@ -75,7 +76,7 @@ async function loadDay(user, date, { userId = null } = {}) {
        LEFT JOIN LATERAL (SELECT p.id, p.name FROM projects p WHERE p.site_engineer_id = u.id AND ${ACTIVE_PROJECT} ORDER BY p.id LIMIT 1) ap ON true
        LEFT JOIN staff_attendance_sessions s ON s.user_id = u.id AND s.work_date = $1
        LEFT JOIN projects p ON p.id = s.project_id
-      WHERE u.deleted_at IS NULL AND u.status = 'active' AND u.role = ANY($2) AND ${startDateSql('u')} <= $1 ${scopeSql(user)} ${userId ? 'AND u.id = $3' : ''}
+      WHERE u.deleted_at IS NULL AND u.status = 'active' AND u.role = ANY($2) AND ${worksOnBusinessData('u')} AND ${startDateSql('u')} <= $1 ${scopeSql(user)} ${userId ? 'AND u.id = $3' : ''}
       ORDER BY u.name, u.id`, userId ? [date, STAFF_ATTENDANCE_ROLES, userId] : [date, STAFF_ATTENDANCE_ROLES])).rows;
   const ids = rows.map((r) => r.id);
   const [policy, holiday, corrections, leaves] = await Promise.all([

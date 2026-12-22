@@ -19,6 +19,7 @@ export const AUDIT_MODULES = Object.freeze({
     inventory: 'Inventory',
     attendance: 'Staff attendance',
     audit: 'Audit trail',
+    theme: 'Company branding',
 });
 
 export const ENTITY_TYPES = Object.freeze({
@@ -35,7 +36,7 @@ export const ENTITY_TYPES = Object.freeze({
     material: 'Material', material_category: 'Material category', inventory_location: 'Inventory location', goods_receipt: 'Goods receipt',
     inventory_issue: 'Material issue', inventory_return: 'Material return', inventory_transfer: 'Stock transfer', inventory_adjustment: 'Stock adjustment', inventory_report: 'Inventory report',
     attendance_policy: 'Attendance policy', staff_holiday: 'Holiday', leave_request: 'Leave request', site_visit_request: 'Site-visit request',
-    boq_template: 'BOQ template', payment_milestone: 'Payment milestone', boq_group: 'BOQ group', estimate_attachment: 'Estimate drawing',
+    boq_template: 'BOQ template', payment_milestone: 'Payment milestone', boq_group: 'BOQ group', estimate_attachment: 'Estimate drawing', theme: 'Company branding',
 });
 
 export const ACTION_LABELS = Object.freeze({
@@ -110,12 +111,12 @@ export const LEGACY_EVENTS = Object.freeze({
     login_failed: map('auth', 'login_failed', 'user', target, 'Failed sign-in attempt', { source: 'public', dropActor: true, safeDetail: ['reason'] }),
     logout: map('auth', 'logout', 'user', (c) => n(c.actorId ?? c.targetId), 'Signed out'),
     password_changed: map('auth', 'password_changed', 'user', target, 'Changed their own password'),
-    user_created: map('users', 'created', 'user', target, 'Created user {label}', { safeDetail: ['role', 'status'] }),
+    user_created: map('users', 'created', 'user', target, 'Created user {label}', { safeDetail: ['role', 'status', 'company_id'] }),
     user_updated: map('users', 'updated', 'user', target, 'Updated user {label}', { safeDetail: ['fields'] }),
     user_activated: map('users', 'activated', 'user', target, 'Activated user {label}'),
     user_deactivated: map('users', 'deactivated', 'user', target, 'Deactivated user {label}'),
-    role_access_changed: map('users', 'access_changed', 'user', () => null, 'Changed access for a role', { label: 'Role access', safeDetail: ['role', 'refused', 'restored'] }),
-    user_access_changed: map('users', 'access_changed', 'user', target, 'Changed access for {label}', { safeDetail: ['role', 'refused', 'restored'] }),
+    role_access_changed: map('users', 'access_changed', 'user', () => null, 'Changed access for a role', { label: 'Role access', safeDetail: ['role', 'refused', 'restored', 'previous_refused', 'updated_refused'] }),
+    user_access_changed: map('users', 'access_changed', 'user', target, 'Changed access for {label}', { safeDetail: ['role', 'refused', 'restored', 'previous_refused', 'updated_refused'] }),
     role_changed: map('users', 'role_changed', 'user', target, 'Changed the role of {label}', { change: { field: 'role', previous: 'previous', updated: 'next' } }),
     password_reset: map('users', 'password_reset', 'user', target, 'Reset the password of {label}', { safeDetail: ['sessions_ended'] }),
     user_deleted: map('users', 'deleted', 'user', target, 'Deleted user {label}', { safeDetail: ['role', 'sessions_ended'] }),

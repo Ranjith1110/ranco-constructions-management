@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { FiCheck, FiCopy, FiX } from 'react-icons/fi';
 import Button from '../../common/Button';
-import { ROLE_OPTIONS, roleLabel } from '../../common/roleConfig';
+import { ASSIGNABLE_ROLE_OPTIONS, roleLabel } from '../../common/roleConfig';
 import { useDialogDismiss } from '../../common/useDialogDismiss';
 
-const Shell = ({ id, title, children, busy, error, confirmText, confirmVariant = 'primary', onConfirm, onCancel, hideConfirm }) => {
+export const Shell = ({ id, title, children, busy, error, confirmText, confirmVariant = 'primary', onConfirm, onCancel, hideConfirm }) => {
     useDialogDismiss(true, onCancel);
     return (
         <div className="cms-overlay">
@@ -61,7 +61,7 @@ export const RoleDialog = ({ user, busy, error, onConfirm, onCancel }) => {
                 <span className="cms-field-label">New role</span>
                 <span className="cms-field-control">
                     <select value={role} onChange={(e) => setRole(e.target.value)} className="w-full bg-transparent text-[13px] outline-none">
-                        {ROLE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                        {ASSIGNABLE_ROLE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                     </select>
                 </span>
             </label>

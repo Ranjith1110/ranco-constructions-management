@@ -20,9 +20,11 @@ const newUser = (extra = {}) => ({ name: `${TEST_PREFIX} Person`, email: uniqueE
 const login = (email, password) => request(app).post('/api/auth/login').send({ email, password });
 
 describe('admin creates users (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
-  test('creates an account for each of the seven roles; each can sign in; hashes only are stored', async () => {
+  test('creates an account for every role except administrator; each can sign in; hashes only are stored', async () => {
     const admin = await createUser({ role: 'admin' });
-    for (const role of ROLES) {
+    assert.equal((await call('post', '/users', admin, newUser({ role: 'admin' }))).status, 403);
+    assert.equal((await call('post', '/users', admin, newUser({ role: 'super_admin' }))).status, 403);
+    for (const role of ROLES.filter((r) => r !== 'admin')) {
       const body = newUser({ role, phone: '+91 98765 43210', designation: 'Lead', department: 'Ops', employee_id: `${TEST_PREFIX}-${role}`, joining_date: '2026-01-15' });
       const res = await call('post', '/users', admin, body);
       assert.equal(res.status, 201, `${role}: ${JSON.stringify(res.body)}`);
@@ -178,27 +180,20 @@ describe('admin edits, role, status and password (real PostgreSQL)', { skip: SKI
     }
   });
 
-  test('last administrator protection holds under concurrent changes', async () => {
-    const a = await createUser({ role: 'admin' });
-    const b = await createUser({ role: 'admin' });
-    await pool.query("UPDATE users SET status = 'inactive' WHERE role = 'admin' AND id NOT IN ($1, $2)", [a.id, b.id]);
-    const race = await Promise.all([
-      call('patch', `/users/${b.id}/status`, a, { status: 'inactive' }),
-      call('patch', `/users/${a.id}/status`, b, { status: 'inactive' }),
-    ]);
-    const ok = race.filter((r) => r.status === 200).length;
-    assert.equal(ok, 1, race.map((r) => r.status).join());
-    assert.equal((await pool.query("SELECT count(*)::int AS n FROM users WHERE role = 'admin' AND status = 'active' AND id IN ($1, $2)", [a.id, b.id])).rows[0].n, 1);
-
-    const c = await createUser({ role: 'admin' });
-    const d = await createUser({ role: 'admin' });
-    await pool.query("UPDATE users SET status = 'inactive' WHERE role = 'admin' AND id NOT IN ($1, $2)", [c.id, d.id]);
-    const roles = await Promise.all([
-      call('patch', `/users/${d.id}/role`, c, { role: 'accountant' }),
-      call('patch', `/users/${c.id}/role`, d, { role: 'accountant' }),
-    ]);
-    assert.equal(roles.filter((r) => r.status === 200).length, 1, roles.map((r) => r.status).join());
-    assert.equal((await pool.query("SELECT count(*)::int AS n FROM users WHERE role = 'admin' AND status = 'active' AND id IN ($1, $2)", [c.id, d.id])).rows[0].n, 1);
+  test('administrator accounts are out of reach: no edit, status, role or password change of a peer', async () => {
+    const admin = await createUser({ role: 'admin' });
+    const peer = await createUser({ role: 'admin' });
+    const root = await createUser({ role: 'super_admin' });
+    for (const [method, suffix, body] of [['patch', '', { name: 'x' }], ['patch', '/status', { status: 'inactive' }], ['patch', '/role', { role: 'accountant' }], ['post', '/reset-password', {}]]) {
+      const res = await call(method, `/users/${peer.id}${suffix}`, admin, body);
+      assert.equal(res.status, 403, suffix);
+      assert.equal(res.body.code, 'ADMIN_MANAGED');
+      assert.equal((await call(method, `/users/${root.id}${suffix}`, admin, body)).status, 404, `super admin ${suffix}`);
+    }
+    assert.equal((await call('patch', `/users/${admin.id}`, admin, { name: 'My own name' })).status, 200, 'own profile stays editable');
+    assert.equal((await call('get', `/users/${root.id}`, admin)).status, 404);
+    assert.equal((await call('get', `/users?search=${encodeURIComponent(root.email)}`, admin)).body.pagination.total, 0);
+    assert.equal((await login(peer.email, peer.password)).status, 200);
   });
 });
 
@@ -220,7 +215,7 @@ describe('admin listing, search and statistics (real PostgreSQL)', { skip: SKIP_
     for (const q of ['role=boss', 'status=gone', 'sort=password_hash', 'order=sideways', 'page=0', 'limit=1000', 'search[]=x']) assert.equal((await call('get', `/users?${q}`, admin)).status, 400, q);
 
     const stats = (await call('get', '/users/statistics', admin)).body;
-    const db = await pool.query('SELECT count(*)::int AS total, count(*) FILTER (WHERE status = \'active\')::int AS active FROM users');
+    const db = await pool.query('SELECT count(*)::int AS total, count(*) FILTER (WHERE status = \'active\')::int AS active FROM users WHERE role <> \'super_admin\'');
     assert.equal(stats.total, db.rows[0].total);
     assert.equal(stats.active, db.rows[0].active);
     assert.equal(stats.total, stats.active + stats.inactive);

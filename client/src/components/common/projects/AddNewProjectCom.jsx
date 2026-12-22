@@ -39,7 +39,7 @@ const AddNewProjectCom = () => {
     return (
         <div className="cms-page flex w-full flex-col">
             <div className="cms-feature-header flex flex-col gap-2">
-                <button onClick={() => exit('/projects')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent) transition-colors">
+                <button onClick={() => exit('/projects')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text) transition-colors">
                     <FiArrowLeft size={12} /> Back to projects
                 </button>
                 <h1 className="text-(--cms-ink)">New project</h1>

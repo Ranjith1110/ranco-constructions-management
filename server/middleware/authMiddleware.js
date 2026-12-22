@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
-import { ROLES } from '../config/roles.js';
+import { ACCOUNT_ROLES, SUPER_ADMIN_ROLE } from '../config/roles.js';
 import * as authModel from '../models/authModel.js';
 import { isRefused, permissionFor } from '../config/permissionCatalog.js';
 import { refusedFor } from '../services/permissionService.js';
@@ -11,6 +11,12 @@ import { refusedFor } from '../services/permissionService.js';
 // logout, deactivation, role changes and password resets take effect on the very next request.
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+// The Super Admin administers the platform, not the business: the only API areas its session can reach. Anything else,
+// including a route added later that merely requires sign-in, is refused.
+export const SUPER_ADMIN_PATHS = /^\/api\/(auth|permissions|workflow|super-admin|theme)(\/|$)/i;
+// Business data is not partitioned by company. A company without access to it gets sign-in, its branding and its own
+// users, and nothing else (deny by default).
+export const BRANDING_ONLY_PATHS = /^\/api\/(auth|theme|users|roles|permissions\/me)(\/|$)/i;
 
 export const cookieOptions = () => ({
     httpOnly: true,
@@ -66,7 +72,7 @@ async function resolve(req) {
 
     let claims;
     try {
-        claims = jwt.verify(found.token, env.jwtSecret, { algorithms: ['HS256'], issuer: env.session.issuer, audience: env.session.audience });
+        claims = jwt.verify(found.token, env.jwtSecret, { algorithms: ['HS256'], issuer: env.session.acceptedIssuers, audience: env.session.acceptedAudiences });
     } catch {
         return { failure: [401, 'Not authorized, invalid or expired token', 'SESSION_INVALID'], clearCookie: found.source === 'cookie' };
     }
@@ -79,12 +85,15 @@ async function resolve(req) {
     // A deleted account loses its sessions when it is deleted; this also refuses any that somehow survive.
     if (row.deleted_at) return { failure: [401, 'Your session has ended. Please sign in again.', 'SESSION_INVALID'], clearCookie: found.source === 'cookie' };
     if (row.status !== 'active') return { failure: [401, 'This account is inactive.', 'ACCOUNT_INACTIVE'] };
-    if (!ROLES.includes(row.role)) return { failure: [403, 'This account has an unsupported role.', 'ROLE_UNSUPPORTED'] };
+    if (!ACCOUNT_ROLES.includes(row.role)) return { failure: [403, 'This account has an unsupported role.', 'ROLE_UNSUPPORTED'] };
 
     return {
         source: found.source,
         session: { id: row.session_id },
-        user: { id: row.id, name: row.name, email: row.email, role: row.role, status: row.status, mustChangePassword: row.must_change_password },
+        user: {
+            id: row.id, name: row.name, email: row.email, role: row.role, status: row.status, mustChangePassword: row.must_change_password,
+            companyId: row.company_id, brandingCompanyId: row.branding_company_id, companyName: row.company_name, businessAccess: row.business_access,
+        },
     };
 }
 
@@ -102,6 +111,14 @@ const authenticate = async (req, res, next, { required, allowPasswordChange }) =
         }
         if (required && result.user.mustChangePassword && !allowPasswordChange) {
             return deny(res, 403, 'You must change your password before continuing.', 'PASSWORD_CHANGE_REQUIRED');
+        }
+        if (result.user.role === SUPER_ADMIN_ROLE && !SUPER_ADMIN_PATHS.test(req.originalUrl.split('?')[0])) {
+            if (!required) return next();
+            return deny(res, 403, 'Access denied for this role', 'ROLE_FORBIDDEN');
+        }
+        if (result.user.role !== SUPER_ADMIN_ROLE && !result.user.businessAccess && !BRANDING_ONLY_PATHS.test(req.originalUrl.split('?')[0])) {
+            if (!required) return next();
+            return deny(res, 403, 'Business data is not yet available to your company.', 'COMPANY_DATA_UNAVAILABLE');
         }
         // Administrator-set restrictions are enforced here, once, for every protected route.
         result.user.refused = await refusedFor(result.user);

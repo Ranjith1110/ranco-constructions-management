@@ -55,7 +55,7 @@ const LoginCom = () => {
                 <div className="mb-5 flex items-center gap-3">
                     <img src="/logo.png" alt="" className="h-10 w-10 shrink-0 object-contain" />
                     <div className="leading-tight">
-                        <p className="text-[15px] font-semibold text-(--cms-ink)" style={{ fontFamily: 'var(--cms-heading)' }}>Vasantha</p>
+                        <p className="text-[15px] font-semibold text-(--cms-ink)" style={{ fontFamily: 'var(--cms-heading)' }}>Ranco</p>
                         <p className="text-xs text-(--cms-muted)">Construction Management</p>
                     </div>
                 </div>

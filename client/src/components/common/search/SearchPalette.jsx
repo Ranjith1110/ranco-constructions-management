@@ -13,7 +13,7 @@ const ACTIONS = [
     ['Add lead', '/leads/add', 'leads.create', null], ['Add project', '/projects/add', 'projects.create', ['/admin', '/project-manager']],
     ['Add client', '/clients/add', 'clients.create', ['/admin', '/project-manager']], ['Add vendor', '/vendors/add', 'vendors.manage', ['/admin', '/project-manager', '/procurement-officer']],
     ['Create estimate', '/estimates/create', 'estimates.manage', ['/admin', '/project-manager']], ['Payroll', '/finance/payroll', null, ['/admin']],
-    ['Add user', '/users/add', null, ['/admin']], ['Role access', '/users/role-access', null, ['/admin']],
+    ['Add user', '/users/add', null, ['/admin']],
 ];
 
 const Highlight = ({ text, term }) => {

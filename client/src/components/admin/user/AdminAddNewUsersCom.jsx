@@ -4,7 +4,7 @@ import { FiArrowLeft } from 'react-icons/fi';
 import Button from '../../common/Button';
 import Input from '../../common/Input';
 import PasswordField from '../../common/auth/PasswordField';
-import { ROLE_OPTIONS } from '../../common/roleConfig';
+import { ASSIGNABLE_ROLE_OPTIONS } from '../../common/roleConfig';
 import { userApi } from './userApi';
 
 const EMPTY = { name: '', email: '', phone: '', role: 'site_engineer', designation: '', department: '', employee_id: '', joining_date: '', password: '' };
@@ -76,7 +76,7 @@ const AdminAddNewUsersCom = () => {
     return (
         <div className="cms-page flex w-full flex-col">
             <div className="cms-feature-header flex flex-col gap-2">
-                <button type="button" onClick={() => navigate('/admin/users')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent)">
+                <button type="button" onClick={() => navigate('/admin/users')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text)">
                     <FiArrowLeft size={12} /> Back to users
                 </button>
                 <h1 className="text-(--cms-ink)">{editing ? 'Edit User' : 'New User'}</h1>
@@ -102,7 +102,7 @@ const AdminAddNewUsersCom = () => {
                                 <span className="cms-field-label">Role <span className="cms-required">*</span></span>
                                 <span className="cms-field-control">
                                     <select className="w-full bg-transparent text-[13px] outline-none" value={form.role} onChange={set('role')} aria-label="Role">
-                                        {ROLE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                                        {ASSIGNABLE_ROLE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                                     </select>
                                 </span>
                             </label>

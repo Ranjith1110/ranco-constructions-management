@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FiEdit2, FiKey, FiPower, FiSearch, FiTrash2, FiUserCheck, FiUsers, FiUserX } from 'react-icons/fi';
 import Button from '../../common/Button';
 import { useAuth } from '../../common/auth/useAuth';
-import { ROLE_OPTIONS, roleLabel } from '../../common/roleConfig';
+import { STAFF_ROLE_OPTIONS, roleLabel } from '../../common/roleConfig';
 import { DeleteDialog, ResetDialog, RoleDialog, StatusDialog } from './UserDialogs';
 import { userApi } from './userApi';
 
@@ -77,7 +77,6 @@ const AdminUsersCom = () => {
                     <h1 className="mt-1 text-(--cms-ink)">Users</h1>
                 </div>
                 <div className="flex items-center gap-3">
-                    <Button text="Roles" variant="secondary" icon="FiShield" onClick={() => navigate('/admin/users/role-access')} />
                     <Button text="Add user" variant="primary" onClick={() => navigate('/admin/users/add')} />
                 </div>
             </div>
@@ -104,7 +103,7 @@ const AdminUsersCom = () => {
                     <span className="sr-only">Filter by role</span>
                     <select className={selectClasses} value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }}>
                         <option value="">All roles</option>
-                        {ROLE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                        {STAFF_ROLE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                     </select>
                 </label>
                 <label className="cms-field-control w-40">
@@ -140,6 +139,7 @@ const AdminUsersCom = () => {
                             {users.map((row) => {
                                 const self = row.id === me.id;
                                 const active = row.status === 'active';
+                                const managed = row.role === 'admin' && !self; // peer administrators belong to the Super Admin
                                 return (
                                     <tr key={row.id} className="transition-colors hover:bg-(--cms-subtle)">
                                         <td data-label="User" className="px-4 py-4">
@@ -152,6 +152,7 @@ const AdminUsersCom = () => {
                                         <td data-label="Status" className="px-4 py-4"><span className="cms-badge" data-tone={active ? 'success' : 'danger'}>{active ? 'Active' : 'Inactive'}</span></td>
                                         <td data-label="Last sign-in" className="px-4 py-4 text-[12px] font-medium text-(--cms-muted)">{formatDate(row.last_login_at)}</td>
                                         <td data-label="Actions" className="px-4 py-4 text-right">
+                                            {managed ? <span className="text-xs font-medium text-(--cms-muted)">Managed by Super Admin</span> : (
                                             <div className="flex items-center justify-end gap-1 text-(--cms-muted)">
                                                 <button type="button" className="cms-icon-button" title="Edit" aria-label={`Edit ${row.name}`} onClick={() => navigate(`/admin/users/${row.id}/edit`)}><FiEdit2 size={16} /></button>
                                                 <button type="button" className="cms-icon-button" title="Change role" aria-label={`Change role of ${row.name}`} disabled={self} onClick={() => setDialog({ kind: 'role', user: row })}><FiUsers size={16} /></button>
@@ -159,6 +160,7 @@ const AdminUsersCom = () => {
                                                 <button type="button" className="cms-icon-button hover:!text-(--cms-danger)" title="Delete" aria-label={`Delete ${row.name}`} disabled={self} onClick={() => setDialog({ kind: 'delete', user: row })}><FiTrash2 size={16} /></button>
                                                 <button type="button" className="cms-icon-button" title={active ? 'Deactivate' : 'Reactivate'} aria-label={`${active ? 'Deactivate' : 'Reactivate'} ${row.name}`} disabled={self} onClick={() => setDialog({ kind: 'status', user: row })}><FiPower size={16} /></button>
                                             </div>
+                                            )}
                                         </td>
                                     </tr>
                                 );

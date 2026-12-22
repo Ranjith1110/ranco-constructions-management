@@ -2,35 +2,57 @@
 // ApexCharts writes colours into SVG attributes, which cannot read CSS
 // variables, so the token values are mirrored here for each theme.
 
-// Approved palette (docs/VASANTHA_APPROVED_COLOR_PALETTE.md): brand blue, sky, slate, light brand, teal.
+// Ranco palette v2 (docs/development/BRAND_GUIDELINES.md). Hex values mirror the --cms-chart-* tokens in index.css.
+// Charts must also carry labels or markers so colour is never the only signal.
 const LIGHT = {
-    series: ['#2C59A0', '#0284C7', '#64748B', '#7C9CCF', '#0F766E'],
-    text: '#64748B',
-    strong: '#0F172A',
-    grid: '#E2E8F0',
-    track: '#EEF2F6',
-    positive: '#047857',
+    series: ['#0A3A34', '#3E9C82', '#5F6B67', '#9AD3C2', '#C25200'],
+    text: '#5F6B67',
+    strong: '#161616',
+    grid: '#E8E8E8',
+    track: '#EEF0EF',
+    positive: '#0D5F53',
     negative: '#B91C1C',
 };
 
 const DARK = {
-    series: ['#7FA6E6', '#38BDF8', '#94A3B8', '#5B82C2', '#2DD4BF'],
-    text: '#94A3B8',
-    strong: '#E2E8F0',
-    grid: '#2A3650',
-    track: '#212D42',
-    positive: '#34D399',
+    series: ['#75CFB0', '#FF9B52', '#B1C1BA', '#4FA68C', '#D6EEE7'],
+    text: '#B1C1BA',
+    strong: '#F1F5F3',
+    grid: '#33443D',
+    track: '#22312B',
+    positive: '#75CFB0',
     negative: '#F87171',
 };
 
 // Project status colours follow the semantic status tokens, so a chart bar and its badge agree.
-const STATUS_LIGHT = { planning: '#64748B', ongoing: '#2C59A0', 'on hold': '#B45309', completed: '#047857', cancelled: '#B91C1C' };
-const STATUS_DARK = { planning: '#94A3B8', ongoing: '#7FA6E6', 'on hold': '#FBBF24', completed: '#34D399', cancelled: '#F87171' };
-export const statusChartColor = (isDarkMode, status, fallback) => (isDarkMode ? STATUS_DARK : STATUS_LIGHT)[String(status).toLowerCase().replace(/_/g, ' ')] ?? fallback;
-// Text drawn on top of a bar: white on the light theme's dark bars, near-black on the dark theme's light bars.
-export const onBarText = (isDarkMode) => (isDarkMode ? '#0B1120' : '#FFFFFF');
+const STATUS_LIGHT = { planning: '#5F6B67', ongoing: '#0A3A34', 'on hold': '#C25200', completed: '#3E9C82', cancelled: '#B91C1C' };
+const STATUS_DARK = { planning: '#B1C1BA', ongoing: '#75CFB0', 'on hold': '#FF9B52', completed: '#4FA68C', cancelled: '#F87171' };
+// Which palette token drives each status colour, so a Super Admin's colour change reaches the charts too.
+const STATUS_TOKENS = { planning: ['mutedText', 'mutedText'], ongoing: ['header', 'chart1'], 'on hold': ['pending', 'pending'], completed: ['chart2', 'chart4'], cancelled: ['error', 'error'] };
+let overrides = { light: {}, dark: {} };
+export const setChartPalette = (values) => { overrides = { light: values?.light ?? {}, dark: values?.dark ?? {} }; };
 
-export const getChartTokens = (isDarkMode) => (isDarkMode ? DARK : LIGHT);
+export const statusChartColor = (isDarkMode, status, fallback) => {
+    const name = String(status).toLowerCase().replace(/_/g, ' ');
+    const token = STATUS_TOKENS[name]?.[isDarkMode ? 1 : 0];
+    return overrides[isDarkMode ? 'dark' : 'light'][token] ?? (isDarkMode ? STATUS_DARK : STATUS_LIGHT)[name] ?? fallback;
+};
+// Text drawn on top of a bar: white on the light theme's dark bars, near-black on the dark theme's light bars.
+export const onBarText = (isDarkMode) => (isDarkMode ? '#101715' : '#FFFFFF');
+
+export const getChartTokens = (isDarkMode) => {
+    const base = isDarkMode ? DARK : LIGHT;
+    const set = overrides[isDarkMode ? 'dark' : 'light'];
+    return {
+        ...base,
+        series: base.series.map((colour, i) => set[`chart${i + 1}`] ?? colour),
+        text: set.mutedText ?? base.text,
+        strong: set.text ?? base.strong,
+        grid: set.border ?? base.grid,
+        positive: set.success ?? base.positive,
+        negative: set.error ?? base.negative,
+    };
+};
 
 export const baseChartOptions = (isDarkMode) => {
     const t = getChartTokens(isDarkMode);

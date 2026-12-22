@@ -55,7 +55,7 @@ const LeadList = ({ leads, pagination, sort, order, onSort, onPage, busyId, onMo
                             return (
                                 <tr key={lead.id} className="transition-colors hover:bg-(--cms-subtle)">
                                     <td data-label="Lead" className="px-3 py-3">
-                                        <Link to={rolePath(`/leads/${lead.id}`)} className="font-bold text-(--cms-ink) hover:text-(--cms-accent)">{lead.name}</Link>
+                                        <Link to={rolePath(`/leads/${lead.id}`)} className="font-bold text-(--cms-ink) hover:text-(--cms-accent-text)">{lead.name}</Link>
                                         {lead.company && <p className="text-xs font-medium text-(--cms-muted)">{lead.company}</p>}
                                     </td>
                                     <td data-label="Phone" className="whitespace-nowrap px-3 py-3 text-[12px]">{lead.phone ?? '—'}</td>
@@ -81,8 +81,8 @@ const LeadList = ({ leads, pagination, sort, order, onSort, onPage, busyId, onMo
                                     </td>
                                     <td data-label="Created" className="whitespace-nowrap px-3 py-3 text-[12px] text-(--cms-muted)">{formatDate(lead.created_at)}</td>
                                     <td data-label="Actions" className="whitespace-nowrap px-3 py-3 text-right text-xs font-semibold">
-                                        <Link to={rolePath(`/leads/${lead.id}`)} className="text-(--cms-accent) hover:underline">View</Link>
-                                        {can('leads.edit') && <button type="button" onClick={() => onEdit(lead)} className="ml-3 text-(--cms-accent) hover:underline">Edit</button>}
+                                        <Link to={rolePath(`/leads/${lead.id}`)} className="text-(--cms-accent-text) hover:underline">View</Link>
+                                        {can('leads.edit') && <button type="button" onClick={() => onEdit(lead)} className="ml-3 text-(--cms-accent-text) hover:underline">Edit</button>}
                                         {can('leads.delete') && <button type="button" onClick={() => onDelete(lead)} className="ml-3 text-(--cms-danger) hover:underline">Delete</button>}
                                     </td>
                                 </tr>

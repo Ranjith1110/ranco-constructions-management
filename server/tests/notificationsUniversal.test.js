@@ -18,6 +18,7 @@ describe('universal notifications (real PostgreSQL)', { skip: SKIP_NO_DATABASE }
   });
   after(async () => {
     await pool.query('DELETE FROM permission_restrictions WHERE role IS NOT NULL');
+    await pool.query('DELETE FROM company_permission_configs');
     await cleanup();
     await closePool();
   });
@@ -68,11 +69,11 @@ describe('universal notifications (real PostgreSQL)', { skip: SKIP_NO_DATABASE }
 
   test('removing access hides the notice and its count', async () => {
     assert.ok((await feed(staff.pm, '?module=leads')).total >= 1);
-    const put = await api('put', '/permissions/restrictions', staff.admin, { user_id: staff.pm.id, refused: ['leads.view'] });
+    const put = await api('put', '/permissions/restrictions', await createUser({ role: 'super_admin' }), { company_id: (await pool.query('SELECT id FROM companies WHERE data_access')).rows[0].id, user_id: staff.pm.id, refused: ['leads.view'] });
     assert.equal(put.status, 200, JSON.stringify(put.body));
     assert.equal((await feed(staff.pm, '?module=leads')).total, 0);
     assert.equal((await of(staff.pm, 'access_changed')).length, 1);
-    await api('put', '/permissions/restrictions', staff.admin, { user_id: staff.pm.id, refused: [] });
+    await api('put', '/permissions/restrictions', await createUser({ role: 'super_admin' }), { company_id: (await pool.query('SELECT id FROM companies WHERE data_access')).rows[0].id, user_id: staff.pm.id, refused: [] });
   });
 
   test('a leave request reaches admins and the decision reaches the requester', async () => {

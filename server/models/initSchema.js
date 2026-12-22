@@ -10,7 +10,9 @@ import { notificationSchemaSQL } from './notificationSchema.js';
 import { companySchemaSQL } from './companySchema.js';
 import { attendanceSchemaSQL } from './attendanceSchema.js';
 import { changeOrderSchemaSQL, financeSchemaSQL, labourSchemaSQL, subcontractSchemaSQL, assetSchemaSQL } from './operationsSchema.js';
-import { permissionSchemaSQL } from './permissionSchema.js';
+import { companyPermissionSchemaSQL, permissionSchemaSQL } from './permissionSchema.js';
+import { themeSchemaSQL } from './themeSchema.js';
+import { companyBrandingSchemaSQL } from './companyBrandingSchema.js';
 import { searchSchemaSQL } from './searchSchema.js';
 
 const SCHEMA_LOCK_KEY = 727274002;
@@ -306,9 +308,11 @@ export const initSchema = async () => {
             IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'users_status_check') THEN
                 ALTER TABLE users ADD CONSTRAINT users_status_check CHECK (status IN ('active', 'inactive')) NOT VALID;
             END IF;
-            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'users_role_check') THEN
+            -- Replace the constraint only when it predates the super_admin role. Existing rows are untouched.
+            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'users_role_check' AND conrelid = 'users'::regclass AND pg_get_constraintdef(oid) LIKE '%super_admin%') THEN
+                ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
                 ALTER TABLE users ADD CONSTRAINT users_role_check
-                    CHECK (role IN ('admin', 'project_manager', 'site_engineer', 'accountant', 'procurement_officer', 'client', 'vendor')) NOT VALID;
+                    CHECK (role IN ('super_admin', 'admin', 'project_manager', 'site_engineer', 'accountant', 'procurement_officer', 'client', 'vendor')) NOT VALID;
             END IF;
             -- Email is already UNIQUE; this also makes it case-insensitive. Legacy rows that differ only by case would
             -- block the index, so that case is reported instead of failing start-up.
@@ -530,6 +534,9 @@ export const initSchema = async () => {
         await client.query(attendanceSchemaSQL);
         await client.query(permissionSchemaSQL);
         await client.query(searchSchemaSQL);
+        await client.query(themeSchemaSQL);
+        await client.query(companyBrandingSchemaSQL); // after users, company_settings and theme_settings
+        await client.query(companyPermissionSchemaSQL); // after companies
         await seedBuiltinTemplates(client); // idempotent master data: the built-in Setup Library template
         await client.query('COMMIT');
     } catch (error) {

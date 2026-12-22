@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import pool from '../config/db.js';
 import { env } from '../config/env.js';
-import { ROLES } from '../config/roles.js';
+import { ACCOUNT_ROLES } from '../config/roles.js';
 import { csrfTokenFor, signSession } from '../middleware/authMiddleware.js';
 import * as authModel from '../models/authModel.js';
 import * as userModel from '../models/userModel.js';
@@ -18,6 +18,8 @@ export const profileOf = (user) => ({
     role: user.role,
     status: user.status,
     must_change_password: Boolean(user.must_change_password ?? user.mustChangePassword),
+    company_name: user.companyName ?? null,
+    business_access: user.businessAccess ?? true,
 });
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,7 +43,7 @@ export async function login(body, context) {
         await authModel.recordAudit(pool, { event: 'login_failed', targetId: user.id, detail: { reason: 'inactive' }, ip: context.ip });
         throw new HttpError(403, 'This account is inactive. Please contact your administrator.', 'ACCOUNT_INACTIVE');
     }
-    if (!ROLES.includes(user.role)) {
+    if (!ACCOUNT_ROLES.includes(user.role)) {
         await authModel.recordAudit(pool, { event: 'login_failed', targetId: user.id, detail: { reason: 'unsupported_role' }, ip: context.ip });
         throw new HttpError(403, 'This account has an unsupported role. Please contact your administrator.', 'ROLE_UNSUPPORTED');
     }
@@ -53,7 +55,8 @@ export async function login(body, context) {
     });
     await authModel.recordAudit(pool, { event: 'login_success', actorId: user.id, targetId: user.id, ip: context.ip });
 
-    return { user: profileOf(user), token: signSession(sessionId, user.id), csrfToken: csrfTokenFor(sessionId) };
+    const company = (await pool.query('SELECT c.name, c.data_access FROM users u JOIN companies c ON c.id = u.company_id WHERE u.id = $1', [user.id])).rows[0];
+    return { user: profileOf({ ...user, companyName: company?.name, businessAccess: company?.data_access }), token: signSession(sessionId, user.id), csrfToken: csrfTokenFor(sessionId) };
 }
 
 export async function logout(user, session, context) {
@@ -65,7 +68,7 @@ export async function logout(user, session, context) {
 /** Fresh profile for /auth/me (reads the row again, so edits made by an admin show immediately). */
 export async function currentProfile(user, session) {
     const row = await userModel.getUser(pool, user.id);
-    return { user: { ...profileOf(row), designation: row.designation, department: row.department, employee_id: row.employee_id, last_login_at: row.last_login_at }, csrfToken: csrfTokenFor(session.id) };
+    return { user: { ...profileOf({ ...row, companyName: user.companyName, businessAccess: user.businessAccess }), designation: row.designation, department: row.department, employee_id: row.employee_id, last_login_at: row.last_login_at }, csrfToken: csrfTokenFor(session.id) };
 }
 
 export async function changePassword(user, session, body, context) {

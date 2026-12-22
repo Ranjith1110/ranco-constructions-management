@@ -101,7 +101,7 @@ const AttendanceRecords = ({ projectId, projectName, refresh, categories, canWag
         <section aria-label="Attendance records" className="flex flex-col gap-3">
             <div className="flex flex-wrap items-end justify-between gap-2">
                 <h2 className="text-base font-bold text-(--cms-ink)">Attendance records</h2>
-                <div role="tablist" aria-label="Report view" className="flex gap-2">{[['worker', 'By Worker'], ['day', 'By Day']].map(([k, label]) => <button key={k} role="tab" aria-selected={f.view === k} type="button" onClick={() => set('view')(k)} className={`rounded-md px-3 py-1.5 text-[13px] font-semibold ${f.view === k ? 'bg-primary text-white' : 'cms-panel text-(--cms-ink-2)'}`}>{label}</button>)}</div>
+                <div role="tablist" aria-label="Report view" className="flex gap-2">{[['worker', 'By Worker'], ['day', 'By Day']].map(([k, label]) => <button key={k} role="tab" aria-selected={f.view === k} type="button" onClick={() => set('view')(k)} className={`rounded-md px-3 py-1.5 text-[13px] font-semibold ${f.view === k ? 'bg-primary text-(--cms-on-primary)' : 'cms-panel text-(--cms-ink-2)'}`}>{label}</button>)}</div>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <FilterSelect ariaLabel="Project scope" value={f.scope} onChange={set('scope')} options={[{ value: 'project', label: projectName ? `Selected project: ${projectName}` : 'Selected project' }, { value: 'all', label: 'All accessible projects' }]} />

@@ -7,7 +7,7 @@ import { ACCESS_KEYS, ACCESS_LABEL } from './workflowFormat';
 const VIEWS = [['journey', 'Role journey'], ['matrix', 'All roles matrix']];
 
 // Read-only explorer of what each role can do today. It describes access; it never changes it.
-const WorkflowCom = () => {
+const WorkflowCom = ({ embedded = false, companyId }) => {
     const [roles, setRoles] = useState([]);
     const [modules, setModules] = useState([]);
     const [role, setRole] = useState('admin');
@@ -17,23 +17,23 @@ const WorkflowCom = () => {
 
     useEffect(() => {
         const controller = new AbortController();
-        workflowApi.roles(controller.signal).then((d) => setRoles(d.roles)).catch((e) => { if (e.name !== 'AbortError') setError(e.message); });
-        workflowApi.matrix({}, controller.signal).then((d) => setModules(d.groups.map((g) => ({ key: g.module, name: g.name })))).catch(() => {});
+        workflowApi.roles({ company_id: companyId }, controller.signal).then((d) => setRoles(d.roles)).catch((e) => { if (e.name !== 'AbortError') setError(e.message); });
+        workflowApi.matrix({ company_id: companyId }, controller.signal).then((d) => setModules(d.groups.map((g) => ({ key: g.module, name: g.name })))).catch(() => {});
         return () => controller.abort();
-    }, []);
+    }, [companyId]);
 
     useEffect(() => {
         const controller = new AbortController();
-        workflowApi.journey(role, controller.signal).then((d) => { setJourney(d); setError(''); }).catch((e) => { if (e.name !== 'AbortError') setError(e.message); });
+        workflowApi.journey(role, { company_id: companyId }, controller.signal).then((d) => { setJourney(d); setError(''); }).catch((e) => { if (e.name !== 'AbortError') setError(e.message); });
         return () => controller.abort();
-    }, [role]);
+    }, [role, companyId]);
 
     const current = roles.find((r) => r.key === role);
 
     return (
-        <div className="cms-page flex w-full min-w-0 flex-col gap-4">
-            <div className="cms-feature-header flex shrink-0 flex-col gap-1">
-                <h1 className="text-(--cms-ink)">Workflow</h1>
+        <div className={`flex w-full min-w-0 flex-col gap-4 ${embedded ? '' : 'cms-page'}`}>
+            <div className="flex shrink-0 flex-col gap-1">
+                {!embedded && <h1 className="text-(--cms-ink)">Workflow</h1>}
                 <p className="text-[13px] text-(--cms-ink-2)">What each role can do today, taken from how the server behaves. This page only shows access; it cannot change it.</p>
             </div>
             {error && <p role="alert" className="text-sm text-(--cms-danger)">{error}</p>}
@@ -55,7 +55,7 @@ const WorkflowCom = () => {
             )}
 
             {view === 'journey' && (journey && journey.role.key === role ? <RoleJourney key={role} journey={journey} /> : !error && <p className="text-sm text-(--cms-muted)">Loading journey…</p>)}
-            {view === 'matrix' && <RoleMatrix roles={roles} modules={modules} focusRole={role} />}
+            {view === 'matrix' && <RoleMatrix roles={roles} modules={modules} focusRole={role} companyId={companyId} />}
         </div>
     );
 };

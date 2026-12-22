@@ -48,6 +48,8 @@ export const RULES = Object.freeze({
     attendance_staff: (role) => ({ access: yes(STAFF_ATTENDANCE_ROLES.includes(role)) }),
     // authorizeRoles('admin') or an explicit admin check.
     admin: (role) => ({ access: yes(role === 'admin') }),
+    // Super Admin only: no business role (the roles described here) has it.
+    super_admin: () => ({ access: ACCESS.REFUSED }),
     // canManage(): admin and project manager.
     manager: (role) => ({ access: yes(canManage(asUser(role))) }),
     // canViewFinance(): admin, project manager, accountant.
@@ -214,7 +216,7 @@ export const ACTIONS = Object.freeze([
 
     A('audit', 'View the audit trail and record history', 'GET', '/api/audit-trail', 'admin', { screen: '/audit-trail', probe: { method: 'get', path: '/api/audit-trail' } }),
     A('audit', 'Export the audit trail for an auditor', 'POST', '/api/audit-trail/export', 'admin', { screen: '/audit-trail', probe: { method: 'post', path: '/api/audit-trail/export', body: {} } }),
-    A('workflow', 'View the workflow and role matrix', 'GET', '/api/workflow/matrix', 'admin', { screen: '/workflow', probe: { method: 'get', path: '/api/workflow/matrix' } }),
+    A('workflow', 'View the workflow and role matrix', 'GET', '/api/workflow/matrix', 'super_admin', { probe: { method: 'get', path: '/api/workflow/matrix' } }),
 
     A('inventory', 'View stock, issue log, transfers and approvals', 'GET', '/api/inventory/stock', 'staff', { screen: '/inventory', note: 'A site engineer sees only warehouses and the site stores of assigned projects, without costs.', probe: { method: 'get', path: '/api/inventory/stock' } }),
     A('inventory', 'Register materials, categories and warehouses', 'POST', '/api/inventory/materials', 'procure', { screen: '/inventory', probe: { method: 'post', path: '/api/inventory/materials', body: {} } }),
@@ -243,7 +245,7 @@ export const ACTIONS = Object.freeze([
     A('payroll', 'Create, calculate, review, process or cancel a payroll run', 'POST', '/api/payroll/runs', 'admin', { screen: '/finance/payroll' }),
     A('payroll', 'Pay a salary line', 'POST', '/api/payroll/lines/:id/pay', 'admin', { screen: '/finance/payroll' }),
     A('payroll', 'Record a staff advance', 'POST', '/api/payroll/advances', 'admin', { screen: '/finance/payroll' }),
-    A('users', 'Restrict what a role or a person may do', 'PUT', '/api/permissions/restrictions', 'admin', { screen: '/users/role-access', probe: { method: 'put', path: '/api/permissions/restrictions', body: {} } }),
+    A('users', 'Restrict what a role or a person may do', 'PUT', '/api/permissions/restrictions', 'super_admin', { probe: { method: 'put', path: '/api/permissions/restrictions', body: {} } }),
     NI('portals', 'Client portal (own projects and field updates)', 'A client workspace exists in the web app but every server API refuses the client role.', '/projects'),
     NI('portals', 'Vendor portal (bid invitations)', 'A vendor workspace exists in the web app but every server API refuses the vendor role.', '/bid-invitations'),
 ]);

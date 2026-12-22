@@ -62,7 +62,7 @@ const CompanyBalanceSheet = ({ projects, notify }) => {
                 <>
                     <p className="text-xs text-(--cms-muted)">{data.report_type} Showing {periodNote(data.period)} · {data.timezone}. Contract and invoice figures cover the selected projects; cash figures cover the selected period.</p>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <StatCard label="Total contract value" value={<Money value={c.total_contract_value} />} note={`Revised ${c.revised_contract_value.toLocaleString('en-IN')}`} tone="text-(--cms-accent)" />
+                        <StatCard label="Total contract value" value={<Money value={c.total_contract_value} />} note={`Revised ${c.revised_contract_value.toLocaleString('en-IN')}`} tone="text-(--cms-accent-text)" />
                         <StatCard label="Client payments received" value={<Money value={c.client_payments_received} />} note="All time, selected projects" tone="text-(--cms-success)" />
                         <StatCard label="Total outgoing (period)" value={<Money value={c.total_outgoing} />} note="Net of reversals" tone="text-(--cms-danger)" />
                         <StatCard label="Net cash (period)" value={<Money value={c.net_cash} />} note={`Closing ledger balance ${l.closing_balance.toLocaleString('en-IN')}`} />
@@ -112,7 +112,7 @@ const CompanyBalanceSheet = ({ projects, notify }) => {
                                             <tr key={r.key} className="border-b border-(--cms-line)">
                                                 <td className={`${td} whitespace-nowrap`}>{formatDate(r.date)}</td>
                                                 <td className={`${td} whitespace-nowrap`}>{r.voucher_no}{r.reference && <span className="block text-xs text-(--cms-muted)">Ref {r.reference}</span>}</td>
-                                                <td className={td}>{r.project_id ? <Link className="text-(--cms-accent) hover:underline" to={rolePath(`/projects/${r.project_id}/finance`)}>{r.project_name}</Link> : r.project_name}</td>
+                                                <td className={td}>{r.project_id ? <Link className="text-(--cms-accent-text) hover:underline" to={rolePath(`/projects/${r.project_id}/finance`)}>{r.project_name}</Link> : r.project_name}</td>
                                                 <td className={td}>{r.source}</td>
                                                 <td className={`${td} max-w-[260px]`}>{r.description}{r.party && <span className="block text-xs text-(--cms-muted)">{r.party}</span>}</td>
                                                 <td className={`${td} text-end`}>{r.credit ? <Money value={r.credit} tone="text-(--cms-success)" /> : ''}</td>

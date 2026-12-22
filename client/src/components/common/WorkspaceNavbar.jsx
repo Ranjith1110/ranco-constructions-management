@@ -13,7 +13,9 @@ const timeFormat = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '
 const SEGMENT_LABELS = {
     'field-operations': 'Field Operations',
     'company-settings': 'Company Settings',
-    'role-access': 'Role access',
+    'roles-matrix': 'All Roles Matrix',
+    palette: 'Company Branding',
+    admins: 'Admins',
     'my-attendance': 'My Attendance',
     'bid-invitations': 'Bid Invitations',
     '3d-viewer': '3D drawings',
@@ -36,6 +38,7 @@ const SINGULAR = {
     clients: 'Client',
     vendors: 'Vendor',
     users: 'User',
+    admins: 'Admin',
     estimates: 'Estimate',
     products: 'Products',
     income: 'Income',
@@ -48,7 +51,6 @@ const NESTED_TITLES = {
     procurement: () => 'Procurement',
     '3d-viewer': () => '3D drawings',
     payroll: () => 'Payroll',
-    'role-access': () => 'Role access',
     'add-income': () => 'Add income',
     'add-expense': () => 'Add expense',
 };
@@ -94,8 +96,8 @@ const ProfileMenu = ({ name, role, email, initials, showDetails }) => {
                 <span className="cms-topbar-avatar" aria-hidden="true">{initials}</span>
                 {showDetails && (
                     <span className="hidden min-w-0 leading-tight lg:block" aria-hidden="true">
-                        <span className="block max-w-36 truncate text-[13px] font-semibold text-(--cms-ink)">{name}</span>
-                        <span className="block max-w-36 truncate text-xs text-(--cms-muted)">{role}</span>
+                        <span className="block max-w-36 truncate text-[13px] font-semibold text-(--cms-nav-text)">{name}</span>
+                        <span className="block max-w-36 truncate text-xs text-(--cms-nav-muted)">{role}</span>
                     </span>
                 )}
             </button>
@@ -120,15 +122,17 @@ const ProfileMenu = ({ name, role, email, initials, showDetails }) => {
 
 const WorkspaceNavbar = ({ name, role, email }) => {
     const { pathname } = useLocation();
-    const { isDarkMode, toggleTheme } = useTheme();
+    const { isDarkMode, toggleTheme, brandLogo } = useTheme();
     const navigate = useNavigate();
     const [date, setDate] = useState(() => new Date());
     const [searchOpen, setSearchOpen] = useState(false);
     const { user } = useAuth();
-    const searchable = SEARCH_ROLES.includes(user?.role);
+    const businessAccess = user?.business_access !== false;
+    const searchable = businessAccess && SEARCH_ROLES.includes(user?.role);
 
     const segments = pathname.split('/').filter(Boolean).slice(1);
-    const crumbs = segments.length ? segments.map(labelFor) : ['Dashboard'];
+    // The platform administrator has no dashboard: its home screen is Admin Management.
+    const crumbs = segments.length ? segments.map(labelFor) : [pathname.startsWith('/super-admin') ? 'Admin Management' : 'Dashboard'];
     const section = crumbs[0];
     const trail = crumbs.slice(1);
     const rolePath = '/' + pathname.split('/').filter(Boolean)[0];
@@ -209,7 +213,8 @@ const WorkspaceNavbar = ({ name, role, email }) => {
         </button>
     );
 
-    const notificationsButton = <NotificationBell />;
+    // Notifications are business events; the platform administrator has none (the server refuses the request).
+    const notificationsButton = user?.role === 'super_admin' || !businessAccess ? null : <NotificationBell />;
 
     return (
         <header className="cms-topbar">
@@ -221,7 +226,7 @@ const WorkspaceNavbar = ({ name, role, email }) => {
                                 <FiArrowLeft size={20} aria-hidden="true" />
                             </button>
                         ) : (
-                            <img src="/logo.png" alt="" className="cms-appbar-logo" />
+                            <img src={brandLogo ?? '/logo.png'} alt="" className="cms-appbar-logo" data-custom={brandLogo ? 'true' : undefined} />
                         )}
                         <div className="cms-appbar-heading">
                             {isNested ? (
@@ -231,7 +236,7 @@ const WorkspaceNavbar = ({ name, role, email }) => {
                                 </>
                             ) : (
                                 <>
-                                    <p className="cms-appbar-title">Vasantha</p>
+                                    <p className="cms-appbar-title">Ranco</p>
                                     <p className="cms-appbar-subtitle">{role}</p>
                                 </>
                             )}
@@ -259,7 +264,7 @@ const WorkspaceNavbar = ({ name, role, email }) => {
                         {trail.map((crumb, i) => (
                             <li key={`${crumb}-${i}`} className="hidden min-w-0 items-center gap-1.5 md:flex">
                                 <FiChevronRight size={13} className="shrink-0" aria-hidden="true" />
-                                <span className={`truncate ${i === trail.length - 1 ? 'text-(--cms-ink)' : ''}`} aria-current={i === trail.length - 1 ? 'page' : undefined}>{crumb}</span>
+                                <span className={`truncate ${i === trail.length - 1 ? 'text-(--cms-nav-text)' : ''}`} aria-current={i === trail.length - 1 ? 'page' : undefined}>{crumb}</span>
                             </li>
                         ))}
                     </ol>
@@ -271,11 +276,11 @@ const WorkspaceNavbar = ({ name, role, email }) => {
                     <button type="button" className="cms-topbar-search hidden w-56 cursor-pointer text-left md:flex xl:w-72" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
                         <FiSearch size={15} className="shrink-0" aria-hidden="true" />
                         <span className="min-w-0 flex-1 truncate">Search…</span>
-                        <kbd className="shrink-0 rounded border border-(--cms-line) px-1.5 text-[11px]">{SHORTCUT}</kbd>
+                        <kbd className="shrink-0 rounded border border-(--cms-nav-line) px-1.5 text-[11px]">{SHORTCUT}</kbd>
                     </button>
                 )}
                 {searchable && <button type="button" className="cms-icon-button md:hidden" onClick={() => setSearchOpen(true)} aria-label="Search"><FiSearch size={18} aria-hidden="true" /></button>}
-                <time dateTime={date.toISOString()} className="hidden whitespace-nowrap px-2 text-[13px] tabular-nums text-(--cms-muted) xl:block">
+                <time dateTime={date.toISOString()} className="hidden whitespace-nowrap px-2 text-[13px] tabular-nums text-(--cms-nav-muted) xl:block">
                     {dateFormat.format(date)} · {timeFormat.format(date)}
                 </time>
                 <span className="cms-topbar-divider mx-1 hidden xl:block" aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import pool from '../config/db.js';
 import { CORRECTION_CLASSES, MAX_RANGE_DAYS, STAFF_ATTENDANCE_ROLES } from '../config/attendanceConfig.js';
 import { env } from '../config/env.js';
@@ -341,7 +342,7 @@ export async function exportHistory(user, query = {}) {
 // ---- administrator: grid, corrections, weekly offs, holidays, payroll inputs ------------------------------------------
 
 async function staffList(db) {
-  return (await db.query("SELECT id, name, role, designation, employee_id FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) ORDER BY name", [STAFF_ATTENDANCE_ROLES])).rows;
+  return (await db.query(`SELECT id, name, role, designation, employee_id FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) AND ${worksOnBusinessData()} ORDER BY name`, [STAFF_ATTENDANCE_ROLES])).rows;
 }
 
 export async function overview(user, query = {}) {
@@ -361,7 +362,7 @@ export async function staffDay(user, userId, dateText) {
   requireAdmin(user);
   const d = v.date(dateText, 'Date');
   const { today: date } = await clock();
-  const target = (await pool.query('SELECT id, name FROM users WHERE id = $1 AND deleted_at IS NULL AND role = ANY($2)', [userId, STAFF_ATTENDANCE_ROLES])).rows[0];
+  const target = (await pool.query(`SELECT id, name FROM users WHERE id = $1 AND deleted_at IS NULL AND role = ANY($2) AND ${worksOnBusinessData()}`, [userId, STAFF_ATTENDANCE_ROLES])).rows[0];
   if (!target) throw bad(404, 'Staff member not found');
   const [day] = await buildDays(pool, userId, d, d, date);
   return { user: target, timezone: TZ, day: { ...publicDay(day), session: day.session } };
@@ -379,7 +380,7 @@ export async function correct(user, body, ip) {
   return withTransaction(async (db) => {
     const { now, today: date } = await clock(db);
     if (workDate > date) throw bad(400, 'Attendance cannot be corrected for a future date');
-    const target = (await db.query(`SELECT u.id, u.name, ${startDateSql('u')}::text AS start_date FROM users u WHERE u.id = $1 AND u.deleted_at IS NULL AND u.role = ANY($2) FOR UPDATE OF u`, [userId, STAFF_ATTENDANCE_ROLES])).rows[0];
+    const target = (await db.query(`SELECT u.id, u.name, ${startDateSql('u')}::text AS start_date FROM users u WHERE u.id = $1 AND u.deleted_at IS NULL AND u.role = ANY($2) AND ${worksOnBusinessData('u')} FOR UPDATE OF u`, [userId, STAFF_ATTENDANCE_ROLES])).rows[0];
     if (!target) throw bad(404, 'Staff member not found');
     if (target.id === user.id) throw bad(403, 'You cannot correct your own attendance');
     if (workDate < target.start_date) throw bad(400, `${target.name}'s attendance starts on ${target.start_date}; earlier dates cannot be recorded or corrected`, 'BEFORE_JOINING');

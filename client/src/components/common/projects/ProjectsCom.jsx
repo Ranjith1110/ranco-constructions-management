@@ -24,7 +24,7 @@ const StatCard = ({ label, value, icon: Icon, tone = 'neutral', active, onClick,
             type={onClick ? 'button' : undefined}
             onClick={onClick}
             aria-pressed={onClick ? Boolean(active) : undefined}
-            className={`group relative flex flex-col justify-between overflow-hidden rounded-lg border p-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-all duration-200 ${active ? 'border-primary/40 bg-blue-50/30 dark:border-(--cms-accent)/40 dark:bg-blue-900/10' : 'border-(--cms-line) bg-(--cms-surface)'} ${onClick ? 'cursor-pointer hover:border-(--cms-line-strong)' : ''}`}
+            className={`group relative flex flex-col justify-between overflow-hidden rounded-lg border p-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-all duration-200 ${active ? 'border-primary/40 bg-(--cms-selection) dark:border-(--cms-accent)/40 dark:bg-blue-900/10' : 'border-(--cms-line) bg-(--cms-surface)'} ${onClick ? 'cursor-pointer hover:border-(--cms-line-strong)' : ''}`}
         >
             <div className="flex items-start justify-between">
                 <p className={`flex items-center gap-1.5 text-xs font-semibold ${tone === 'negative' ? 'text-(--cms-danger)' : tone === 'positive' ? 'text-(--cms-success)' : 'text-(--cms-muted)'}`}>{label}</p>
@@ -209,7 +209,7 @@ const ProjectsCom = () => {
                             {data.projects.map((row) => (
                                 <tr key={row.id} onClick={() => !filters.deleted && navigate(rolePath(`/projects/${row.id}`))} className={`${filters.deleted ? 'opacity-70' : 'cursor-pointer'} transition-colors duration-200 hover:bg-(--cms-subtle)`}>
                                     <td data-label="Project" className="px-4 py-4">
-                                        <a href={rolePath(`/projects/${row.id}`)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(rolePath(`/projects/${row.id}`)); }} className="font-bold text-(--cms-ink) hover:text-(--cms-accent)">{row.name}</a>
+                                        <a href={rolePath(`/projects/${row.id}`)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(rolePath(`/projects/${row.id}`)); }} className="font-bold text-(--cms-ink) hover:text-(--cms-accent-text)">{row.name}</a>
                                         <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-(--cms-muted)"><FiMapPin size={10} /> {row.location || '—'}</p>
                                     </td>
                                     <td data-label="Client" className="px-4 py-4 font-medium text-(--cms-ink-2)">{row.client_name || '—'}</td>
@@ -227,7 +227,7 @@ const ProjectsCom = () => {
                                     </td>
                                     {canManage && (
                                         <td data-label="Actions" className="px-4 py-4">
-                                            {filters.deleted ? <button type="button" onClick={(e) => { e.stopPropagation(); restore(row); }} className="text-xs font-semibold text-(--cms-accent) hover:underline">Restore</button> : <button type="button" aria-label={`Delete ${row.name}`} onClick={(e) => { e.stopPropagation(); setDeleteError(''); setToDelete(row); }} className="flex h-8 w-8 items-center justify-center rounded border border-(--cms-line) text-(--cms-muted) hover:text-(--cms-danger)"><FiTrash2 size={14} /></button>}
+                                            {filters.deleted ? <button type="button" onClick={(e) => { e.stopPropagation(); restore(row); }} className="text-xs font-semibold text-(--cms-accent-text) hover:underline">Restore</button> : <button type="button" aria-label={`Delete ${row.name}`} onClick={(e) => { e.stopPropagation(); setDeleteError(''); setToDelete(row); }} className="flex h-8 w-8 items-center justify-center rounded border border-(--cms-line) text-(--cms-muted) hover:text-(--cms-danger)"><FiTrash2 size={14} /></button>}
                                         </td>
                                     )}
                                 </tr>

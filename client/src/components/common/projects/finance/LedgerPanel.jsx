@@ -46,7 +46,7 @@ const LedgerPanel = ({ projectId, version, onOpenSource }) => {
                                     <td className="px-3 py-2 whitespace-nowrap text-(--cms-muted)">{formatDate(r.date)}</td>
                                     <td className="px-3 whitespace-nowrap font-semibold">{r.voucher_no}</td>
                                     <td className="px-3 text-(--cms-ink-2)">{r.particulars}</td>
-                                    <td className="px-3 whitespace-nowrap">{SOURCE_TABS[r.source_module] ? <button type="button" className="font-semibold text-(--cms-accent) hover:underline" onClick={() => onOpenSource(SOURCE_TABS[r.source_module])}>{SOURCE_LABEL[r.source_module]}</button> : (SOURCE_LABEL[r.source_module ?? 'manual'] ?? r.source_module)}</td>
+                                    <td className="px-3 whitespace-nowrap">{SOURCE_TABS[r.source_module] ? <button type="button" className="font-semibold text-(--cms-accent-text) hover:underline" onClick={() => onOpenSource(SOURCE_TABS[r.source_module])}>{SOURCE_LABEL[r.source_module]}</button> : (SOURCE_LABEL[r.source_module ?? 'manual'] ?? r.source_module)}</td>
                                     <td className="px-3 text-right tabular-nums text-(--cms-success)">{r.credit ? formatINR(r.credit) : ''}</td>
                                     <td className="px-3 text-right tabular-nums text-(--cms-danger)">{r.debit ? formatINR(r.debit) : ''}</td>
                                     <td className={`px-3 text-right tabular-nums ${r.running_balance < 0 ? 'text-(--cms-danger)' : ''}`}>{formatINR(r.running_balance)}</td>

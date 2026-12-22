@@ -25,9 +25,9 @@ const LocationMap = ({ latitude, longitude, radius, unavailableText = 'Enter val
                     <svg viewBox="0 0 320 200" role="img" className="block h-auto max-h-64 w-full" aria-label={`Map preview: marker at ${lat.toFixed(6)}, ${lon.toFixed(6)}${radiusOk ? ` with an allowed radius of ${label}` : ''}`}>
                         <defs><pattern id="cms-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--cms-line)" strokeWidth="0.6" /></pattern></defs>
                         <rect width="320" height="200" fill="url(#cms-grid)" />
-                        {radiusOk && <circle cx="160" cy="100" r="78" fill="var(--cms-brand, #2C59A0)" fillOpacity="0.14" stroke="var(--cms-brand, #2C59A0)" strokeWidth="1.5" strokeDasharray="5 4" />}
-                        <circle cx="160" cy="100" r="6" fill="var(--cms-brand, #2C59A0)" stroke="#fff" strokeWidth="2" />
-                        {radiusOk && <><line x1="160" y1="100" x2="238" y2="100" stroke="var(--cms-brand, #2C59A0)" strokeWidth="1" /><text x="199" y="94" textAnchor="middle" fontSize="11" fill="var(--cms-ink)">{label}</text></>}
+                        {radiusOk && <circle cx="160" cy="100" r="78" fill="var(--cms-brand, #0A3A34)" fillOpacity="0.14" stroke="var(--cms-brand, #0A3A34)" strokeWidth="1.5" strokeDasharray="5 4" />}
+                        <circle cx="160" cy="100" r="6" fill="var(--cms-brand, #0A3A34)" stroke="#fff" strokeWidth="2" />
+                        {radiusOk && <><line x1="160" y1="100" x2="238" y2="100" stroke="var(--cms-brand, #0A3A34)" strokeWidth="1" /><text x="199" y="94" textAnchor="middle" fontSize="11" fill="var(--cms-ink)">{label}</text></>}
                         <text x="12" y="20" fontSize="11" fill="var(--cms-muted)">N ↑</text>
                     </svg>
                 )}

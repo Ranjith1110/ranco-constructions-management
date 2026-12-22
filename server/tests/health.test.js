@@ -20,12 +20,12 @@ describe('health endpoints', () => {
 
   test('GET /api/health/ready is 503 (never falsely healthy) and leaks nothing when the database fails [mocked]', async (t) => {
     t.mock.method(pool, 'query', async () => {
-      throw Object.assign(new Error('password authentication failed for user "vasantha_admin" at 10.2.3.4'), { code: '28P01' });
+      throw Object.assign(new Error('password authentication failed for user "ranco_admin" at 10.2.3.4'), { code: '28P01' });
     });
     const res = await request(app).get('/api/health/ready');
     assert.equal(res.status, 503);
     assert.equal(res.body.status, 'unavailable');
-    assert.doesNotMatch(JSON.stringify(res.body), /vasantha_admin|10\.2\.3\.4|password/);
+    assert.doesNotMatch(JSON.stringify(res.body), /ranco_admin|10\.2\.3\.4|password/);
   });
 
   test('GET /api/health/ready is 200 against the real test database', { skip: SKIP_NO_DATABASE }, async () => {

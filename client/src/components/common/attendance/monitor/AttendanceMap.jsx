@@ -17,10 +17,10 @@ const Plan = ({ lat, lon, accuracy, expected, radius }) => {
     const ex = px + o.x * scale; const ey = py - o.y * scale;
     return (
         <>
-            <circle cx={ex} cy={ey} r={Math.max(radius * scale, 3)} fill="var(--cms-success, #15803d)" fillOpacity="0.1" stroke="var(--cms-success, #15803d)" />
-            {accuracy !== null && <circle cx={px} cy={py} r={accuracy * scale} fill="var(--cms-brand, #2C59A0)" fillOpacity="0.12" stroke="var(--cms-brand, #2C59A0)" strokeDasharray="4 3" />}
-            <rect x={ex - 5} y={ey - 5} width="10" height="10" fill="var(--cms-success, #15803d)" stroke="#fff" strokeWidth="1.5" />
-            <circle cx={px} cy={py} r="5" fill="var(--cms-brand, #2C59A0)" stroke="#fff" strokeWidth="2" />
+            <circle cx={ex} cy={ey} r={Math.max(radius * scale, 3)} fill="var(--cms-success, #0D5F53)" fillOpacity="0.1" stroke="var(--cms-success, #0D5F53)" />
+            {accuracy !== null && <circle cx={px} cy={py} r={accuracy * scale} fill="var(--cms-brand, #0A3A34)" fillOpacity="0.12" stroke="var(--cms-brand, #0A3A34)" strokeDasharray="4 3" />}
+            <rect x={ex - 5} y={ey - 5} width="10" height="10" fill="var(--cms-success, #0D5F53)" stroke="#fff" strokeWidth="1.5" />
+            <circle cx={px} cy={py} r="5" fill="var(--cms-brand, #0A3A34)" stroke="#fff" strokeWidth="2" />
         </>
     );
 };
@@ -41,8 +41,8 @@ const AttendanceMap = ({ title, latitude, longitude, accuracy, expected, radius 
                         <rect width="320" height="130" fill={`url(#att-grid-${title.replace(/\W/g, '')})`} />
                         {expected && radius ? <Plan lat={lat} lon={lon} accuracy={acc} expected={expected} radius={radius} /> : (
                             <>
-                                {acc !== null && <circle cx="160" cy="65" r="38" fill="var(--cms-brand, #2C59A0)" fillOpacity="0.12" stroke="var(--cms-brand, #2C59A0)" strokeDasharray="4 3" />}
-                                <circle cx="160" cy="65" r="6" fill="var(--cms-brand, #2C59A0)" stroke="#fff" strokeWidth="2" />
+                                {acc !== null && <circle cx="160" cy="65" r="38" fill="var(--cms-brand, #0A3A34)" fillOpacity="0.12" stroke="var(--cms-brand, #0A3A34)" strokeDasharray="4 3" />}
+                                <circle cx="160" cy="65" r="6" fill="var(--cms-brand, #0A3A34)" stroke="#fff" strokeWidth="2" />
                             </>
                         )}
                     </svg>

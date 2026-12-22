@@ -10,7 +10,7 @@ const LeadStageBar = ({ stage, onSelect, disabled }) => {
         const passed = !current && (stage === 'won' ? ACTIVE_STAGE_IDS.includes(item.id) : currentIndex > ACTIVE_STAGE_IDS.indexOf(item.id) && ACTIVE_STAGE_IDS.includes(item.id));
         let tone = 'text-(--cms-muted) hover:bg-(--cms-subtle) hover:text-(--cms-ink)';
         if (passed) tone = 'bg-(--cms-warning-bg) text-(--cms-warning) hover:bg-(--cms-subtle)';
-        if (current) tone = 'bg-(--cms-brand-fill) text-white';
+        if (current) tone = 'bg-(--cms-brand-fill) text-(--cms-on-brand)';
         return { current, tone, extra };
     };
 

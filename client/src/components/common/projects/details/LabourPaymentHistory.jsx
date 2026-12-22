@@ -11,7 +11,7 @@ export const LabourPaymentHistory = ({ projectId, worker, version }) => {
     const { data, error, loading } = useResource((signal) => (open ? projectApi.labourPayments(projectId, worker.id, signal) : Promise.resolve(null)), [open, projectId, worker.id, version, worker.paid_total]);
     return (
         <div>
-            <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent)">{open ? 'Hide payment history' : 'Payment history'}</button>
+            <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent-text)">{open ? 'Hide payment history' : 'Payment history'}</button>
             {open && (error ? <p className="mt-2 text-xs text-(--cms-danger)">{error}</p> : loading || !data ? <p className="mt-2 text-xs text-(--cms-muted)">Loading…</p> : data.payments.length === 0 ? <p className="mt-2 text-xs text-(--cms-muted)">No payments yet.</p> : (
                 <ul className="mt-2 flex flex-col gap-1.5">
                     {data.payments.map((p) => (

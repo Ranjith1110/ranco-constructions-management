@@ -18,8 +18,12 @@ export async function createSession(db, { id, userId, expiresAt, userAgent }) {
 export async function findActiveSession(sessionId) {
     const { rows } = await pool.query(
         `SELECT s.id AS session_id, s.expires_at, s.revoked_at,
-                u.id, u.name, u.email, u.role, u.status, u.must_change_password, u.deleted_at
+                u.id, u.name, u.email, u.role, u.status, u.must_change_password, u.deleted_at,
+                u.company_id AS branding_company_id, COALESCE(u.company_id, p.id) AS company_id,
+                c.name AS company_name, COALESCE(c.data_access, true) AS business_access
            FROM auth_sessions s JOIN users u ON u.id = s.user_id
+           LEFT JOIN companies c ON c.id = u.company_id
+           LEFT JOIN companies p ON p.data_access
           WHERE s.id = $1`,
         [sessionId]
     );

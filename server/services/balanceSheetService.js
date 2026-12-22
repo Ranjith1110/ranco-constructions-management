@@ -129,7 +129,7 @@ export async function exportExcel(user, projectId, query) {
     const h = (v) => ({ v, style: 'head' });
     const c = d.cards;
     const summary = [
-        [b('Vasantha Construction Management')], [b(`Project Balance Sheet - ${d.project.name}`)], ['Client', d.project.client_name ?? ''], ['Period', periodText(d.period)], ['Time zone', d.period.timezone], [],
+        [b('Ranco Construction Management')], [b(`Project Balance Sheet - ${d.project.name}`)], ['Client', d.project.client_name ?? ''], ['Period', periodText(d.period)], ['Time zone', d.period.timezone], [],
         [b('Contract')], ['Original budget', m(c.total_budget)], ['Approved variations (non-cash)', m(c.approved_variations)], ['Revised contract', m(c.revised_contract)],
         ['Outstanding from client (revised contract - client receipts to date)', m(c.outstanding_from_client)], ['Budget remaining (original budget - cash paid to date)', m(c.budget_remaining)], [],
         [b('Cash for the selected period')], ['Opening balance', m(d.ledger.opening_balance)], ['Total receipts (money in)', m(c.money_in)], ['Total payments (money out)', m(c.money_out)], ['Closing balance', mb(d.ledger.closing_balance)], [],
@@ -151,7 +151,7 @@ export async function exportPdf(user, projectId, query) {
     const d = await getBalanceSheet(user, projectId, query);
     const c = d.cards;
     return buildPdf({
-        title: 'Vasantha Construction Management - Project Balance Sheet',
+        title: 'Ranco Construction Management - Project Balance Sheet',
         subtitle: [`Project: ${d.project.name}`, `Client: ${d.project.client_name ?? ''}`, `Period: ${periodText(d.period)}`, `Generated: ${today()} (${d.period.timezone})`],
         sections: [
             { heading: 'Contract (whole project)', lines: [`Original budget: Rs. ${money(c.total_budget)}`, `Approved variations (non-cash): Rs. ${money(c.approved_variations)}`, `Revised contract: Rs. ${money(c.revised_contract)}`, `Outstanding from client: Rs. ${money(c.outstanding_from_client)}`, `Budget remaining (budget - cash paid to date): Rs. ${money(c.budget_remaining)}`] },

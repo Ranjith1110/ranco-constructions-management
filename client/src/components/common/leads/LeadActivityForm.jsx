@@ -46,7 +46,7 @@ const LeadActivityForm = ({ onSubmit, canSchedule }) => {
                             type="button"
                             aria-pressed={selected}
                             onClick={() => setType(item.id)}
-                            className={`cms-tab flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-all ${selected ? 'bg-(--cms-brand-fill) text-white' : 'text-(--cms-muted) hover:bg-(--cms-hover) hover:text-(--cms-ink)'}`}
+                            className={`cms-tab flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-all ${selected ? 'bg-(--cms-brand-fill) text-(--cms-on-brand)' : 'text-(--cms-muted) hover:bg-(--cms-hover) hover:text-(--cms-ink)'}`}
                         >
                             <Icon size={14} aria-hidden="true" /> {item.label}
                         </button>

@@ -22,23 +22,30 @@ describe('permission route mapping', () => {
 
 describe('role and user restrictions (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
   let staff;
-  before(async () => { await initSchema(); staff = await makeStaff(); });
+  let root;
+  let company_id;
+  before(async () => { await initSchema(); staff = await makeStaff(); root = await createUser({ role: 'super_admin' }); company_id = (await pool.query('SELECT id FROM companies WHERE data_access')).rows[0].id; });
   after(async () => {
     await pool.query("DELETE FROM permission_restrictions WHERE role IS NOT NULL");
+    await pool.query('DELETE FROM company_permission_configs');
     await cleanup();
     await closePool();
   });
-  const restrict = (body) => api('put', '/permissions/restrictions', staff.admin, body);
+  const restrict = (body) => api('put', '/permissions/restrictions', root, { company_id, ...body });
   const mine = async (user) => (await api('get', '/permissions/me', user)).body;
 
-  test('only an administrator manages access, and nothing can be granted or applied to an administrator', async () => {
-    for (const u of [staff.pm, staff.accountant, staff.engineer, staff.buyer]) {
+  test('only the Super Admin manages access, including access of administrators', async () => {
+    for (const u of [staff.admin, staff.pm, staff.accountant, staff.engineer, staff.buyer]) {
       assert.equal((await api('get', '/permissions/catalogue', u)).status, 403);
       assert.equal((await api('put', '/permissions/restrictions', u, { role: 'accountant', refused: [] })).status, 403);
     }
     assert.equal((await api('get', '/permissions/catalogue', staff.client)).status, 403);
-    assert.equal((await restrict({ role: 'admin', refused: ['leads.view'] })).status, 400);
-    assert.equal((await restrict({ user_id: staff.admin.id, refused: ['leads.view'] })).status, 409);
+    assert.equal((await restrict({ user_id: staff.admin.id, refused: ['leads.view'] })).status, 200);
+    assert.equal((await api('get', '/leads', staff.admin)).status, 403);
+    assert.equal((await restrict({ user_id: staff.admin.id, refused: [] })).status, 200);
+    assert.equal((await api('get', '/leads', staff.admin)).status, 200);
+    assert.equal((await restrict({ user_id: root.id, refused: ['leads.view'] })).status, 409, 'the Super Admin can not be restricted');
+    assert.equal((await restrict({ role: 'super_admin', refused: [] })).status, 400);
     assert.equal((await restrict({ role: 'accountant', refused: ['payroll.everything'] })).status, 400);
   });
 
@@ -74,7 +81,7 @@ describe('role and user restrictions (real PostgreSQL)', { skip: SKIP_NO_DATABAS
     assert.equal((await restrict({ role: 'site_engineer', refused: [] })).status, 200);
     assert.equal((await api('get', '/finance/overview', staff.engineer)).status, 403, 'removing a restriction returns to the role default');
     await restrict({ role: 'project_manager', refused: ['estimates.view'] });
-    const matrix = (await api('get', '/workflow/matrix?module=estimates', staff.admin)).body;
+    const matrix = (await api('get', `/workflow/matrix?module=estimates&company_id=${company_id}`, root)).body;
     assert.ok(matrix.groups[0].rows.every((r) => r.cells.project_manager.access === 'refused'));
     await restrict({ role: 'project_manager', refused: [] });
   });

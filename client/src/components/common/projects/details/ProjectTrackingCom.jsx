@@ -72,10 +72,10 @@ const ProjectTrackingCom = ({ project, phases, canManage, canTrack, onChanged, n
                     <ol className="relative ml-2 flex flex-col gap-4 border-l-2 border-(--cms-line) pl-6">
                         {feed.updates.map((update) => (
                             <li key={update.id} className="cms-panel relative p-3">
-                                <div className="absolute -left-[31px] top-6 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-white dark:ring-[#0B1120]" />
+                                <div className="absolute -left-[31px] top-6 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-(--cms-canvas)" />
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div className="flex min-w-0 items-center gap-3">
-                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--cms-selection) text-(--cms-accent)"><FiUser size={14} /></div>
+                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--cms-selection) text-(--cms-accent-text)"><FiUser size={14} /></div>
                                         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                                             <span className="text-[13px] font-bold text-(--cms-ink)">{update.author_name ?? 'Removed user'}</span>
                                             <span className="text-xs font-medium text-(--cms-muted)">{formatDate(update.update_date)}</span>

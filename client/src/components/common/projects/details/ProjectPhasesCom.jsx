@@ -143,7 +143,7 @@ const PhaseCrew = ({ phase, canTrack, onManage }) => {
                 </ul>
             )}
             {members.length > CREW_PREVIEW && (
-                <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className="self-start text-xs font-semibold text-(--cms-accent) hover:underline">
+                <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className="self-start text-xs font-semibold text-(--cms-accent-text) hover:underline">
                     {expanded ? 'Show less' : `+${members.length - CREW_PREVIEW} more`}
                 </button>
             )}
@@ -180,8 +180,8 @@ const ProjectPhasesCom = ({ project, phases, canManage, canTrack, onChanged, not
                 <ol className="flex min-w-max gap-4 px-2 pt-2">
                     {phases.map((phase, index) => (
                         <li key={phase.id} className="relative flex w-72 shrink-0 flex-col gap-2">
-                            {index !== phases.length - 1 && <div className="absolute left-10 top-4 -z-10 h-[2px] w-[calc(100%+2rem)] bg-slate-200 dark:bg-white/10" />}
-                            <div className={`flex h-8 w-8 items-center justify-center rounded text-xs font-bold shadow-sm ${phase.status === 'not_started' ? 'bg-slate-200 text-(--cms-muted) dark:bg-slate-400 dark:text-white' : 'bg-primary text-white'}`}>{phase.sequence_order}</div>
+                            {index !== phases.length - 1 && <div className="absolute left-10 top-4 -z-10 h-[2px] w-[calc(100%+2rem)] bg-(--cms-line) dark:bg-white/10" />}
+                            <div className={`flex h-8 w-8 items-center justify-center rounded text-xs font-bold shadow-sm ${phase.status === 'not_started' ? 'bg-(--cms-line) text-(--cms-muted) dark:bg-(--cms-hover) dark:text-(--cms-muted)' : 'bg-primary text-(--cms-on-primary)'}`}>{phase.sequence_order}</div>
                             <div className="cms-panel mt-2 flex flex-col p-3">
                                 <h4 className="flex items-center gap-2 break-words text-lg font-bold text-(--cms-ink)">
                                     {phase.name}

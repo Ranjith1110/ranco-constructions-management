@@ -41,7 +41,7 @@ const CompanyLogoPanel = ({ hasLogo, logoVersion, canEdit, onChanged }) => {
         <div className="cms-panel p-4">
             <h2 className="text-[16px] font-bold text-(--cms-ink)">Company logo</h2>
             <p className="mb-4 mt-1 text-xs font-medium text-(--cms-muted)">Printed at the top of new invoices, quotations, purchase orders and reports. Documents already issued keep the logo they were issued with. PNG (transparent background works best) or JPEG, up to 2 MB.</p>
-            <div className="mb-4 flex min-h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-(--cms-line) bg-white p-4 dark:bg-slate-200">
+            <div className="mb-4 flex min-h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-(--cms-line) bg-white p-4 dark:bg-[#E8E8E8]">
                 {hasLogo && url ? <img src={url} alt="Current company logo" className="max-h-32 max-w-full object-contain" />
                     : hasLogo && loadError ? <p role="alert" className="text-sm text-(--cms-danger)">{loadError}</p>
                         : <div className="flex flex-col items-center gap-1 text-center text-(--cms-muted)"><FiImage size={28} aria-hidden="true" /><p className="text-sm font-medium">No logo uploaded</p></div>}

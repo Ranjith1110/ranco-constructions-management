@@ -52,7 +52,7 @@ const ProjectEquipmentCom = ({ project, caps: projectCaps, notify }) => {
                                             <p className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-(--cms-ink)"><span className="break-words">{d.asset_name}</span><Badge tone={ASSET_STATUS[d.asset_status].tone}>{ASSET_STATUS[d.asset_status].label}</Badge><Badge>{OWNERSHIP[d.ownership]}</Badge></p>
                                             <p className="text-xs text-(--cms-muted)">{d.asset_code} · Deployed {formatDate(d.deployed_on)}{d.expected_return ? ` · due back ${formatDate(d.expected_return)}` : ''}</p>
                                         </div>
-                                        <button type="button" aria-expanded={open === d.id} onClick={() => setOpen(open === d.id ? null : d.id)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent)">{open === d.id ? 'Hide asset details' : 'Asset details'}</button>
+                                        <button type="button" aria-expanded={open === d.id} onClick={() => setOpen(open === d.id ? null : d.id)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent-text)">{open === d.id ? 'Hide asset details' : 'Asset details'}</button>
                                     </div>
                                     <dl className="grid grid-cols-2 gap-2 text-[12px] sm:grid-cols-4">
                                         <div><dt className="text-(--cms-muted)">Hour meter</dt><dd className="font-semibold tabular-nums">{d.hour_meter}</dd></div>

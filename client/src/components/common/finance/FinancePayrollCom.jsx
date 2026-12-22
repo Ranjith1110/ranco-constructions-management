@@ -118,7 +118,7 @@ const FinancePayrollCom = () => {
 
     const header = (
         <div className="cms-feature-header flex flex-col gap-2">
-            <button type="button" onClick={() => navigate(rolePath('/finance'), { replace: true })} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)"><FiArrowLeft size={12} /> Back to finance</button>
+            <button type="button" onClick={() => navigate(rolePath('/finance'), { replace: true })} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)"><FiArrowLeft size={12} /> Back to finance</button>
             <h1 className="text-(--cms-ink)">Payroll</h1>
             <p className="mt-1 text-[12px] font-medium text-(--cms-muted)">Company staff salaries. Separate from construction-labour wages, which come from Field Operations attendance.</p>
         </div>
@@ -140,7 +140,7 @@ const FinancePayrollCom = () => {
             )}
             <div className="custom-scrollbar flex overflow-x-auto border-b border-(--cms-line)" role="tablist" aria-label="Payroll sections">
                 {TABS.map((t) => (
-                    <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`cms-tab shrink-0 border-b-2 px-5 py-3.5 text-xs font-semibold transition-colors ${tab === t ? 'border-primary text-(--cms-accent)' : 'border-transparent text-(--cms-muted) hover:text-(--cms-ink)'}`}>{t.charAt(0) + t.slice(1).toLowerCase()}</button>
+                    <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`cms-tab shrink-0 border-b-2 px-5 py-3.5 text-xs font-semibold transition-colors ${tab === t ? 'border-primary text-(--cms-accent-text)' : 'border-transparent text-(--cms-muted) hover:text-(--cms-ink)'}`}>{t.charAt(0) + t.slice(1).toLowerCase()}</button>
                 ))}
             </div>
 
@@ -157,7 +157,7 @@ const FinancePayrollCom = () => {
                                 <thead><tr className="border-b border-(--cms-line)"><Th>Month</Th><Th>Status</Th><Th right>Staff</Th><Th right>Base salary</Th><Th right>Deductions</Th><Th right>Net salary</Th><Th right>Paid</Th><Th right>Outstanding</Th></tr></thead>
                                 <tbody>{runs.data.runs.map((r) => (
                                     <tr key={r.id} className={`cursor-pointer border-b border-(--cms-line) hover:bg-(--cms-hover) ${selected === r.id ? 'bg-(--cms-selection)' : ''}`} onClick={() => setSelected(r.id)}>
-                                        <td className={td}><button type="button" className="font-semibold text-(--cms-accent) hover:underline" onClick={() => setSelected(r.id)} aria-label={`Open payroll run ${r.month}`}>{r.month}</button></td>
+                                        <td className={td}><button type="button" className="font-semibold text-(--cms-accent-text) hover:underline" onClick={() => setSelected(r.id)} aria-label={`Open payroll run ${r.month}`}>{r.month}</button></td>
                                         <td className={td}><Badge tone={TONE[r.status]}>{label(r.status)}</Badge></td><td className={`${td} text-end`}>{r.staff_count}</td>
                                         <td className={`${td} text-end`}><Money value={r.total_base_salary} /></td><td className={`${td} text-end`}><Money value={r.total_deductions} /></td><td className={`${td} text-end`}><Money value={r.total_net_salary} /></td><td className={`${td} text-end`}><Money value={r.paid} /></td><td className={`${td} text-end`}><Money value={r.outstanding} /></td>
                                     </tr>

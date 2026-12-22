@@ -10,7 +10,7 @@ export default function NotificationRow({ item, onRead, onArchive, onNavigate })
     const open = () => { if (!item.is_read) onRead(item.id); onNavigate?.(); };
     return (
         <li className={`flex gap-3 border-b border-(--cms-line) px-3 py-2.5 last:border-0 ${item.is_read ? '' : 'bg-(--cms-subtle)'}`}>
-            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: item.is_read ? 'transparent' : 'var(--cms-brand, #2C59A0)' }} aria-hidden="true" />
+            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: item.is_read ? 'transparent' : 'var(--cms-brand, #0A3A34)' }} aria-hidden="true" />
             <div className="min-w-0 flex-1">
                 <p className="break-words text-sm font-semibold text-(--cms-ink)">{item.title}{!item.is_read && <span className="sr-only"> (unread)</span>}</p>
                 <p className="break-words text-xs text-(--cms-muted)">{item.message}</p>

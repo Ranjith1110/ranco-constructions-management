@@ -94,7 +94,7 @@ const InvoiceFormDialog = ({ projectId, overview, options, editing, onClose, onS
                                 <button type="button" aria-label={`Remove line ${i + 1}`} disabled={v.lines.length === 1} onClick={() => set({ lines: v.lines.filter((_, idx) => idx !== i) })} className="mb-2 text-(--cms-muted) hover:text-(--cms-danger) disabled:opacity-30"><FiTrash2 size={15} /></button>
                             </div>
                         ))}
-                        <button type="button" onClick={() => set({ lines: [...v.lines, { description: '', quantity: '1', unit_rate: '' }] })} className="flex w-max items-center gap-1 text-xs font-semibold text-(--cms-accent)"><FiPlus size={12} /> Add line</button>
+                        <button type="button" onClick={() => set({ lines: [...v.lines, { description: '', quantity: '1', unit_rate: '' }] })} className="flex w-max items-center gap-1 text-xs font-semibold text-(--cms-accent-text)"><FiPlus size={12} /> Add line</button>
                         {errors.lines && <p className="text-[12.5px] text-(--cms-danger)">{errors.lines}</p>}
                         <p className="text-xs text-(--cms-muted)">Lines total {formatINR(itemTotal)} before GST.</p>
                     </div>

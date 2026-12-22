@@ -312,7 +312,7 @@ export async function exportExcel(user, query, ip) {
     const m = (v) => ({ v, style: 'money' }); const mb = (v) => ({ v, style: 'moneyBold' }); const b = (v) => ({ v, style: 'bold' }); const h = (v) => ({ v, style: 'head' });
     const c = d.cards;
     const summary = [
-        [b(company?.legal_name || 'Vasantha Construction Management')], [b('Company Balance Sheet - cash ledger')], ['Scope', d.project?.name ?? 'All projects and company payroll'], ['Period', periodText(d.period)], ['Time zone', d.timezone],
+        [b(company?.legal_name || 'Ranco Construction Management')], [b('Company Balance Sheet - cash ledger')], ['Scope', d.project?.name ?? 'All projects and company payroll'], ['Period', periodText(d.period)], ['Time zone', d.timezone],
         [d.report_type], [],
         [b('Cash for the period')], ['Opening balance', m(d.ledger.opening_balance)], ['Credits (money in)', m(d.ledger.total_credits)], ['Debits (money out)', m(d.ledger.total_debits)], ['Closing balance', mb(d.ledger.closing_balance)], [],
         [b('Position (whole scope)')], ['Total contract value', m(c.total_contract_value)], ['Revised contract value', m(c.revised_contract_value)], ['Client payments received', m(c.client_payments_received)], ['Outstanding invoices', m(c.outstanding_invoices)], ['Outstanding vendor obligations (issued POs)', m(c.outstanding_vendor_obligations)], [],
@@ -334,7 +334,7 @@ export async function exportPdf(user, query, ip) {
     const c = d.cards;
     return buildPdf({
         logo: await companyLogoForPdf(company),
-        title: `${company?.legal_name || 'Vasantha Construction Management'} - Company Balance Sheet (cash ledger)`,
+        title: `${company?.legal_name || 'Ranco Construction Management'} - Company Balance Sheet (cash ledger)`,
         subtitle: [`Scope: ${d.project?.name ?? 'All projects and company payroll'}`, `Period: ${periodText(d.period)}`, `Generated: ${today()} (${d.timezone})`, 'Cash-movement report. Not a double-entry balance sheet; closing figure is not a bank balance.'],
         sections: [
             { heading: 'Cash for the period', lines: [`Opening balance: Rs. ${fmt(d.ledger.opening_balance)}`, `Credits: Rs. ${fmt(d.ledger.total_credits)}`, `Debits: Rs. ${fmt(d.ledger.total_debits)}`, `Closing balance: Rs. ${fmt(d.ledger.closing_balance)}`] },

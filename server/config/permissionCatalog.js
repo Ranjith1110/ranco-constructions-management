@@ -2,8 +2,8 @@ import { INTERNAL_ROLES } from './roles.js';
 import { STAFF_ATTENDANCE_ROLES } from './attendanceConfig.js';
 
 // The stable permission identifiers and the API requests each one covers. `roles` is what the server's own guards allow today;
-// a restriction can only remove a role from it. Administrator-only areas (users, payroll, audit trail, company changes) are
-// not listed: they are closed to every other role already, and an administrator cannot be restricted.
+// a restriction can only remove a role from it. Only the Super Admin sets restrictions, including on administrators. Some
+// administrator-only areas (users, payroll, audit trail, company changes) are not listed, so they cannot be restricted.
 const STAFF = INTERNAL_ROLES;
 const MANAGERS = ['admin', 'project_manager'];
 const PROCURE = ['admin', 'project_manager', 'procurement_officer'];

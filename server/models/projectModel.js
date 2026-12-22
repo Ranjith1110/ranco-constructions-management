@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import { CLOSED_PROJECT_STATUSES } from '../utils/projectConstants.js';
 
 // Read/write queries for projects and their phases. Dates are returned as YYYY-MM-DD text (no timezone shifting)
@@ -110,7 +111,7 @@ export async function clientOptions(db) {
 }
 
 export async function engineerOptions(db) {
-    const { rows } = await db.query(`SELECT id, name FROM users WHERE role = 'site_engineer' AND status = 'active' AND deleted_at IS NULL ORDER BY name ASC, id ASC LIMIT 1000`);
+    const { rows } = await db.query(`SELECT id, name FROM users WHERE role = 'site_engineer' AND status = 'active' AND deleted_at IS NULL AND ${worksOnBusinessData()} ORDER BY name ASC, id ASC LIMIT 1000`);
     return rows;
 }
 
@@ -119,7 +120,7 @@ export async function findClient(db, id) {
 }
 
 export async function findActiveEngineer(db, id) {
-    return (await db.query(`SELECT id, name FROM users WHERE id = $1 AND role = 'site_engineer' AND status = 'active' AND deleted_at IS NULL`, [id])).rows[0] ?? null;
+    return (await db.query(`SELECT id, name FROM users WHERE id = $1 AND role = 'site_engineer' AND status = 'active' AND deleted_at IS NULL AND ${worksOnBusinessData()}`, [id])).rows[0] ?? null;
 }
 
 // ---- phases ---------------------------------------------------------------------------------------------------

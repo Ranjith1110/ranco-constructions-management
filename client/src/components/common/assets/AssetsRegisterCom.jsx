@@ -51,7 +51,7 @@ const AssetsRegisterCom = ({ caps, notify }) => {
                                             <p className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-(--cms-ink)"><span className="break-words">{a.name}</span><Badge tone={st.tone}>{st.label}</Badge><Badge>{OWNERSHIP[a.ownership]}</Badge></p>
                                             <p className="text-xs text-(--cms-muted)">{a.asset_code}{a.make ? ` · ${a.make}${a.model ? ` ${a.model}` : ''}` : ''}{a.registration_no ? ` · ${a.registration_no}` : ''}</p>
                                         </div>
-                                        <button type="button" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? null : a.id)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent)">{open === a.id ? 'Hide details' : 'View details'}</button>
+                                        <button type="button" aria-expanded={open === a.id} onClick={() => setOpen(open === a.id ? null : a.id)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent-text)">{open === a.id ? 'Hide details' : 'View details'}</button>
                                     </div>
                                     <dl className="grid grid-cols-2 gap-2 text-[12px] sm:grid-cols-4">
                                         <div><dt className="text-(--cms-muted)">Project</dt><dd className="font-semibold">{a.deployment?.project_name ?? '—'}</dd></div>

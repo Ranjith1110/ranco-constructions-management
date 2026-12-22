@@ -17,7 +17,7 @@ const pool = new Pool({
     connectionTimeoutMillis: env.db.connectionTimeoutMs,
     query_timeout: env.db.queryTimeoutMs,
     statement_timeout: env.db.queryTimeoutMs,
-    application_name: 'vasantha-cms-server',
+    application_name: 'ranco-cms-server',
 });
 
 pool.on('error', (err) => {

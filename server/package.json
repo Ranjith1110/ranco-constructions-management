@@ -1,5 +1,5 @@
 {
-  "name": "server",
+  "name": "ranco-construction-management-server",
   "version": "1.0.0",
   "type": "module",
   "main": "server.js",
@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "node --test --test-concurrency=1",
     "gen:secret": "node -e \"console.log(require('node:crypto').randomBytes(48).toString('base64url'))\"",
-    "create-admin": "node scripts/createAdmin.js"
+    "create:super-admin": "node scripts/createSuperAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

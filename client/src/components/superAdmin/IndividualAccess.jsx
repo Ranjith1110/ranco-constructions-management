@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { FiArrowLeft } from 'react-icons/fi';
-import { request, query } from '../../common/apiClient';
-import Button from '../../common/Button';
-import { Badge, ErrorNotice, FilterSelect } from '../../common/projects/projectUi';
-import { messageOf } from '../../common/projects/projectHooks';
+import { request, query } from '../common/apiClient';
+import Button from '../common/Button';
+import { Badge, ErrorNotice, FilterSelect } from '../common/projects/projectUi';
+import { messageOf } from '../common/projects/projectHooks';
 
 // Record-level limits come from the server's own rules. They apply on top of the module permissions and cannot be switched off.
 const RECORD_LIMITS = {
+    admin: ['Administrator-only areas without a permission below (users, payroll, audit trail, company changes) cannot be switched off.'],
     project_manager: ['Only an administrator can approve change orders, estimates, quotations, stock issues and leave.'],
     site_engineer: ['Sees only the projects assigned to them, and the records inside those projects.', 'No finance figures.'],
     accountant: ['Cannot create or edit projects or clients.'],
@@ -22,10 +21,10 @@ const effectiveState = (permission, role, own, inherited, forUser) => {
     return ['success', 'Allowed'];
 };
 
-const AdminUserRoleAccessCom = () => {
-    const navigate = useNavigate();
+// Restrictions for one person, on top of their role's. Used as a tab of the All Roles Matrix page.
+const IndividualAccess = ({ companyId, onDirtyChange }) => {
     const [catalogue, setCatalogue] = useState(null);
-    const [role, setRole] = useState('project_manager');
+    const [role, setRole] = useState('admin');
     const [userId, setUserId] = useState('');
     const [loaded, setLoaded] = useState(null);
     const [draft, setDraft] = useState(new Set());
@@ -37,19 +36,19 @@ const AdminUserRoleAccessCom = () => {
 
     useEffect(() => {
         const controller = new AbortController();
-        request('/permissions/catalogue', { signal: controller.signal }).then(setCatalogue, (e) => { if (e.name !== 'AbortError') setError(messageOf(e)); });
+        request(`/permissions/catalogue${query({ company_id: companyId })}`, { signal: controller.signal }).then(setCatalogue, (e) => { if (e.name !== 'AbortError') setError(messageOf(e)); });
         return () => controller.abort();
-    }, [tick]);
+    }, [tick, companyId]);
 
     useEffect(() => {
         const controller = new AbortController();
-        const params = userId ? { user_id: userId } : { role };
+        const params = userId ? { company_id: companyId, user_id: userId } : { company_id: companyId, role };
         request(`/permissions/restrictions${query(params)}`, { signal: controller.signal }).then(
             (r) => { setLoaded({ ...r, key: userId ? `user:${userId}` : `role:${role}` }); setDraft(new Set(r.refused)); setError(''); },
             (e) => { if (e.name !== 'AbortError') setError(messageOf(e)); },
         );
         return () => controller.abort();
-    }, [role, userId, tick]);
+    }, [role, userId, tick, companyId]);
 
     const ready = catalogue && loaded?.key === subject;
     const inherited = new Set(ready ? loaded.inherited : []);
@@ -60,32 +59,25 @@ const AdminUserRoleAccessCom = () => {
     const activeRole = ready ? loaded.subject.role : role;
     const users = catalogue?.users.filter((u) => u.role === role) ?? [];
 
+    useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
+
     const leave = () => !dirty || window.confirm('Discard the changes you have not saved?');
     const toggle = (key) => { setNotice(''); setDraft((d) => { const next = new Set(d); if (next.has(key)) next.delete(key); else next.add(key); return next; }); };
     const save = async () => {
         setBusy(true); setError(''); setNotice('');
         try {
-            const r = await request('/permissions/restrictions', { method: 'PUT', body: userId ? { user_id: Number(userId), refused: [...draft] } : { role, refused: [...draft] } });
+            const r = await request('/permissions/restrictions', { method: 'PUT', body: { company_id: companyId, ...(userId ? { user_id: Number(userId) } : { role }), refused: [...draft] } });
             setLoaded({ ...r, key: subject }); setDraft(new Set(r.refused)); setNotice('Saved. It applies to the next request each affected person makes.'); setTick((t) => t + 1);
         } catch (e) { setError(messageOf(e)); }
         setBusy(false);
     };
 
     return (
-        <div className="cms-page flex w-full flex-col gap-4">
-            <div className="cms-feature-header flex flex-col gap-2">
-                <button type="button" onClick={() => leave() && navigate('/admin/users')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent)">
-                    <FiArrowLeft size={12} /> Back to users
-                </button>
-                <h1 className="text-(--cms-ink)">Role access</h1>
-                <p className="mt-1 max-w-3xl text-[13px] text-(--cms-muted)">
-                    Turn off actions for a whole role or for one person. You can only take access away from what a role already has, never add to it. Administrators cannot be restricted.
-                    The <Link to="/admin/workflow" className="font-semibold text-primary hover:underline">workflow and role matrix</Link> also lists what is not implemented or not verified.
-                </p>
-            </div>
+        <div className="flex w-full flex-col gap-4">
+            <p className="max-w-3xl text-[13px] text-(--cms-muted)">Turn off actions for one person, or a whole role. You can only take access away from what a role already has, never add to it.</p>
 
             <div className="flex flex-wrap items-center gap-2">
-                <FilterSelect ariaLabel="Role" value={role} onChange={(v) => { if (leave()) { setRole(v); setUserId(''); setNotice(''); } }} options={catalogue?.roles ?? [{ value: role, label: 'Project Manager' }]} />
+                <FilterSelect ariaLabel="Role" value={role} onChange={(v) => { if (leave()) { setRole(v); setUserId(''); setNotice(''); } }} options={catalogue?.roles ?? [{ value: role, label: 'Admin' }]} />
                 <FilterSelect ariaLabel="Applies to" value={userId} onChange={(v) => { if (leave()) { setUserId(v); setNotice(''); } }}
                     options={[{ value: '', label: 'Everyone with this role' }, ...users.map((u) => ({ value: String(u.id), label: u.restrictions ? `${u.name} (${u.restrictions} off)` : u.name }))]} />
             </div>
@@ -126,7 +118,7 @@ const AdminUserRoleAccessCom = () => {
                             </fieldset>
                         ))}
                     </div>
-                    <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-(--cms-line) bg-(--cms-surface) p-3">
+                    <div className="bottom-0 sm:sticky flex flex-wrap items-center justify-end gap-3 border-t border-(--cms-line) bg-(--cms-surface) p-3">
                         <p className="mr-auto text-[13px] text-(--cms-muted)">{dirty ? `${added} to turn off, ${removed} to turn back on` : 'No unsaved changes'}</p>
                         <Button text="Undo changes" variant="secondary" disabled={!dirty || busy} onClick={() => setDraft(new Set(loaded.refused))} />
                         <Button text={busy ? 'Saving…' : 'Save access'} disabled={!dirty || busy} onClick={save} />
@@ -137,4 +129,4 @@ const AdminUserRoleAccessCom = () => {
     );
 };
 
-export default AdminUserRoleAccessCom;
+export default IndividualAccess;

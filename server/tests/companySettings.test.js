@@ -50,10 +50,10 @@ describe('Company Settings - profile', { skip: SKIP_NO_DATABASE }, () => {
     const before = (await company(staff.admin)).body;
     assert.equal(before.can_edit, true);
     assert.ok(before.calling_codes.includes('+91'));
-    const ok = await api('patch', '/company-settings', staff.admin, { company_name: 'Vasantha Constructions', country: 'India', phone_country_code: '+91', phone: '98765 43210', website: 'example.com', version: before.company.version });
+    const ok = await api('patch', '/company-settings', staff.admin, { company_name: 'Ranco Construction Management', country: 'India', phone_country_code: '+91', phone: '98765 43210', website: 'example.com', version: before.company.version });
     assert.equal(ok.status, 200, JSON.stringify(ok.body));
     const c = ok.body.company;
-    assert.deepEqual([c.company_name, c.country, c.phone_country_code, c.website], ['Vasantha Constructions', 'India', '+91', 'https://example.com']);
+    assert.deepEqual([c.company_name, c.country, c.phone_country_code, c.website], ['Ranco Construction Management', 'India', '+91', 'https://example.com']);
     assert.equal(c.gstin, COMPANY.gstin, 'unrelated financial fields are untouched by a partial update');
     assert.equal(c.address, COMPANY.address);
     assert.equal(c.version, before.company.version + 1);

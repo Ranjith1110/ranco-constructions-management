@@ -1,4 +1,4 @@
-import { FiActivity, FiBarChart2, FiBox, FiBriefcase, FiClock, FiFileText, FiGrid, FiHardDrive, FiMail, FiGitBranch, FiSettings, FiShield, FiTarget, FiTruck, FiUser, FiUsers } from 'react-icons/fi';
+import { FiActivity, FiBarChart2, FiBox, FiBriefcase, FiClock, FiDroplet, FiFileText, FiGrid, FiHardDrive, FiMail, FiSettings, FiShield, FiTarget, FiTruck, FiUser, FiUsers } from 'react-icons/fi';
 
 // Single source of truth for everything that differs between the role workspaces:
 // base URL, sidebar entries and how "back / cancel" actions behave. Who is signed in (name, role) is never
@@ -23,6 +23,19 @@ const LINKED_LEADS_CAPABILITIES = { ...FULL_CAPABILITIES, leadNameLinks: true };
 const READ_ONLY_CLIENTS_CAPABILITIES = { ...LINKED_LEADS_CAPABILITIES, addClient: false };
 
 export const ROLES = {
+    // Platform administration only: no business modules.
+    'super-admin': {
+        basePath: '/super-admin',
+        user: {},
+        navigation: [
+            ['Admin Management', FiUsers, ''],
+            ['All Roles Matrix', FiShield, '/roles-matrix'],
+            ['Company Branding', FiDroplet, '/palette'],
+        ],
+        bottomNavigation: ['', '/roles-matrix', '/palette'],
+        exitBehavior: 'back',
+        capabilities: {},
+    },
     'admin': {
         basePath: '/admin',
         user: { searchPlaceholder: 'Search projects, clients…' },
@@ -40,7 +53,6 @@ export const ROLES = {
             ['Users', FiUser, '/users'],
             ['Staff Attendance', FiClock, '/staff-attendance'],
             ['Audit Trail', FiShield, '/audit-trail'],
-            ['Workflow', FiGitBranch, '/workflow'],
             ['Company Settings', FiSettings, '/company-settings'],
         ],
         bottomNavigation: ['', '/projects', '/inventory', '/finance'],
@@ -164,6 +176,7 @@ export const getSidebarProps = ({ basePath, navigation, bottomNavigation }) => (
 // workspace above and the first URL segment. This is the single mapping between the two, used by login redirection,
 // route protection, the shell and the user forms.
 export const ROLE_OPTIONS = Object.freeze([
+    { value: 'super_admin', label: 'Super Admin', workspace: 'super-admin' },
     { value: 'admin', label: 'Admin', workspace: 'admin' },
     { value: 'project_manager', label: 'Project Manager', workspace: 'project-manager' },
     { value: 'site_engineer', label: 'Site Engineer', workspace: 'site-engineer' },
@@ -172,6 +185,11 @@ export const ROLE_OPTIONS = Object.freeze([
     { value: 'client', label: 'Client', workspace: 'client' },
     { value: 'vendor', label: 'Vendor', workspace: 'vendor' },
 ]);
+
+/** Roles that appear in the administrator's user list. */
+export const STAFF_ROLE_OPTIONS = Object.freeze(ROLE_OPTIONS.filter((option) => option.value !== 'super_admin'));
+/** Roles an administrator may give out. Administrator accounts are managed by the Super Admin. */
+export const ASSIGNABLE_ROLE_OPTIONS = Object.freeze(STAFF_ROLE_OPTIONS.filter((option) => option.value !== 'admin'));
 
 const optionFor = (role) => ROLE_OPTIONS.find((option) => option.value === role);
 

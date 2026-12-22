@@ -4,7 +4,7 @@ const RadioOption = ({ name, label, value, selectedValue, onChange }) => {
         <label
             className={`flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-[13px] font-medium transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--cms-ring) ${
                 isSelected
-                    ? 'border-(--cms-accent) bg-(--cms-selection) text-(--cms-accent)'
+                    ? 'border-(--cms-accent) bg-(--cms-selection) text-(--cms-accent-text)'
                     : 'border-(--cms-line-strong) bg-(--cms-surface) text-(--cms-ink-2) hover:bg-(--cms-hover)'
             }`}
         >

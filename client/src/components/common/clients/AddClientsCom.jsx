@@ -99,7 +99,7 @@ const AddClientsCom = () => {
         <div className="cms-page flex w-full flex-col">
             <LeadToast toast={toast} />
             <div className="cms-feature-header flex flex-col gap-2">
-                <button type="button" onClick={() => exit(editing ? `/clients/${id}` : '/clients')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">
+                <button type="button" onClick={() => exit(editing ? `/clients/${id}` : '/clients')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">
                     <FiArrowLeft size={12} /> {editing ? 'Back to client' : 'Back to Clients'}
                 </button>
                 <h1 className="text-(--cms-ink)">{editing ? 'Edit Client' : 'Add Client'}</h1>

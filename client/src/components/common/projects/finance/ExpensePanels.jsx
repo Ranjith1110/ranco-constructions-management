@@ -10,7 +10,7 @@ import { financeApi } from './financeApi';
 
 const SOURCE_FILTERS = [['', 'All sources'], ['direct_expense', 'Direct'], ['labour_payment', 'Labour'], ['subcontract_payment', 'Subcontractor'], ['asset_posting', 'Equipment'], ['manual', 'Manual']];
 const PAGE = 20;
-const tiny = 'grid h-7 w-7 place-items-center rounded-md text-(--cms-muted) hover:bg-(--cms-hover) hover:text-(--cms-accent)';
+const tiny = 'grid h-7 w-7 place-items-center rounded-md text-(--cms-muted) hover:bg-(--cms-hover) hover:text-(--cms-accent-text)';
 
 const ReverseDialog = ({ projectId, expense, onClose, onDone, notify }) => {
     const [reason, setReason] = useState('');

@@ -126,7 +126,7 @@ export async function exportExcel(user, query, ip) {
     const k = d.kpis;
     return buildXlsx([
         { name: 'Summary', rows: [
-            [b(d.company.legal_name || 'Vasantha Construction Management')], ['GSTIN (as entered in company settings)', d.company.gstin ?? 'not set'], [b('GST report - internal reconciliation')], ['Period', label(d.filters)], ['Time zone', d.timezone], [],
+            [b(d.company.legal_name || 'Ranco Construction Management')], ['GSTIN (as entered in company settings)', d.company.gstin ?? 'not set'], [b('GST report - internal reconciliation')], ['Period', label(d.filters)], ['Time zone', d.timezone], [],
             ['GST sales - taxable value', m(k.gst_sales_taxable)], ['Output GST', m(k.output_gst)], ['Recorded input GST', m(k.recorded_input_gst)], ['Net GST estimate (provisional)', m(k.net_gst_estimate)], ['Non-GST transaction total', m(k.non_gst_total)], [],
             [h('Source'), h('Documents'), h('Taxable'), h('GST'), h('Total (GST docs)'), h('Non-GST total')], ...d.summary.map((s) => [s.label, s.count, m(s.taxable), m(s.gst), m(s.total), m(s.non_gst)]), [],
             [h('Rate %'), h('Source'), h('Documents'), h('Taxable'), h('GST'), h('CGST'), h('SGST'), h('IGST')], ...d.by_rate.map((r) => [r.rate, TYPE_LABEL[r.type], r.count, m(r.taxable), m(r.gst), m(r.cgst), m(r.sgst), m(r.igst)]), [],
@@ -141,7 +141,7 @@ export async function exportPdf(user, query, ip) {
     const k = d.kpis;
     return buildPdf({
         logo: await companyLogoForPdf(d.company),
-        title: `${d.company.legal_name || 'Vasantha Construction Management'} - GST Report (internal reconciliation)`,
+        title: `${d.company.legal_name || 'Ranco Construction Management'} - GST Report (internal reconciliation)`,
         subtitle: [`Period: ${label(d.filters)}`, `Generated: ${d.as_of} (${d.timezone})`, `GSTIN as entered in company settings: ${d.company.gstin ?? 'not set'}`],
         sections: [
             { heading: 'Summary', lines: [`GST sales taxable value: Rs. ${fmt(k.gst_sales_taxable)}`, `Output GST: Rs. ${fmt(k.output_gst)}`, `Recorded input GST: Rs. ${fmt(k.recorded_input_gst)}`, `Net GST estimate (provisional): Rs. ${fmt(k.net_gst_estimate)}`, `Non-GST transaction total: Rs. ${fmt(k.non_gst_total)}`] },

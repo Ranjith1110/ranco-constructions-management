@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import pool from '../config/db.js';
 import * as authModel from '../models/authModel.js';
 import { INTERNAL_ROLES } from '../config/roles.js';
@@ -170,7 +171,7 @@ export async function listLocations(user, q) {
 
 async function validResponsible(db, id) {
     if (id === null || id === undefined) return null;
-    const ok = (await db.query("SELECT 1 FROM users WHERE id = $1 AND deleted_at IS NULL AND status = 'active' AND role = ANY($2)", [id, INTERNAL_ROLES])).rows[0];
+    const ok = (await db.query(`SELECT 1 FROM users WHERE id = $1 AND deleted_at IS NULL AND status = 'active' AND role = ANY($2) AND ${worksOnBusinessData()}`, [id, INTERNAL_ROLES])).rows[0];
     if (!ok) throw bad(400, 'The responsible person must be an active staff member');
     return id;
 }
@@ -230,7 +231,7 @@ export async function deleteWarehouse(user, id, ip) {
 
 /** Active staff who can be named as a warehouse's responsible person. */
 export async function staffOptions() {
-    return { staff: (await pool.query("SELECT id, name FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) ORDER BY name", [INTERNAL_ROLES])).rows };
+    return { staff: (await pool.query(`SELECT id, name FROM users WHERE deleted_at IS NULL AND status = 'active' AND role = ANY($1) AND ${worksOnBusinessData()} ORDER BY name`, [INTERNAL_ROLES])).rows };
 }
 export async function productOptions() {
     return { products: (await pool.query("SELECT id, name, unit FROM products WHERE status = 'active' ORDER BY name LIMIT 500")).rows };

@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import pool from '../config/db.js';
 import { PERMISSIONS, isRefused } from '../config/permissionCatalog.js';
 import { NOTIFICATION_EVENTS } from '../config/notificationRegistry.js';
@@ -63,7 +64,7 @@ async function deliver(db, type, { key, message, actorId = null, roles = [], peo
     const result = await db.query(
         `INSERT INTO notifications (recipient_user_id, event_type, module, permission, priority, entity_type, entity_id, project_id, link, title, message, actor_user_id, source_event_id, dedupe_key)
          SELECT u.id, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13 FROM users u
-          WHERE u.deleted_at IS NULL AND u.status = 'active' AND u.id IS DISTINCT FROM $11 AND (u.role = ANY($14::text[]) OR u.id = ANY($15::int[]))
+          WHERE u.deleted_at IS NULL AND u.status = 'active' AND u.id IS DISTINCT FROM $11 AND (u.role = ANY($14::text[]) OR u.id = ANY($15::int[])) AND ${worksOnBusinessData('u')}
          ON CONFLICT (recipient_user_id, dedupe_key) DO NOTHING`,
         [type, def.module, def.permission, def.priority, entityType, entityId === null ? null : String(entityId), projectId, link, (title ?? def.title).slice(0, 200), message.slice(0, 400), actorId, sourceEventId, key.slice(0, 160), roles, ids]);
     return result.rowCount;

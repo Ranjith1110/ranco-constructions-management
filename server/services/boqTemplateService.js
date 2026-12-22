@@ -183,7 +183,7 @@ export async function remove(actor, id, ip) {
 export async function exportOne(actor, id, ip) {
     const { template } = await getOne(actor, id);
     await audit.record(null, { actor, module: 'estimates', action: 'exported', entityType: 'boq_template', entityId: id, entityLabel: template.name, summary: `Exported BOQ template ${template.name}`, ip });
-    return { format: 'vasantha-boq-template', version: 1, name: template.name, description: template.description, category: template.category, data: template.data };
+    return { format: 'ranco-boq-template', version: 1, name: template.name, description: template.description, category: template.category, data: template.data };
 }
 export async function exportCsv(actor, id, ip) {
     const { template } = await getOne(actor, id);
@@ -203,7 +203,7 @@ export async function previewImport(actor, body) {
     return { ok: !clash, errors: clash ? [{ row: null, message: 'A template with this name already exists' }] : [], summary: { name: parsed.name, description: parsed.description, category: parsed.category, ...stats(data) } };
 }
 function parseImport(body) {
-    if (body.format === 'vasantha-boq-template') {
+    if (body.format === 'ranco-boq-template' || body.format === 'vasantha-boq-template') { // the legacy format id stays importable
         if (JSON.stringify(body).length > IMPORT_MAX_BYTES) throw bad(413, 'The file is larger than 1 MB');
         let name; try { name = v.text(body.name, 'Name', { max: 150, required: true }); } catch (e) { return { errors: [{ row: null, message: e.message }] }; }
         return { errors: [], name, description: v.text(body.description, 'Description', { max: 2000 }), category: v.text(body.category, 'Category', { max: 100 }), data: body.data };

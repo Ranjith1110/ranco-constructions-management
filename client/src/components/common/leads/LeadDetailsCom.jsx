@@ -175,7 +175,7 @@ const LeadDetailsCom = () => {
                 <div className="min-w-0">
                     <button
                         onClick={() => navigate(rolePath('/leads'))}
-                        className="mb-4 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent) transition-colors"
+                        className="mb-4 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text) transition-colors"
                     >
                         <FiArrowLeft size={12} /> Leads
                     </button>

@@ -101,7 +101,7 @@ export const deleteLead = handler(async (req, res) => {
     res.json({ message: 'Lead deleted successfully' });
 });
 
-/* ---- CSV import / export (Vasantha's own implementation) and web enquiry form settings ---- */
+/* ---- CSV import / export (Ranco's own implementation) and web enquiry form settings ---- */
 
 const csvFromUpload = (req) => {
     if (!req.file) throw new HttpError(400, 'Choose a CSV file to import');

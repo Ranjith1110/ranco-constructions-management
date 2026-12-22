@@ -86,7 +86,7 @@ const PublicEnquiryCom = () => {
             <header className="border-b border-(--cms-line) bg-(--cms-surface)">
                 <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4">
                     <img src="/logo.png" alt="" className="h-10 w-10 shrink-0 object-contain" />
-                    <p className="text-[15px] font-bold leading-tight text-(--cms-ink)">Vasantha Construction Management</p>
+                    <p className="text-[15px] font-bold leading-tight text-(--cms-ink)">Ranco Construction Management</p>
                 </div>
             </header>
 

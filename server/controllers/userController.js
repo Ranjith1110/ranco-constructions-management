@@ -21,7 +21,7 @@ const queryInt = (value, label, { min, max, fallback }) => {
     return number;
 };
 
-function parseListQuery(query) {
+export function parseListQuery(query) {
     const role = queryText(query.role, 'Role');
     if (role !== undefined && !ROLES.includes(role)) throw new HttpError(400, 'Role filter is not valid');
     const status = queryText(query.status, 'Status');
@@ -41,9 +41,9 @@ function parseListQuery(query) {
     };
 }
 
-export const listUsers = handler(async (req, res) => res.json(await userService.list(parseListQuery(req.query))));
-export const getStatistics = handler(async (req, res) => res.json(await userService.statistics()));
-export const getUser = handler(async (req, res) => res.json(await userService.get(Number(req.params.userId))));
+export const listUsers = handler(async (req, res) => res.json(await userService.list({ ...parseListQuery(req.query), companyId: req.user.companyId })));
+export const getStatistics = handler(async (req, res) => res.json(await userService.statistics(req.user)));
+export const getUser = handler(async (req, res) => res.json(await userService.get(Number(req.params.userId), req.user)));
 export const createUser = handler(async (req, res) => res.status(201).json(await userService.create(req.body, req.user, contextOf(req))));
 export const updateUser = handler(async (req, res) => res.json(await userService.update(Number(req.params.userId), req.body, req.user, contextOf(req))));
 export const updateUserStatus = handler(async (req, res) => res.json(await userService.changeStatus(Number(req.params.userId), req.body, req.user, contextOf(req))));

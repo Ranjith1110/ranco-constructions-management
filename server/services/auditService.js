@@ -163,10 +163,13 @@ export function parseFilters(query = {}) {
     return f;
 }
 
+// The business Audit Trail belongs to the company that owns the data; another company's branding history is not part of it.
+const OWN_BRANDING_ONLY = `(e.module_key <> 'theme' OR COALESCE(e.metadata->>'company_id', '') IN ('', (SELECT id::text FROM companies WHERE data_access)))`;
+
 function where(f, { entityType, entityId } = {}) {
     const params = [];
     const add = (sql, value) => { params.push(value); return sql.replace('?', `$${params.length}`); };
-    const c = [];
+    const c = [OWN_BRANDING_ONLY];
     if (entityType) { c.push(add('e.entity_type = ?', entityType)); c.push(add('e.entity_id = ?', String(entityId))); }
     if (f.search) {
         params.push(`%${escapeLike(f.search)}%`);
@@ -182,7 +185,7 @@ function where(f, { entityType, entityId } = {}) {
     // Dates are calendar days in the business time zone.
     if (f.from) c.push(add(`e.created_at >= (?::date)::timestamp AT TIME ZONE ${TZ}`, f.from));
     if (f.to) c.push(add(`e.created_at < ((?::date) + 1)::timestamp AT TIME ZONE ${TZ}`, f.to));
-    return { clause: c.length ? `WHERE ${c.join(' AND ')}` : '', params };
+    return { clause: `WHERE ${c.join(' AND ')}`, params };
 }
 
 export function parsePaging(query = {}) {
@@ -206,7 +209,7 @@ export async function list(filters, { page, limit }, scope) {
 }
 
 export async function getOne(id) {
-    const { rows } = await pool.query(`${SELECT} WHERE e.id = $1`, [id]);
+    const { rows } = await pool.query(`${SELECT} WHERE e.id = $1 AND ${OWN_BRANDING_ONLY}`, [id]);
     if (!rows[0]) throw new HttpError(404, 'Audit event not found');
     return present(rows[0]);
 }

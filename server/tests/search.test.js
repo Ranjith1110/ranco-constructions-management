@@ -20,6 +20,7 @@ describe('universal search (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () =>
   });
   after(async () => {
     await pool.query('DELETE FROM permission_restrictions WHERE role IS NOT NULL');
+    await pool.query('DELETE FROM company_permission_configs');
     await cleanup();
     await closePool();
   });
@@ -50,12 +51,12 @@ describe('universal search (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () =>
 
   test('role restrictions remove the category from results, categories and history', async () => {
     assert.equal((await api('post', '/search/history', staff.accountant, { kind: 'record', type: 'project', id: mine.id })).status, 204);
-    await api('put', '/permissions/restrictions', staff.admin, { role: 'accountant', refused: ['projects.view'] });
+    await api('put', '/permissions/restrictions', await createUser({ role: 'super_admin' }), { company_id: (await pool.query('SELECT id FROM companies WHERE data_access')).rows[0].id, role: 'accountant', refused: ['projects.view'] });
     const body = await find(staff.accountant, word);
     assert.ok(!body.categories.some((c) => c.type === 'project'));
     assert.deepEqual(ids(body, 'project'), []);
     assert.equal((await api('get', '/search/history', staff.accountant)).body.items.length, 0);
-    await api('put', '/permissions/restrictions', staff.admin, { role: 'accountant', refused: [] });
+    await api('put', '/permissions/restrictions', await createUser({ role: 'super_admin' }), { company_id: (await pool.query('SELECT id FROM companies WHERE data_access')).rows[0].id, role: 'accountant', refused: [] });
     assert.equal((await api('get', '/search/history', staff.accountant)).body.items[0].record.id, mine.id);
   });
 

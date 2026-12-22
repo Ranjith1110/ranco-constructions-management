@@ -18,7 +18,7 @@ export const leadApi = {
     setFollowUp: (id, nextFollowUpAt) => request(`/leads/${id}/follow-up`, { method: 'PATCH', body: { next_follow_up_at: nextFollowUpAt } }),
     clearFollowUp: (id) => request(`/leads/${id}/follow-up`, { method: 'DELETE' }),
     remove: (id) => request(`/leads/${id}`, { method: 'DELETE' }),
-    // CSV import / export and web enquiry settings (Vasantha's own implementation).
+    // CSV import / export and web enquiry settings (Ranco's own implementation).
     importCsv: (file, commit) => {
         const form = new FormData();
         form.append('commit', commit ? 'true' : 'false');

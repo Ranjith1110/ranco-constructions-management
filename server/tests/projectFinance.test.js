@@ -260,7 +260,7 @@ describe('invoice documents and sharing (mocked mail transport)', { skip: SKIP_N
     assert.equal(pdf.headers['content-type'], 'application/pdf');
     assert.ok(pdf.body.toString('latin1').startsWith('%PDF-1.4'));
     const text = pdfText(pdf.body);
-    for (const expected of [inv.invoice_no, 'TAX INVOICE', 'Vasantha Test Constructions Pvt Ltd', '33AAAAA0000A1Z5', 'CGST @ 9%', 'SGST @ 9%', '1,18,000.00', '1,00,000.00', '9,000.00']) {
+    for (const expected of [inv.invoice_no, 'TAX INVOICE', 'Ranco Test Constructions Pvt Ltd', '33AAAAA0000A1Z5', 'CGST @ 9%', 'SGST @ 9%', '1,18,000.00', '1,00,000.00', '9,000.00']) {
       assert.ok(text.includes(expected), `PDF should contain ${expected}`);
     }
     assert.ok(text.includes(ctx.clientRecord.name), 'actual client name');
@@ -269,7 +269,7 @@ describe('invoice documents and sharing (mocked mail transport)', { skip: SKIP_N
 
     const preview = await api('get', `/invoices/${inv.id}/email`, ctx.accountant);
     assert.equal(preview.body.recipient, `fin${ctx.clientRecord.id}@example.test`);
-    assert.equal(preview.body.subject, `Invoice ${inv.invoice_no} | Vasantha Test Constructions Pvt Ltd`);
+    assert.equal(preview.body.subject, `Invoice ${inv.invoice_no} | Ranco Test Constructions Pvt Ltd`);
     assert.equal((await api('post', `/invoices/${inv.id}/email`, ctx.accountant, {})).body.code, 'CONFIRM_REQUIRED');
     assert.equal((await api('post', `/invoices/${inv.id}/email`, ctx.accountant, { confirm_recipient: 'someone@else.test' })).body.code, 'CONFIRM_REQUIRED');
     assert.equal((await api('post', `/invoices/${inv.id}/email`, ctx.pm, { confirm_recipient: preview.body.recipient })).status, 403);

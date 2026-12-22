@@ -1,3 +1,4 @@
+import { worksOnBusinessData } from '../utils/companyScope.js';
 import pool from '../config/db.js';
 import { INTERNAL_ROLES } from '../config/roles.js';
 import { isAbsent, isEmail, toMoney } from '../middleware/validateMiddleware.js';
@@ -121,7 +122,7 @@ function parseFields(body, { partial }) {
 
 async function assertOwner(db, ownerId) {
     if (ownerId === null || ownerId === undefined) return null;
-    const { rows } = await db.query('SELECT id, name FROM users WHERE id = $1 AND status = \'active\' AND deleted_at IS NULL AND role = ANY($2)', [ownerId, INTERNAL_ROLES]);
+    const { rows } = await db.query(`SELECT id, name FROM users WHERE id = $1 AND status = 'active' AND deleted_at IS NULL AND role = ANY($2) AND ${worksOnBusinessData()}`, [ownerId, INTERNAL_ROLES]);
     if (!rows[0]) throw new HttpError(400, 'The selected owner does not exist or is not an active staff member');
     return rows[0];
 }

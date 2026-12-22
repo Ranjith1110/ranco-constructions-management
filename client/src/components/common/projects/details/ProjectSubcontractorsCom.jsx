@@ -115,7 +115,7 @@ const ProjectSubcontractorsCom = ({ project, phases, caps, canManage, notify }) 
                                                 <p className="text-xs text-(--cms-muted)">{s.ref}{s.phase_name ? ` · ${s.phase_name}` : ''} · {s.scope ? (s.scope.length > 80 ? `${s.scope.slice(0, 80)}…` : s.scope) : 'No scope'}</p>
                                                 {s.status === 'draft' && s.vendor_insurance_status !== 'valid' && s.vendor_insurance_status !== 'expiring' && <p className="mt-1 text-xs text-(--cms-danger)">{INSURANCE_STATUS[s.vendor_insurance_status].label}. Update the vendor before executing.</p>}
                                             </div>
-                                            <button type="button" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent)">{open === s.id ? 'Hide details' : 'View details & payments'}</button>
+                                            <button type="button" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)} className="text-xs font-semibold text-primary hover:underline dark:text-(--cms-accent-text)">{open === s.id ? 'Hide details' : 'View details & payments'}</button>
                                         </div>
                                         <dl className="grid grid-cols-3 gap-2 text-[12px]">
                                             <div><dt className="text-(--cms-muted)">Contract value</dt><dd className="font-semibold tabular-nums">{formatINR(s.contract_value)}</dd></div>

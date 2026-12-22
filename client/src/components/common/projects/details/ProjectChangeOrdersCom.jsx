@@ -144,7 +144,7 @@ const ProjectChangeOrdersCom = ({ project, phases, caps, onChanged, notify }) =>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <StatCard label="Original contract" value={s ? formatINR(s.original_contract) : '—'} note="Project budget baseline" />
                 <StatCard label="Approved variations" value={s ? signed(s.approved_variations) : '—'} tone="text-(--cms-warning)" note={s ? `${list.filter((c) => c.status === 'approved').length} approved shown · ${pct > 0 ? '+' : ''}${pct}% of contract` : undefined} />
-                <StatCard label="Revised contract value" value={s ? formatINR(s.revised_contract) : '—'} tone="text-(--cms-accent)" />
+                <StatCard label="Revised contract value" value={s ? formatINR(s.revised_contract) : '—'} tone="text-(--cms-accent-text)" />
                 <StatCard label="Pending review" value={s ? formatINR(s.pending_review_amount) : '—'} tone="text-(--cms-info)" note="Not part of the revised contract" />
             </div>
 

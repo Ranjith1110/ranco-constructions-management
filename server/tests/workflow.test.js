@@ -5,7 +5,7 @@ import app from '../app.js';
 import { closePool } from '../config/db.js';
 import { ACCESS, ACTIONS, REGISTRY, ROLES, classify } from '../config/workflowRegistry.js';
 import * as workflow from '../services/workflowService.js';
-import { cleanup, SKIP_NO_DATABASE } from './helpers.js';
+import { cleanup, SKIP_NO_DATABASE, createUser } from './helpers.js';
 import { api, makeProject, makeStaff } from './projectHelpers.js';
 
 after(async () => { await cleanup(); await closePool(); });
@@ -90,22 +90,24 @@ describe('workflow registry (no database needed)', () => {
 });
 
 describe('workflow API (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
-  test('admin only, read-only, validated', async () => {
+  test('Super Admin only, read-only, validated', async () => {
+    const root = await createUser({ role: 'super_admin' });
     const staff = await makeStaff();
+    assert.equal((await api('get', '/workflow/roles', staff.admin)).status, 403, 'administrators no longer have the matrix');
     for (const u of [staff.pm, staff.engineer, staff.accountant, staff.buyer, staff.client, staff.vendor]) {
       for (const p of ['/workflow/roles', '/workflow/matrix', '/workflow/modules', '/workflow/summary', '/workflow/journey/admin']) {
         assert.equal((await api('get', p, u)).status, 403, `${u.role} ${p}`);
       }
     }
     assert.equal((await (await import('supertest')).default(app).get('/api/workflow/roles')).status, 401);
-    assert.equal((await api('get', '/workflow/roles', staff.admin)).body.roles.length, 7);
-    assert.equal((await api('get', '/workflow/journey/vendor', staff.admin)).status, 200);
-    assert.equal((await api('get', '/workflow/journey/hacker', staff.admin)).status, 400);
-    assert.equal((await api('get', '/workflow/matrix?access=bogus', staff.admin)).status, 400);
-    const s = (await api('get', '/workflow/summary', staff.admin)).body.summary;
+    assert.equal((await api('get', '/workflow/roles', root)).body.roles.length, 7);
+    assert.equal((await api('get', '/workflow/journey/vendor', root)).status, 200);
+    assert.equal((await api('get', '/workflow/journey/hacker', root)).status, 400);
+    assert.equal((await api('get', '/workflow/matrix?access=bogus', root)).status, 400);
+    const s = (await api('get', '/workflow/summary', root)).body.summary;
     assert.equal(s.action_count, REGISTRY.length);
     for (const m of ['post', 'put', 'patch', 'delete']) {
-      for (const p of ['/workflow/roles', '/workflow/matrix', '/workflow/journey/admin', '/workflow']) assert.equal((await api(m, p, staff.admin, {})).status, 404, `${m} ${p}`);
+      for (const p of ['/workflow/roles', '/workflow/matrix', '/workflow/journey/admin', '/workflow']) assert.equal((await api(m, p, root, {})).status, 404, `${m} ${p}`);
     }
   });
 

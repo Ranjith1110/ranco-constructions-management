@@ -49,7 +49,7 @@ const VendorBidInvitationsCom = () => {
     return (
         <div className="cms-page flex w-full flex-col">
             <h1 className="flex items-center gap-3 text-(--cms-ink)">
-                <FiMail className="shrink-0 text-(--cms-accent)" aria-hidden="true" />
+                <FiMail className="shrink-0 text-(--cms-accent-text)" aria-hidden="true" />
                 Bid Invitations
             </h1>
 
@@ -91,7 +91,7 @@ const VendorBidInvitationsCom = () => {
                                 <tr key={invitation.id} className="align-top">
                                     <td data-label="Invitation" className="px-4 py-3">
                                         <details className="group">
-                                            <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-(--cms-accent)">
+                                            <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-(--cms-accent-text)">
                                                 <FiChevronDown className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                                                 {invitation.title}
                                             </summary>

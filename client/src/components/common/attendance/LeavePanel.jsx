@@ -5,7 +5,7 @@ import { messageOf, useResource } from '../projects/projectHooks';
 import { attendanceApi } from './attendanceApi';
 import { LEAVE_TYPE_LABEL, REQUEST_TONE, longDate, newKey } from './attendanceFormat';
 
-const inputClasses = 'w-full rounded-lg border border-(--cms-line) bg-white px-3 py-2.5 text-[13px] font-medium text-(--cms-ink-2) shadow-sm outline-none transition-all duration-200 hover:border-(--cms-line-strong) focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60 dark:bg-(--cms-sunken) dark:placeholder:text-(--cms-muted) dark:focus:border-primary';
+const inputClasses = 'w-full rounded-lg border border-(--cms-line) bg-white px-3 py-2.5 text-[13px] font-medium text-(--cms-ink-2) shadow-sm outline-none transition-all duration-200 hover:border-(--cms-line-strong) focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-(--cms-subtle) disabled:opacity-60 dark:bg-(--cms-sunken) dark:placeholder:text-(--cms-muted) dark:focus:border-primary';
 const EMPTY = { leave_type: 'casual', from_date: '', to_date: '', half_day: false, reason: '' };
 
 /** "Apply for leave" (the approved inline form) wired to the real request API. */
@@ -59,7 +59,7 @@ export const LeaveForm = ({ onSaved }) => {
             </div>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs font-medium text-(--cms-muted)">Weekly offs and holidays aren't counted. Your Admin will be notified, and decides whether it is paid or unpaid.</p>
-                <button type="submit" disabled={busy} className="shrink-0 rounded-lg bg-(--cms-brand-fill) px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-(--cms-brand-hover) disabled:opacity-60">{busy ? 'Sending…' : 'Send Request'}</button>
+                <button type="submit" disabled={busy} className="shrink-0 rounded-lg bg-(--cms-brand-fill) px-5 py-2.5 text-xs font-semibold text-(--cms-on-brand) transition-colors hover:bg-(--cms-brand-hover) disabled:opacity-60">{busy ? 'Sending…' : 'Send Request'}</button>
             </div>
             <FormError message={error} />
             {sent && <p role="status" className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-(--cms-success)"><FiCheckCircle size={14} aria-hidden="true" /> Leave request sent</p>}

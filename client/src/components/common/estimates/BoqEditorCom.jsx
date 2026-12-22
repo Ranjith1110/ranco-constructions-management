@@ -105,7 +105,7 @@ const BoqEditorCom = () => {
         const edited = draft[it.id]?.[k];
         const value = edited ?? (it[flag] ? '' : it[k]);
         if (!edit) return it[flag] ? <span className="text-(--cms-muted)">Not set</span> : <span className="tabular-nums">{k === 'quantity' ? it[k] : INR(it[k])}</span>;
-        return <input type="number" min="0" step={k === 'quantity' ? '0.001' : '0.01'} inputMode="decimal" aria-label={`${it.item_code ?? it.description} ${k.replace('_', ' ')}`} placeholder={it[flag] ? 'Enter' : ''} value={value} onChange={(ev) => setCell(it, k, ev.target.value)} className={`w-24 rounded border bg-transparent px-2 py-1 text-right tabular-nums ${it[flag] && edited === undefined ? 'border-(--cms-warning,#d97706)' : 'border-(--cms-line)'}`} />;
+        return <input type="number" min="0" step={k === 'quantity' ? '0.001' : '0.01'} inputMode="decimal" aria-label={`${it.item_code ?? it.description} ${k.replace('_', ' ')}`} placeholder={it[flag] ? 'Enter' : ''} value={value} onChange={(ev) => setCell(it, k, ev.target.value)} className={`w-24 rounded border bg-transparent px-2 py-1 text-right tabular-nums ${it[flag] && edited === undefined ? 'border-(--cms-warning)' : 'border-(--cms-line)'}`} />;
     };
     const matches = (it) => (!filter.incomplete || missing(it)) && (!filter.q || `${it.item_code ?? ''} ${it.description}`.toLowerCase().includes(filter.q.trim().toLowerCase()));
 
@@ -158,7 +158,7 @@ const BoqEditorCom = () => {
                             {ready.data.warnings.length > 0 && <details className="mt-1"><summary className="cursor-pointer text-(--cms-muted)">{ready.data.warnings.length} suggestion{ready.data.warnings.length === 1 ? '' : 's'}</summary><ul className="list-disc ps-5">{ready.data.warnings.slice(0, 30).map((m, i) => <li key={i}>{m.message}</li>)}</ul></details>}
                         </div>
                     )}
-                    <div className="mb-3 flex flex-wrap gap-2" role="tablist">{TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} type="button" onClick={() => setTab(t)} className={`rounded-md px-3 py-1.5 text-[13px] font-semibold ${tab === t ? 'bg-primary text-white' : 'cms-panel text-(--cms-ink-2)'}`}>{t}{t === 'Revisions' && sum.pending_revisions ? ` (${sum.pending_revisions})` : ''}</button>)}</div>
+                    <div className="mb-3 flex flex-wrap gap-2" role="tablist">{TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} type="button" onClick={() => setTab(t)} className={`rounded-md px-3 py-1.5 text-[13px] font-semibold ${tab === t ? 'bg-primary text-(--cms-on-primary)' : 'cms-panel text-(--cms-ink-2)'}`}>{t}{t === 'Revisions' && sum.pending_revisions ? ` (${sum.pending_revisions})` : ''}</button>)}</div>
 
                     {tab === 'BOQ' && (
                         <div className="flex flex-col gap-4">

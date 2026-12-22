@@ -246,7 +246,7 @@ export async function sendEmail(actor, projectId, id, body, ip) {
     if (!preview.email_enabled) throw bad(424, 'Email is not configured on this server', 'EMAIL_DISABLED');
     const company = (await getCompany()) ?? {};
     const pdf = await buildPoPdf(actor, projectId, id);
-    const name = company.legal_name || 'Vasantha Construction';
+    const name = company.legal_name || 'Ranco Construction Management';
     try {
         await sendMail({ to: preview.recipient, subject: `Purchase order ${preview.po_no} | ${name}`, text: `Dear ${preview.vendor_name},\n\nPlease find attached purchase order ${preview.po_no}.\n\nRegards,\n${name}`, attachments: [{ filename: pdf.filename, content: pdf.buffer, contentType: 'application/pdf' }], replyTo: company.email });
     } catch (error) {

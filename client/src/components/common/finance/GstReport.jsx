@@ -60,7 +60,7 @@ const GstReport = ({ projects, notify }) => {
                         <ul className="mt-1 list-disc ps-5">{data.limitations.map((t) => <li key={t}>{t}</li>)}</ul>
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                        <StatCard label="GST Sales (taxable)" value={<Money value={k.gst_sales_taxable} />} note="Issued GST invoices" tone="text-(--cms-accent)" />
+                        <StatCard label="GST Sales (taxable)" value={<Money value={k.gst_sales_taxable} />} note="Issued GST invoices" tone="text-(--cms-accent-text)" />
                         <StatCard label="Output GST" value={<Money value={k.output_gst} />} note="Recorded on invoices" />
                         <StatCard label="Recorded Input GST" value={<Money value={k.recorded_input_gst} />} note="POs and expenses; eligibility not assessed" />
                         <StatCard label="Net GST estimate" value={<Money value={k.net_gst_estimate} />} note="Provisional, not tax payable" tone="text-(--cms-success)" />

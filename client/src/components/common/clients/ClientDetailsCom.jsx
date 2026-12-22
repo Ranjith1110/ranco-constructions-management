@@ -22,7 +22,7 @@ const Field = ({ label, children }) => (
 );
 
 const when = (value) => (value ? new Date(value).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
-const contactClass = 'inline-flex items-center gap-1.5 rounded-md border border-(--cms-line) px-3 py-1.5 text-xs font-semibold text-(--cms-ink-2) transition-colors hover:bg-(--cms-hover) hover:text-(--cms-accent)';
+const contactClass = 'inline-flex items-center gap-1.5 rounded-md border border-(--cms-line) px-3 py-1.5 text-xs font-semibold text-(--cms-ink-2) transition-colors hover:bg-(--cms-hover) hover:text-(--cms-accent-text)';
 
 const ClientDetailsCom = () => {
     const { can } = usePermissions();
@@ -49,7 +49,7 @@ const ClientDetailsCom = () => {
     }, [id, tick]);
 
     const back = (
-        <button type="button" onClick={() => navigate(rolePath('/clients'))} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">
+        <button type="button" onClick={() => navigate(rolePath('/clients'))} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">
             <FiArrowLeft size={12} /> Back to clients
         </button>
     );
@@ -160,7 +160,7 @@ const ClientDetailsCom = () => {
                             <tbody className="divide-y divide-(--cms-line)">
                                 {projects.map((p) => (
                                     <tr key={p.id} className="hover:bg-(--cms-subtle)">
-                                        <td data-label="Project" className="px-4 py-3"><button type="button" onClick={() => navigate(rolePath(`/projects/${p.id}`))} className="text-left font-bold text-(--cms-ink) hover:text-(--cms-accent)">{p.name}</button></td>
+                                        <td data-label="Project" className="px-4 py-3"><button type="button" onClick={() => navigate(rolePath(`/projects/${p.id}`))} className="text-left font-bold text-(--cms-ink) hover:text-(--cms-accent-text)">{p.name}</button></td>
                                         <td data-label="Location" className="px-4 py-3 text-[13px] font-medium text-(--cms-ink-2)">{p.location || '—'}</td>
                                         <td data-label="Site engineer" className="px-4 py-3 text-[13px] font-medium text-(--cms-ink-2)">{p.site_engineer_name || 'Unassigned'}</td>
                                         <td data-label="Planned" className="px-4 py-3 text-[13px] font-medium text-(--cms-ink-2)">{p.planned_start ? `${formatDate(p.planned_start)} → ${p.planned_end ? formatDate(p.planned_end) : '—'}` : '—'}</td>

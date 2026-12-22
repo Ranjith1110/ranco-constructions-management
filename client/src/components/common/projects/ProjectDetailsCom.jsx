@@ -49,7 +49,7 @@ const ProjectDetailsCom = () => {
     }, [id, tick]);
 
     const back = (
-        <button onClick={() => navigate(rolePath('/projects'))} className="mb-4 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)">
+        <button onClick={() => navigate(rolePath('/projects'))} className="mb-4 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">
             <FiArrowLeft size={12} /> All projects
         </button>
     );

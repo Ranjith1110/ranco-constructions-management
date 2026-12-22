@@ -4,11 +4,13 @@ import './index.css'
 import App from './App.jsx'
 import { ThemeProvider } from './components/common/ThemeProvider.jsx'
 import { AuthProvider } from './components/common/auth/AuthProvider.jsx'
+import PaletteSync from './components/common/PaletteSync.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider>
       <AuthProvider>
+        <PaletteSync />
         <App />
       </AuthProvider>
     </ThemeProvider>

@@ -93,7 +93,7 @@ const ProjectWorkspace = ({ project, kind, notify, onRecorded, recorded }) => {
                     <h2 className="text-sm font-bold text-(--cms-ink)">{project.name}</h2>
                     <p className="text-xs text-(--cms-muted)">Client: {o.project.client_name ?? project.client_name}</p>
                 </div>
-                <Link className="text-xs font-semibold text-(--cms-accent) hover:underline" to={rolePath(`/projects/${id}/finance`)}>Open project finance →</Link>
+                <Link className="text-xs font-semibold text-(--cms-accent-text) hover:underline" to={rolePath(`/projects/${id}/finance`)}>Open project finance →</Link>
             </div>
             <dl className="grid grid-cols-2 gap-2 text-[13px] sm:grid-cols-4">
                 {[['Received', k.revenue], ['Paid out', k.expense], ['Net cash', k.net_cash]].map(([label, value]) => (
@@ -129,7 +129,7 @@ const CompanyPostPage = ({ kind }) => {
         <div className="cms-page flex w-full flex-col">
             <LeadToast toast={toast} />
             <div className="cms-feature-header flex flex-col gap-2">
-                <button type="button" onClick={() => navigate(rolePath('/finance'), { replace: true })} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent)"><FiArrowLeft size={12} /> Back to finance</button>
+                <button type="button" onClick={() => navigate(rolePath('/finance'), { replace: true })} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)"><FiArrowLeft size={12} /> Back to finance</button>
                 <h1 className={income ? 'text-(--cms-success)' : 'text-(--cms-danger)'}>{income ? 'Add Income' : 'Add Expense'}</h1>
                 <p className="mt-1 text-[12px] font-medium text-(--cms-muted)">
                     {income ? 'Record a client payment against a project. It posts one credit to that project\'s ledger and updates company finance.' : 'Record a payment made on a project: vendor, labour, subcontractor, equipment, purchase order or other expense. It posts one debit to that project\'s ledger.'}
@@ -140,7 +140,7 @@ const CompanyPostPage = ({ kind }) => {
                     <div className="cms-panel p-4"><SelectField label="Project" value={projectId} onChange={(v) => { setProjectId(v); setRecorded(0); }} placeholder="Select a project" required options={data.projects.map((p) => ({ value: String(p.id), label: `${p.name} (${p.status})` }))} /></div>
                     {project ? <ProjectWorkspace key={`${kind}-${project.id}`} project={project} kind={kind} notify={notify} onRecorded={() => setRecorded((n) => n + 1)} recorded={recorded} />
                         : <p className="text-[13px] text-(--cms-muted)">{data.projects.length ? 'Choose a project to continue.' : 'There are no projects yet.'}</p>}
-                    <p className="text-xs text-(--cms-muted)">Looking for the company overview? <Link className="font-semibold text-(--cms-accent) hover:underline" to={`${basePath}/finance`}>Back to finance</Link></p>
+                    <p className="text-xs text-(--cms-muted)">Looking for the company overview? <Link className="font-semibold text-(--cms-accent-text) hover:underline" to={`${basePath}/finance`}>Back to finance</Link></p>
                 </div>
             )}
         </div>

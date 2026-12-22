@@ -41,7 +41,7 @@ try {
     const admins = (await pool.query(
         "SELECT id, name, email, status FROM users WHERE role = 'admin' AND status = 'active' AND deleted_at IS NULL AND lower(email) <> 'dev@localhost' ORDER BY id"
     )).rows;
-    if (admins.length === 0) throw new Error('No active administrator found. Nothing was changed. (Use `npm run create-admin` to create one.)');
+    if (admins.length === 0) throw new Error('No active administrator found. Nothing was changed. (The Super Admin creates administrator accounts in the Super Admin portal.)');
 
     console.log('\nActive administrators:');
     admins.forEach((row, index) => console.log(`  ${index + 1}. ${row.name} <${row.email}> (id ${row.id}, ${row.status})`));

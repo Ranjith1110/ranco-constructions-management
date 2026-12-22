@@ -3,7 +3,7 @@ import pool from '../config/db.js';
 import { createClient } from './helpers.js';
 import { api, makeProject, makeStaff } from './projectHelpers.js';
 
-export const company = { legal_name: 'Vasantha Test Constructions Pvt Ltd', address: '12 Test Street', city: 'Chennai', state: 'Tamil Nadu', postal_code: '600001', gstin: '33AAAAA0000A1Z5', phone: '9000000000', email: 'accounts@example.test', payment_instructions: 'Pay by bank transfer', authorized_signatory: 'Test Signatory' };
+export const company = { legal_name: 'Ranco Test Constructions Pvt Ltd', address: '12 Test Street', city: 'Chennai', state: 'Tamil Nadu', postal_code: '600001', gstin: '33AAAAA0000A1Z5', phone: '9000000000', email: 'accounts@example.test', payment_instructions: 'Pay by bank transfer', authorized_signatory: 'Test Signatory' };
 
 /** Staff, a configured company profile, and a project whose client has an email, a phone and a state. */
 export async function financeSetup(extra = {}) {

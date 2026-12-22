@@ -25,7 +25,7 @@ const Toggle = ({
             />
             <span
                 aria-hidden="true"
-                className={`absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform duration-150 ease-out ${
+                className={`absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded-full bg-(--cms-on-brand) shadow-sm transition-transform duration-150 ease-out ${
                     checked ? 'translate-x-4' : 'translate-x-0'
                 }`}
             />

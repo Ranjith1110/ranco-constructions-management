@@ -56,7 +56,7 @@ const AssetsCom = () => {
                         onClick={() => setActiveTab(tab)} aria-pressed={activeTab === tab}
                         className={`cms-tab shrink-0 border-b-2 px-5 py-3.5 text-xs font-semibold transition-colors ${
                             activeTab === tab
-                                ? 'border-primary text-(--cms-accent) dark:border-(--cms-accent)'
+                                ? 'border-primary text-(--cms-accent-text) dark:border-(--cms-accent)'
                                 : 'border-transparent text-(--cms-muted) hover:text-(--cms-ink)'
                         }`}
                     >

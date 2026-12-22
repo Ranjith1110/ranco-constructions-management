@@ -57,7 +57,7 @@ const ProjectForm = ({ initial, options, submitText, busy, error, onSubmit, onCa
                     {clients.length === 0 && (
                         <p className="text-[12.5px] font-medium text-(--cms-muted)" role="status">
                             No clients available. Add a client before creating a project.
-                            {capabilities.addClient && <button type="button" onClick={() => navigate(rolePath('/clients/add'))} className="ms-2 font-semibold text-(--cms-accent) underline">Add client</button>}
+                            {capabilities.addClient && <button type="button" onClick={() => navigate(rolePath('/clients/add'))} className="ms-2 font-semibold text-(--cms-accent-text) underline">Add client</button>}
                         </p>
                     )}
                 </div>
@@ -73,7 +73,7 @@ const ProjectForm = ({ initial, options, submitText, busy, error, onSubmit, onCa
                     {(hasCoords || geoMessage) && (
                         <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-(--cms-muted)" role="status">
                             {hasCoords && <span>Coordinates: {values.latitude}, {values.longitude}</span>}
-                            {hasCoords && <button type="button" onClick={() => set({ latitude: '', longitude: '' })} className="inline-flex items-center gap-1 font-semibold text-(--cms-accent)"><FiX size={12} /> Clear</button>}
+                            {hasCoords && <button type="button" onClick={() => set({ latitude: '', longitude: '' })} className="inline-flex items-center gap-1 font-semibold text-(--cms-accent-text)"><FiX size={12} /> Clear</button>}
                             {geoMessage && <span>{geoMessage}</span>}
                         </p>
                     )}

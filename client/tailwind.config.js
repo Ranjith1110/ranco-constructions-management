@@ -9,13 +9,13 @@ export default {
         extend: {
             colors: {
                 primary: {
-                    DEFAULT: '#2C59A0', 
+                    DEFAULT: 'var(--cms-primary)', 
                 },
                 secondary: {
-                    DEFAULT: '#64748B', 
+                    DEFAULT: '#5F6B67', 
                 },
-                themeLight: '#F1F5F9', 
-                themeDark: '#111827',  
+                themeLight: '#F7FAF9', 
+                themeDark: '#0B1512',  
             }
         },
     },

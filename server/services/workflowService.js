@@ -1,7 +1,7 @@
 import { HttpError } from '../utils/httpError.js';
 import { ACCESS, ACCESS_LABELS, MODULES, REGISTRY, ROLES, ROLE_DESCRIPTIONS, ROLE_LABELS, ROLE_WORKSPACE, classify as baseClassify } from '../config/workflowRegistry.js';
 import { isRefused, permissionFor } from '../config/permissionCatalog.js';
-import pool from '../config/db.js';
+import { roleRows } from './permissionService.js';
 
 // Read-only view over config/workflowRegistry.js. It computes, never decides: nothing here is consulted when a request is authorised.
 
@@ -18,11 +18,10 @@ const REASONS = {
     unverified: 'Not confirmed from the server code; do not rely on it.',
 };
 
-// Restrictions an administrator has placed on whole roles. Per-person restrictions are not shown here: this is the role view.
-export async function roleRestrictions() {
-    const { rows } = await pool.query('SELECT role, permission_key FROM permission_restrictions WHERE role IS NOT NULL');
+// Restrictions on whole roles for one company (the default without one). Per-person restrictions are not shown: this is the role view.
+export async function roleRestrictions(companyId = null) {
     const map = {};
-    for (const r of rows) (map[r.role] ??= new Set()).add(r.permission_key);
+    for (const r of await roleRows(companyId)) (map[r.role] ??= new Set()).add(r.permission_key);
     return map;
 }
 

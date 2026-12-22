@@ -46,7 +46,7 @@ async function call(lat, lon) {
     const url = new URL(process.env.GEOCODER_URL || DEFAULT_URL);
     url.search = new URLSearchParams({ format: 'jsonv2', lat: String(lat), lon: String(lon), zoom: '18', addressdetails: '1' }).toString();
     const contact = process.env.GEOCODER_CONTACT ? ` (${process.env.GEOCODER_CONTACT.slice(0, 100)})` : '';
-    const response = await fetcher(url.toString(), { headers: { 'User-Agent': `VasanthaConstructionERP/1.0${contact}`, 'Accept-Language': 'en' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const response = await fetcher(url.toString(), { headers: { 'User-Agent': `RancoConstructionManagement/1.0${contact}`, 'Accept-Language': 'en' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (response.status === 429) return { status: 'failed', reason: 'rate_limited' };
     if (!response.ok) return { status: 'failed', reason: 'provider_error' };
     const body = await response.json();
