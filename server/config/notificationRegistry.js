@@ -1,0 +1,53 @@
+// Every notification the application can raise, what triggers it and who receives it. `permission` is re-checked whenever the
+// recipient reads their list: a module permission key, 'admin', or null for personal notices. Messages carry names and record
+// numbers only: never amounts, coordinates, salaries or contact details.
+//
+// recipients:  roles (every active user with one of them) and/or people (specific user ids). The person who did it is left out.
+const E = (module, permission, title, trigger, recipients, priority = 'normal') => Object.freeze({ module, permission, title, trigger, recipients, priority });
+
+export const NOTIFICATION_EVENTS = Object.freeze({
+    project_completed: E('projects', 'projects.view', 'Project completed', 'project_status_auto', 'Admins, project managers, assigned engineer'),
+    project_reopened: E('projects', 'projects.view', 'Project reopened', 'project_status_auto', 'Admins, project managers, assigned engineer'),
+    phase_blocked: E('projects', 'projects.view', 'Phase blocked', 'project_progress_posted / project_phase_updated', 'Admins, project managers, assigned engineer', 'high'),
+    phase_delayed: E('projects', 'projects.view', 'Phase delayed', 'project_progress_posted / project_phase_updated', 'Admins, project managers, assigned engineer', 'high'),
+    project_assigned: E('projects', 'projects.view', 'Project assigned to you', 'project_created / project_updated', 'The assigned site engineer'),
+    change_order_approval_requested: E('change_orders', 'admin', 'Change order awaiting approval', 'change_order_submitted', 'Admins', 'high'),
+    change_order_approved: E('change_orders', 'change_orders.view', 'Change order approved', 'change_order_approved', 'Admins, project managers, accountants'),
+    change_order_rejected: E('change_orders', 'change_orders.view', 'Change order rejected', 'change_order_rejected', 'Admins, project managers, accountants'),
+    invoice_issued: E('finance', 'finance.view', 'Invoice issued', 'invoice_issued', 'Admins, project managers, accountants'),
+    payment_received: E('finance', 'finance.view', 'Payment received', 'client_receipt', 'Admins, accountants'),
+    invoice_overdue: E('finance', 'finance.view', 'Invoice overdue', 'scheduled check', 'Admins, accountants', 'high'),
+    lead_assigned: E('leads', 'leads.view', 'Lead assigned to you', 'lead owner changed or lead created with an owner', 'The lead owner'),
+    web_enquiry_received: E('leads', 'leads.view', 'New web enquiry', 'public enquiry form', 'Admins, project managers'),
+    lead_converted: E('leads', 'leads.view', 'Lead converted', 'lead converted', 'The lead owner'),
+    lead_follow_up_due: E('leads', 'leads.view', 'Lead follow-up due', 'scheduled check', 'The lead owner'),
+    estimate_submitted: E('estimates', 'admin', 'Estimate awaiting approval', 'estimate submitted', 'Admins', 'high'),
+    estimate_approved: E('estimates', 'estimates.view', 'Estimate approved', 'estimate approved', 'The person who created it'),
+    estimate_rejected: E('estimates', 'estimates.view', 'Estimate rejected', 'estimate rejected', 'The person who created it'),
+    estimate_revision_requested: E('estimates', 'estimates.view', 'Estimate revision requested', 'estimate revision requested', 'The person who created it'),
+    estimate_converted: E('estimates', 'estimates.view', 'Estimate converted to a project', 'estimate converted', 'The person who created it'),
+    quotation_submitted: E('procurement', 'admin', 'Quotation awaiting approval', 'quotation submitted', 'Admins', 'high'),
+    quotation_approved: E('procurement', 'procurement.view', 'Quotation approved', 'quotation approved', 'The person who recorded it'),
+    quotation_rejected: E('procurement', 'procurement.view', 'Quotation rejected', 'quotation rejected', 'The person who recorded it'),
+    purchase_order_issued: E('procurement', 'procurement.view', 'Purchase order issued', 'purchase order issued', 'Admins, procurement officers'),
+    low_stock: E('inventory', 'inventory.view', 'Low stock', 'scheduled check (at or below the reorder level)', 'Admins, procurement officers', 'high'),
+    goods_received: E('inventory', 'inventory.view', 'Goods received', 'inventory_receipt_posted', 'Admins, procurement officers'),
+    issue_approval_requested: E('inventory', 'admin', 'Material issue awaiting approval', 'inventory_issue_requested', 'Admins', 'high'),
+    issue_approved: E('inventory', 'inventory.view', 'Material issue approved', 'inventory_issue_posted', 'The requester'),
+    issue_rejected: E('inventory', 'inventory.view', 'Material issue rejected', 'inventory_issue_rejected', 'The requester'),
+    transfer_approval_requested: E('inventory', 'admin', 'Stock transfer awaiting approval', 'inventory_transfer_requested', 'Admins', 'high'),
+    transfer_approved: E('inventory', 'inventory.view', 'Stock transfer approved', 'inventory_transfer_approved', 'The requester'),
+    transfer_rejected: E('inventory', 'inventory.view', 'Stock transfer rejected', 'inventory_transfer_rejected', 'The requester'),
+    asset_assigned: E('assets', 'assets.view', 'Asset assigned to you', 'asset_deployed', 'The person responsible for the deployment'),
+    asset_usage_submitted: E('assets', 'assets.approve', 'Equipment usage awaiting approval', 'asset_usage_submitted', 'Admins, project managers'),
+    maintenance_due: E('assets', 'assets.view', 'Maintenance due', 'scheduled check', 'Admins, procurement officers'),
+    leave_request_created: E('attendance', 'admin', 'Leave request awaiting review', 'leave_request_created', 'Admins'),
+    leave_request_approved: E('attendance', null, 'Leave approved', 'leave_request_approved', 'The requester'),
+    leave_request_rejected: E('attendance', null, 'Leave rejected', 'leave_request_rejected', 'The requester'),
+    site_visit_request_created: E('attendance', 'admin', 'Site-visit exception awaiting review', 'site_visit_request_created', 'Admins'),
+    site_visit_request_approved: E('attendance', null, 'Site-visit exception approved', 'site_visit_request_approved', 'The requester'),
+    site_visit_request_rejected: E('attendance', null, 'Site-visit exception rejected', 'site_visit_request_rejected', 'The requester'),
+    attendance_corrected: E('attendance', null, 'Your attendance was corrected', 'staff_attendance_corrected', 'The staff member'),
+    role_changed: E('account', null, 'Your role was changed', 'role_changed', 'The user'),
+    access_changed: E('account', null, 'Your access was changed', 'role_access_changed / user_access_changed', 'The affected users'),
+});

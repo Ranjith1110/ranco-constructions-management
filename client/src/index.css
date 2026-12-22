@@ -1,0 +1,2469 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   1. Design tokens
+   All surfaces, text, borders and status colours resolve from these tokens,
+   so light and dark themes stay in step. Tailwind classes reference them
+   with the `bg-(--cms-surface)` / `text-(--cms-ink)` syntax.
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* Brand (approved palette: Corporate blue and slate, docs/VASANTHA_APPROVED_COLOR_PALETTE.md) */
+    --cms-brand: #2C59A0;
+    --cms-brand-hover: #244A86;
+    --cms-brand-pressed: #1D3C6E;
+    --cms-brand-fill: #2C59A0;
+    --cms-brand-subtle: #EAF0F9;
+    --cms-on-brand: #FFFFFF;
+    --cms-accent: #2C59A0;
+    --cms-selection: #EAF0F9;
+    --cms-selection-line: #C9D9F1;
+    --cms-ring: #2C59A0;
+
+    /* Surfaces */
+    --cms-canvas: #F5F7FA;
+    --cms-surface: #FFFFFF;
+    --cms-elevated: #FFFFFF;
+    --cms-subtle: #F8FAFC;
+    --cms-hover: #F1F5F9;
+    --cms-sunken: #EEF2F6;
+
+    /* Lines */
+    --cms-line: #E2E8F0;
+    --cms-line-strong: #CBD5E1;
+    --cms-input-line: #CBD5E1;
+
+    /* Text */
+    --cms-ink: #0F172A;
+    --cms-ink-2: #475569;
+    --cms-muted: #5B6B80;
+    --cms-faint: #94A3B8;
+
+    /* Status: foreground / background / border */
+    --cms-success: #047857;
+    --cms-success-bg: #ECFDF5;
+    --cms-success-line: #A7F3D0;
+    --cms-warning: #B45309;
+    --cms-warning-bg: #FFFBEB;
+    --cms-warning-line: #FDE68A;
+    --cms-danger: #B91C1C;
+    --cms-danger-bg: #FEF2F2;
+    --cms-danger-line: #FECACA;
+    --cms-info: #0369A1;
+    --cms-info-bg: #F0F9FF;
+    --cms-info-line: #BAE6FD;
+    --cms-indigo: #2C59A0;
+    --cms-indigo-bg: #EAF0F9;
+    --cms-indigo-line: #C9D9F1;
+    --cms-orange: #B45309;
+    --cms-orange-bg: #FFF7ED;
+    --cms-orange-line: #FED7AA;
+    --cms-purple: #6D28D9;
+    --cms-purple-bg: #F5F3FF;
+    --cms-purple-line: #DDD6FE;
+    --cms-neutral: #475569;
+    --cms-neutral-bg: #F1F5F9;
+    --cms-neutral-line: #E2E8F0;
+    --cms-danger-fill: #B91C1C;
+    --cms-success-fill: #047857;
+
+    /* Chart series (approved data-visualisation colours) */
+    --cms-chart-1: #2C59A0;
+    --cms-chart-2: #0284C7;
+    --cms-chart-3: #64748B;
+    --cms-chart-4: #7C9CCF;
+    --cms-chart-5: #0F766E;
+    --cms-chart-positive: #047857;
+    --cms-chart-negative: #B91C1C;
+    --cms-chart-grid: #E2E8F0;
+    --cms-chart-text: #64748B;
+
+    /* Elevation, radius, motion */
+    --cms-shadow: 0 1px 2px rgb(16 24 40 / 4%);
+    --cms-shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 18%), 0 2px 6px rgb(16 24 40 / 6%);
+    --cms-radius-sm: 6px;
+    --cms-radius: 8px;
+    --cms-radius-lg: 10px;
+    --cms-ease: cubic-bezier(.2, .7, .2, 1);
+    --cms-fast: 140ms;
+    --cms-base: 200ms;
+
+    /* Sizes */
+    --cms-control-height: 38px;
+    --cms-row-height: 44px;
+    --cms-content-max-expanded: 1600px;
+    --cms-content-max-collapsed: 1920px;
+    --cms-content-max: var(--cms-content-max-expanded);
+    --cms-content-standard: 1440px;
+    --cms-content-form: 1200px;
+
+    /* Type */
+    --cms-heading: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --cms-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+    /* Layout */
+    --cms-topbar-height: 56px;
+    --cms-sidebar-width: 232px;
+    --cms-sidebar-collapsed: 64px;
+}
+
+:root.dark {
+    color-scheme: dark;
+
+    --cms-brand: #2C59A0;
+    --cms-brand-hover: #3767B4;
+    --cms-brand-pressed: #244A86;
+    --cms-brand-fill: #2C59A0;
+    --cms-brand-subtle: #1C3355;
+    --cms-on-brand: #FFFFFF;
+    --cms-accent: #7FA6E6;
+    --cms-selection: #1C3355;
+    --cms-selection-line: #2B4C7E;
+    --cms-ring: #7FA6E6;
+
+    --cms-canvas: #0B1120;
+    --cms-surface: #131B2B;
+    --cms-elevated: #1A2436;
+    --cms-subtle: #172033;
+    --cms-hover: #212D42;
+    --cms-sunken: #0F1626;
+
+    --cms-line: #2A3650;
+    --cms-line-strong: #3A4863;
+    --cms-input-line: #3A4863;
+
+    --cms-ink: #E2E8F0;
+    --cms-ink-2: #CBD5E1;
+    --cms-muted: #94A3B8;
+    --cms-faint: #64748B;
+
+    --cms-success: #34D399;
+    --cms-success-bg: rgb(16 185 129 / 12%);
+    --cms-success-line: rgb(52 211 153 / 30%);
+    --cms-warning: #FBBF24;
+    --cms-warning-bg: rgb(245 158 11 / 12%);
+    --cms-warning-line: rgb(251 191 36 / 30%);
+    --cms-danger: #F87171;
+    --cms-danger-bg: rgb(239 68 68 / 12%);
+    --cms-danger-line: rgb(248 113 113 / 30%);
+    --cms-info: #7DD3FC;
+    --cms-info-bg: rgb(56 189 248 / 12%);
+    --cms-info-line: rgb(56 189 248 / 30%);
+    --cms-indigo: #7FA6E6;
+    --cms-indigo-bg: rgb(127 166 230 / 12%);
+    --cms-indigo-line: rgb(127 166 230 / 30%);
+    --cms-orange: #FDBA74;
+    --cms-orange-bg: rgb(251 146 60 / 12%);
+    --cms-orange-line: rgb(251 146 60 / 30%);
+    --cms-purple: #C4B5FD;
+    --cms-purple-bg: rgb(167 139 250 / 12%);
+    --cms-purple-line: rgb(167 139 250 / 30%);
+    --cms-neutral: #CBD5E1;
+    --cms-neutral-bg: rgb(148 163 184 / 12%);
+    --cms-neutral-line: rgb(148 163 184 / 26%);
+    --cms-danger-fill: #B91C1C;
+    --cms-success-fill: #047857;
+
+    --cms-chart-1: #7FA6E6;
+    --cms-chart-2: #38BDF8;
+    --cms-chart-3: #94A3B8;
+    --cms-chart-4: #5B82C2;
+    --cms-chart-5: #2DD4BF;
+    --cms-chart-positive: #34D399;
+    --cms-chart-negative: #F87171;
+    --cms-chart-grid: #2A3650;
+    --cms-chart-text: #94A3B8;
+
+    --cms-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+    --cms-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 60%), 0 2px 8px rgb(0 0 0 / 30%);
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--cms-canvas);
+    color: var(--cms-ink);
+    font: 400 14px/1.5 var(--cms-body);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--cms-selection);
+    color: var(--cms-ink);
+}
+
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--cms-ring);
+    outline-offset: 2px;
+}
+
+:where(button:not(:disabled), summary, [role="button"]) {
+    cursor: pointer;
+}
+
+:where(button:disabled, input:disabled, select:disabled, textarea:disabled) {
+    cursor: not-allowed;
+}
+
+/* The authenticated workspace scrolls inside .cms-content only. */
+html:has(.cms-shell),
+html:has(.cms-shell) body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Thin, theme-aware scrollbars everywhere inside the app */
+.cms-shell,
+.cms-shell * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cms-line-strong) transparent;
+}
+
+.cms-shell ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.cms-shell ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--cms-line-strong) padding-box;
+}
+
+.cms-shell ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Sidebar and mobile menu keep scrolling but show no scrollbar. */
+.cms-shell :is(.cms-sidebar-scroll, .cms-sheet-scroll) {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.cms-shell :is(.cms-sidebar-scroll, .cms-sheet-scroll)::-webkit-scrollbar {
+    display: none;
+}
+
+@layer components {
+    /* ==========================================================================
+   3. Application shell
+   ========================================================================== */
+
+    .cms-shell {
+        /* Positioned so absolutely placed descendants are clipped by the shell
+           instead of stretching the document and creating a second scrollbar. */
+        position: relative;
+        display: flex;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: var(--cms-canvas);
+    }
+
+    .cms-workspace {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+    }
+
+    .cms-content {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 14px 12px calc(24px + env(safe-area-inset-bottom));
+        scroll-padding-top: 12px;
+    }
+
+    .cms-content-inner {
+        width: 100%;
+        min-width: 0;
+        max-width: var(--cms-content-max);
+        margin-inline: auto;
+    }
+
+    /* Wider workspace when the rail is collapsed (desktop). */
+    .cms-shell:has(.cms-sidebar[data-collapsed="true"]) {
+        --cms-content-max: var(--cms-content-max-collapsed);
+    }
+
+    .cms-content-inner[data-width="standard"] {
+        max-width: var(--cms-content-standard);
+    }
+
+    .cms-content-inner[data-width="form"] {
+        max-width: var(--cms-content-form);
+    }
+
+    @media (min-width: 40rem) {
+        .cms-content {
+            padding: 18px 16px 28px;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .cms-content {
+            padding: 20px 24px 32px;
+        }
+    }
+
+    /* --- Sidebar ------------------------------------------------------------ */
+
+    .cms-sidebar {
+        position: relative;
+        z-index: 20;
+        display: none;
+        width: var(--cms-sidebar-width);
+        flex: none;
+        flex-direction: column;
+        border-inline-end: 1px solid var(--cms-line);
+        background: var(--cms-surface);
+        transition: width var(--cms-base) var(--cms-ease);
+    }
+
+    .cms-sidebar[data-collapsed="true"] {
+        width: var(--cms-sidebar-collapsed);
+    }
+
+    .cms-sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: var(--cms-topbar-height);
+        flex: none;
+        padding-inline: 14px;
+        border-bottom: 1px solid var(--cms-line);
+        overflow: hidden;
+    }
+
+    .cms-sidebar-logo {
+        width: 32px;
+        height: 32px;
+        flex: none;
+        border-radius: var(--cms-radius);
+        border: 1px solid var(--cms-line);
+        background: #fff;
+        object-fit: contain;
+    }
+
+    .cms-sidebar-title {
+        font-family: var(--cms-heading);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -.01em;
+        color: var(--cms-ink);
+        white-space: nowrap;
+    }
+
+    .cms-sidebar-subtitle {
+        font-size: 11.5px;
+        line-height: 1.2;
+        color: var(--cms-muted);
+        white-space: nowrap;
+    }
+
+    .cms-sidebar[data-collapsed="true"] .cms-sidebar-brand {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .cms-sidebar-scroll {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px 8px;
+    }
+
+    .cms-sidebar-section {
+        padding: 12px 10px 4px;
+        color: var(--cms-muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: .01em;
+        white-space: nowrap;
+    }
+
+    .cms-sidebar-group {
+        display: grid;
+        gap: 2px;
+    }
+
+    .cms-sidebar-group:first-child>.cms-sidebar-section {
+        padding-top: 2px;
+    }
+
+    .cms-sidebar[data-collapsed="true"] .cms-sidebar-group:first-child>.cms-sidebar-section {
+        display: none;
+    }
+
+    .cms-sidebar[data-collapsed="true"] .cms-sidebar-section {
+        height: 1px;
+        margin: 8px 10px;
+        padding: 0;
+        overflow: hidden;
+        background: var(--cms-line);
+        color: transparent;
+    }
+
+    .cms-sidebar-footer {
+        display: grid;
+        gap: 2px;
+        flex: none;
+        padding: 8px;
+        border-top: 1px solid var(--cms-line);
+    }
+
+    .cms-nav-item {
+        position: relative;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+        min-height: 36px;
+        border-radius: var(--cms-radius);
+        padding: 7px 10px;
+        text-align: start;
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--cms-ink-2);
+        white-space: nowrap;
+        transition: background-color var(--cms-fast) ease, color var(--cms-fast) ease;
+    }
+
+    .cms-nav-item svg {
+        flex: none;
+        color: var(--cms-muted);
+        transition: color var(--cms-fast) ease;
+    }
+
+    .cms-nav-item:hover {
+        color: var(--cms-ink);
+        background: var(--cms-hover);
+    }
+
+    .cms-nav-item:hover svg {
+        color: var(--cms-ink);
+    }
+
+    .cms-nav-item[aria-current="page"] {
+        color: var(--cms-accent);
+        font-weight: 600;
+        background: var(--cms-selection);
+    }
+
+    .cms-nav-item[aria-current="page"] svg {
+        color: var(--cms-accent);
+    }
+
+    .cms-nav-item[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        inset-block: 8px;
+        inset-inline-start: -8px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--cms-accent);
+    }
+
+    .cms-nav-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cms-sidebar[data-collapsed="true"] .cms-nav-item {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    /* Tooltip for collapsed navigation */
+    .cms-nav-tooltip {
+        position: fixed;
+        inset-inline-start: calc(var(--cms-sidebar-collapsed) + 8px);
+        top: var(--cms-tip-y, 50%);
+        z-index: 60;
+        padding: 5px 8px;
+        border-radius: var(--cms-radius-sm);
+        background: #111827;
+        color: #F9FAFB;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-4px, -50%);
+        transition: opacity var(--cms-fast) ease, transform var(--cms-fast) ease;
+    }
+
+    :root.dark .cms-nav-tooltip {
+        background: #E5E7EB;
+        color: #111827;
+    }
+
+    .cms-sidebar[data-collapsed="true"] .cms-nav-item:is(:hover, :focus-visible) .cms-nav-tooltip {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+
+    /* Mobile / tablet drawer */
+    .cms-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background: rgb(8 12 20 / 50%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--cms-base) ease;
+    }
+
+    .cms-drawer-backdrop[data-open="true"] {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .cms-drawer {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 71;
+        display: flex;
+        width: min(288px, 86vw);
+        flex-direction: column;
+        background: var(--cms-surface);
+        border-inline-end: 1px solid var(--cms-line);
+        box-shadow: var(--cms-shadow-pop);
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform var(--cms-base) var(--cms-ease), visibility 0s linear var(--cms-base);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .cms-drawer[data-open="true"] {
+        transform: none;
+        visibility: visible;
+        transition: transform var(--cms-base) var(--cms-ease), visibility 0s;
+    }
+
+    .cms-drawer .cms-nav-item {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    @media (min-width: 64rem) {
+        .cms-sidebar {
+            display: flex;
+        }
+
+        .cms-drawer,
+        .cms-drawer-backdrop,
+        .cms-topbar-menu {
+            display: none !important;
+        }
+    }
+
+    /* --- Top bar ------------------------------------------------------------- */
+
+    .cms-topbar {
+        position: relative;
+        z-index: 15;
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        height: var(--cms-topbar-height);
+        padding-inline: 8px 12px;
+        border-bottom: 1px solid var(--cms-line);
+        background: var(--cms-surface);
+    }
+
+    @media (min-width: 40rem) {
+        .cms-topbar {
+            padding-inline: 12px 16px;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .cms-topbar {
+            padding-inline: 24px;
+        }
+    }
+
+    .cms-topbar-context {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--cms-muted);
+    }
+
+    .cms-topbar-context strong {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--cms-ink);
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+
+    .cms-topbar-divider {
+        width: 1px;
+        height: 20px;
+        background: var(--cms-line);
+    }
+
+    .cms-icon-button {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--cms-radius);
+        color: var(--cms-muted);
+        transition: background-color var(--cms-fast) ease, color var(--cms-fast) ease;
+    }
+
+    .cms-icon-button:hover {
+        background: var(--cms-hover);
+        color: var(--cms-ink);
+    }
+
+    .cms-topbar-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding-inline: 10px 6px;
+        border: 1px solid var(--cms-line);
+        border-radius: var(--cms-radius);
+        background: var(--cms-subtle);
+        color: var(--cms-muted);
+        transition: border-color var(--cms-fast) ease, background-color var(--cms-fast) ease;
+    }
+
+    .cms-topbar-search:hover {
+        border-color: var(--cms-line-strong);
+    }
+
+    .cms-topbar-search:focus-within {
+        border-color: var(--cms-ring);
+        background: var(--cms-surface);
+        box-shadow: 0 0 0 3px var(--cms-selection);
+    }
+
+    .cms-topbar-search input {
+        min-width: 0;
+        flex: 1;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--cms-ink);
+        font: 400 13px/1 var(--cms-body);
+    }
+
+    .cms-topbar-search input::placeholder {
+        color: var(--cms-muted);
+    }
+
+    .cms-kbd {
+        display: inline-grid;
+        place-items: center;
+        min-width: 20px;
+        height: 20px;
+        padding-inline: 5px;
+        border: 1px solid var(--cms-line);
+        border-radius: 4px;
+        background: var(--cms-surface);
+        color: var(--cms-muted);
+        font: 500 11px/1 var(--cms-body);
+    }
+
+    .cms-topbar-avatar {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        flex: none;
+        border-radius: 999px;
+        background: var(--cms-brand-fill);
+        color: var(--cms-on-brand);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .02em;
+    }
+
+    .cms-profile-button {
+        display: flex;
+        min-height: 40px;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 6px;
+        border-radius: var(--cms-radius);
+        text-align: start;
+        transition: background-color var(--cms-fast) ease;
+    }
+
+    .cms-profile-button:hover {
+        background: var(--cms-hover);
+    }
+
+    /* --- Popover / menu ------------------------------------------------------ */
+
+    .cms-popover {
+        position: absolute;
+        inset-inline-end: 0;
+        top: calc(100% + 6px);
+        z-index: 80;
+        width: min(320px, calc(100vw - 16px));
+        max-height: min(420px, calc(100dvh - var(--cms-topbar-height) - 16px));
+        overflow: auto;
+        border: 1px solid var(--cms-line);
+        border-radius: var(--cms-radius);
+        background: var(--cms-elevated);
+        box-shadow: var(--cms-shadow-pop);
+        animation: cms-pop var(--cms-fast) var(--cms-ease);
+        transform-origin: top right;
+    }
+
+    .cms-menu-item {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+        min-height: 36px;
+        padding: 8px 12px;
+        color: var(--cms-ink-2);
+        font-size: 13px;
+        text-align: start;
+    }
+
+    .cms-menu-item:hover {
+        background: var(--cms-hover);
+        color: var(--cms-ink);
+    }
+
+    @keyframes cms-pop {
+        from {
+            opacity: 0;
+            transform: translateY(-4px) scale(.98);
+        }
+    }
+
+    @keyframes cms-fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes cms-dialog-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px) scale(.985);
+        }
+    }
+
+}
+
+/* ==========================================================================
+   4. Typography
+   ========================================================================== */
+
+.cms-content :where(h1, h2, h3, h4),
+.cms-stat-value,
+.cms-heading {
+    font-family: var(--cms-heading);
+    font-optical-sizing: auto;
+    color: var(--cms-ink);
+}
+
+.cms-content h1 {
+    font-size: clamp(1.25rem, 1.1rem + .4vw, 1.5rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.cms-content h2 {
+    font-size: clamp(1rem, .95rem + .2vw, 1.125rem);
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+
+.cms-content h3 {
+    font-size: .9375rem;
+    line-height: 1.35;
+    font-weight: 650;
+    letter-spacing: -.005em;
+}
+
+.cms-content h4 {
+    font-size: .875rem;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+/* Tabular numerals wherever figures are compared */
+.cms-content :where(td, th, .tabular-nums, .cms-stat-value, .cms-num, time, progress) {
+    font-variant-numeric: tabular-nums;
+}
+
+.cms-content .cms-stat-value {
+    font-size: clamp(1.375rem, 1.25rem + .3vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.cms-content .cms-stat-value:where(.truncate) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Legacy labels: the original screens used 9–11px all-caps labels. The
+   redesign uses readable sentence-case labels at 12px+. */
+.cms-content :where(.uppercase) {
+    letter-spacing: .03em;
+}
+
+.cms-muted {
+    color: var(--cms-muted);
+}
+
+.cms-ink-2 {
+    color: var(--cms-ink-2);
+}
+
+@layer components {
+    /* ==========================================================================
+   5. Page scaffolding
+   ========================================================================== */
+
+    .cms-page {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+        padding-bottom: 0;
+    }
+
+    @media (min-width: 64rem) {
+        .cms-page {
+            gap: 20px;
+        }
+    }
+
+    .cms-page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px 16px;
+    }
+
+    .cms-page-header>* {
+        min-width: 0;
+    }
+
+    .cms-page-header p {
+        max-width: 72ch;
+    }
+
+    .cms-feature-header {
+        min-width: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .cms-feature-header>* {
+        min-width: 0;
+    }
+
+    .cms-feature-header p {
+        overflow-wrap: anywhere;
+    }
+
+    .cms-eyebrow {
+        color: var(--cms-muted);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* ==========================================================================
+   6. Panels and cards
+   ========================================================================== */
+
+    .cms-panel {
+        min-width: 0;
+        border: 1px solid var(--cms-line);
+        border-radius: var(--cms-radius-lg);
+        background: var(--cms-surface);
+        box-shadow: var(--cms-shadow);
+    }
+
+    .cms-surface {
+        background: var(--cms-surface);
+    }
+
+    .cms-form-panel {
+        width: 100%;
+        padding: 16px;
+    }
+
+    @media (min-width: 64rem) {
+        .cms-form-panel {
+            padding: 20px;
+        }
+    }
+
+    .cms-dashboard-card {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .cms-dashboard-card h3 {
+        font-size: 14px;
+        font-weight: 650;
+        text-transform: none;
+    }
+
+    .cms-dashboard-card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px 12px;
+        margin-bottom: 12px;
+    }
+
+    .cms-dashboard-card-header>* {
+        min-width: 0;
+    }
+
+    .cms-dashboard-card-body {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+    }
+
+    /* KPI cards */
+    .cms-kpi {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding: 14px 16px;
+    }
+
+    .cms-kpi-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .cms-kpi-label {
+        min-width: 0;
+        color: var(--cms-muted);
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    .cms-kpi-meta {
+        margin: 0;
+        color: var(--cms-muted);
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    .cms-stat-icon {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: var(--cms-radius-sm);
+        background: var(--cms-subtle);
+        border: 1px solid var(--cms-line);
+        color: var(--cms-muted);
+    }
+
+    .cms-stat-trend {
+        margin-top: 0;
+    }
+
+    .cms-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cms-kpi-grid> :where(*) {
+        min-width: 0;
+    }
+
+    @media (min-width: 48rem) {
+        .cms-kpi-grid {
+            grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+            gap: 12px;
+        }
+    }
+
+    @media (max-width: 22.49rem) {
+        .cms-kpi-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .cms-chart-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .cms-chart-grid>* {
+        min-width: 0;
+    }
+
+    @media (min-width: 42rem) {
+        .cms-chart-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 90rem) {
+        .cms-chart-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .cms-chart {
+        min-width: 0;
+        margin-inline: -6px;
+    }
+
+}
+
+/* ApexCharts theming */
+.cms-content .apexcharts-canvas,
+.cms-content .apexcharts-tooltip,
+.cms-content .apexcharts-legend-text {
+    font-family: var(--cms-body) !important;
+}
+
+.cms-content .apexcharts-tooltip {
+    border: 1px solid var(--cms-line) !important;
+    border-radius: var(--cms-radius-sm) !important;
+    background: var(--cms-elevated) !important;
+    color: var(--cms-ink) !important;
+    box-shadow: var(--cms-shadow-pop) !important;
+}
+
+.cms-content .apexcharts-tooltip-title {
+    border-bottom: 1px solid var(--cms-line) !important;
+    background: var(--cms-subtle) !important;
+    color: var(--cms-ink) !important;
+    font-family: var(--cms-body) !important;
+}
+
+.cms-content .apexcharts-xaxistooltip,
+.cms-content .apexcharts-yaxistooltip {
+    border-color: var(--cms-line) !important;
+    background: var(--cms-elevated) !important;
+    color: var(--cms-ink) !important;
+}
+
+.cms-content .apexcharts-xaxistooltip::before,
+.cms-content .apexcharts-xaxistooltip::after {
+    border-bottom-color: var(--cms-line) !important;
+}
+
+.cms-content .apexcharts-legend-text {
+    color: var(--cms-ink-2) !important;
+}
+
+.cms-content .apexcharts-menu {
+    border-color: var(--cms-line) !important;
+    background: var(--cms-elevated) !important;
+    color: var(--cms-ink) !important;
+}
+
+.cms-content .apexcharts-menu-item:hover {
+    background: var(--cms-hover) !important;
+}
+
+@layer components {
+    /* ==========================================================================
+   7. Status badges
+   ========================================================================== */
+
+    .cms-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 22px;
+        padding: 2px 8px;
+        border: 1px solid var(--cms-neutral-line);
+        border-radius: var(--cms-radius-sm);
+        background: var(--cms-neutral-bg);
+        color: var(--cms-neutral);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .cms-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        flex: none;
+        border-radius: 999px;
+        background: currentColor;
+    }
+
+    .cms-badge[data-tone="success"] {
+        border-color: var(--cms-success-line);
+        background: var(--cms-success-bg);
+        color: var(--cms-success);
+    }
+
+    .cms-badge[data-tone="warning"] {
+        border-color: var(--cms-warning-line);
+        background: var(--cms-warning-bg);
+        color: var(--cms-warning);
+    }
+
+    .cms-badge[data-tone="danger"] {
+        border-color: var(--cms-danger-line);
+        background: var(--cms-danger-bg);
+        color: var(--cms-danger);
+    }
+
+    .cms-badge[data-tone="info"] {
+        border-color: var(--cms-info-line);
+        background: var(--cms-info-bg);
+        color: var(--cms-info);
+    }
+
+    .cms-badge[data-tone="indigo"] {
+        border-color: var(--cms-indigo-line);
+        background: var(--cms-indigo-bg);
+        color: var(--cms-indigo);
+    }
+
+    .cms-badge[data-tone="orange"] {
+        border-color: var(--cms-orange-line);
+        background: var(--cms-orange-bg);
+        color: var(--cms-orange);
+    }
+
+    .cms-badge[data-tone="purple"] {
+        border-color: var(--cms-purple-line);
+        background: var(--cms-purple-bg);
+        color: var(--cms-purple);
+    }
+
+}
+
+/* Legacy tinted text in dark mode: lift saturated 600/700 shades to
+   accessible tints when no dark variant was supplied. */
+:root.dark .cms-content :is(.text-emerald-600, .text-emerald-700):not([class*="dark:text-"]) {
+    color: var(--cms-success);
+}
+
+:root.dark .cms-content :is(.text-amber-600, .text-amber-700):not([class*="dark:text-"]) {
+    color: var(--cms-warning);
+}
+
+:root.dark .cms-content :is(.text-rose-600, .text-rose-700, .text-red-600, .text-red-700):not([class*="dark:text-"]) {
+    color: var(--cms-danger);
+}
+
+:root.dark .cms-content :is(.text-primary, .text-blue-600, .text-blue-700):not([class*="dark:text-"]) {
+    color: var(--cms-accent);
+}
+
+/* Accessible tints for the 400-shades used as dark variants */
+:root.dark .cms-content .dark\:text-emerald-400 {
+    color: var(--cms-success);
+}
+
+:root.dark .cms-content .dark\:text-amber-400 {
+    color: var(--cms-warning);
+}
+
+:root.dark .cms-content .dark\:text-rose-400 {
+    color: var(--cms-danger);
+}
+
+:root.dark .cms-content :is(.dark\:text-blue-400, .dark\:text-blue-300) {
+    color: var(--cms-accent);
+}
+
+/* ==========================================================================
+   8. Tables
+   ========================================================================== */
+
+.cms-content :where(div, section):has(> table) {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.cms-content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font: 400 13.5px/1.4 var(--cms-body);
+    color: var(--cms-ink-2);
+}
+
+.cms-content th {
+    height: 38px;
+    padding-block: 8px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--cms-line);
+    background: var(--cms-subtle);
+    color: var(--cms-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.cms-content thead tr {
+    border: 0;
+}
+
+.cms-content td {
+    height: var(--cms-row-height);
+    padding-block: 8px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--cms-line);
+    vertical-align: middle;
+}
+
+.cms-content tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.cms-content tbody tr {
+    transition: background-color var(--cms-fast) ease;
+}
+
+.cms-content tbody tr:hover>td {
+    background: var(--cms-subtle);
+}
+
+.cms-content tfoot td {
+    border-top: 1px solid var(--cms-line);
+    border-bottom: 0;
+    background: var(--cms-subtle);
+    color: var(--cms-ink);
+    font-weight: 600;
+}
+
+.cms-content table :where(th, td):first-child {
+    padding-inline-start: 16px;
+}
+
+.cms-content table :where(th, td):last-child {
+    padding-inline-end: 16px;
+}
+
+.cms-content :where(th, td)> :where(.cms-button, button) {
+    white-space: nowrap;
+}
+
+.cms-content th :where(button) {
+    color: inherit;
+    font: inherit;
+}
+
+.cms-num,
+.cms-content :where(td, th).text-right {
+    font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+    /* ==========================================================================
+   9. Buttons
+   ========================================================================== */
+
+    .cms-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 7px 14px;
+        border: 1px solid transparent;
+        border-radius: var(--cms-radius);
+        background: var(--cms-brand-fill);
+        color: var(--cms-on-brand);
+        font: 600 13.5px/1.2 var(--cms-body);
+        letter-spacing: 0;
+        text-align: center;
+        text-transform: none;
+        white-space: nowrap;
+        transition: background-color var(--cms-fast) ease, border-color var(--cms-fast) ease, color var(--cms-fast) ease, box-shadow var(--cms-fast) ease;
+    }
+
+    .cms-button:hover:not(:disabled) {
+        background: var(--cms-brand-hover);
+    }
+
+    .cms-button:active:not(:disabled) {
+        transform: translateY(.5px);
+    }
+
+    .cms-button:disabled {
+        opacity: .5;
+    }
+
+    .cms-button[data-variant="secondary"] {
+        border-color: var(--cms-line-strong);
+        background: var(--cms-surface);
+        color: var(--cms-ink);
+        box-shadow: var(--cms-shadow);
+    }
+
+    .cms-button[data-variant="secondary"]:hover:not(:disabled) {
+        border-color: var(--cms-line-strong);
+        background: var(--cms-hover);
+    }
+
+    .cms-button[data-variant="ghost"] {
+        background: transparent;
+        color: var(--cms-ink-2);
+    }
+
+    .cms-button[data-variant="ghost"]:hover:not(:disabled) {
+        background: var(--cms-hover);
+        color: var(--cms-ink);
+    }
+
+    .cms-button[data-variant="danger"] {
+        background: var(--cms-danger-fill);
+    }
+
+    .cms-button[data-variant="danger"]:hover:not(:disabled) {
+        background: #991B1B;
+    }
+
+    .cms-button[data-variant="success"] {
+        background: var(--cms-success-fill);
+    }
+
+    .cms-button[data-variant="success"]:hover:not(:disabled) {
+        background: #065F46;
+    }
+
+    .cms-button[data-variant="warning"] {
+        border-color: var(--cms-warning-line);
+        background: var(--cms-warning-bg);
+        color: var(--cms-warning);
+    }
+
+    .cms-button[data-variant="warning"]:hover:not(:disabled) {
+        background: var(--cms-warning-bg);
+        border-color: var(--cms-warning);
+    }
+
+    .cms-button[data-variant="info"] {
+        border-color: var(--cms-info-line);
+        background: var(--cms-info-bg);
+        color: var(--cms-info);
+    }
+
+    .cms-button[data-variant="info"]:hover:not(:disabled) {
+        background: var(--cms-selection);
+        border-color: var(--cms-info);
+    }
+
+}
+
+@layer components {
+    /* ==========================================================================
+   10. Forms
+   ========================================================================== */
+
+    .cms-field {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+        align-content: start;
+    }
+
+    .cms-field-label,
+    .cms-content label.cms-field-label {
+        color: var(--cms-ink-2);
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    .cms-field-control {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        min-height: var(--cms-control-height);
+        padding: 6px 10px;
+        border: 1px solid var(--cms-input-line);
+        border-radius: var(--cms-radius);
+        background: var(--cms-surface);
+        color: var(--cms-ink);
+        transition: border-color var(--cms-fast) ease, box-shadow var(--cms-fast) ease;
+    }
+
+    :root.dark .cms-field-control {
+        background: var(--cms-sunken);
+    }
+
+    .cms-field-control:hover {
+        border-color: var(--cms-faint);
+    }
+
+    .cms-field-control:focus-within {
+        border-color: var(--cms-ring);
+        box-shadow: 0 0 0 3px var(--cms-selection);
+    }
+
+    .cms-field-control[data-invalid="true"] {
+        border-color: var(--cms-danger);
+    }
+
+    .cms-field-control[data-disabled="true"] {
+        background: var(--cms-subtle);
+        opacity: .7;
+    }
+
+    .cms-field-control :where(input, select, textarea) {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--cms-ink);
+        font: 400 13.5px/1.4 var(--cms-body);
+    }
+
+    .cms-field-control :where(input, select, textarea):focus-visible {
+        outline: none;
+    }
+
+    .cms-field-control:has(> select) {
+        padding-inline-end: 30px;
+    }
+
+    .cms-field-control select {
+        cursor: pointer;
+    }
+
+    .cms-field-control :where(input, textarea)::placeholder {
+        color: var(--cms-faint);
+    }
+
+    :root.dark .cms-field-control :where(input, textarea)::placeholder {
+        color: var(--cms-muted);
+    }
+
+}
+
+/* Free-standing text inputs and textareas that use the panel style */
+.cms-content :is(input, textarea, select).cms-panel {
+    border-color: var(--cms-line-strong);
+    border-radius: var(--cms-radius-sm);
+    box-shadow: none;
+    color: var(--cms-ink);
+    font-size: 13.5px;
+    transition: border-color var(--cms-fast) ease, box-shadow var(--cms-fast) ease;
+}
+
+:root.dark .cms-content :is(input, textarea, select).cms-panel {
+    background: var(--cms-sunken);
+}
+
+.cms-content :is(input, select).cms-panel {
+    min-height: 38px;
+    padding-block: 7px;
+}
+
+.cms-content :is(input, textarea, select).cms-panel:focus {
+    border-color: var(--cms-ring);
+    box-shadow: 0 0 0 3px var(--cms-selection);
+    outline: none;
+}
+
+.cms-content :is(input, textarea).cms-panel::placeholder {
+    color: var(--cms-faint);
+}
+
+.cms-content :where(input[type="checkbox"], input[type="radio"], progress, input[type="range"]) {
+    accent-color: var(--cms-brand-fill);
+}
+
+.cms-content select option,
+.cms-content select optgroup {
+    background: var(--cms-elevated);
+    color: var(--cms-ink);
+}
+
+.cms-content textarea {
+    max-width: 100%;
+}
+
+.cms-content input[type="file"] {
+    max-width: 100%;
+    color: var(--cms-muted);
+    font-size: 13px;
+}
+
+.cms-content input[type="file"]::file-selector-button {
+    margin-inline-end: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--cms-line-strong);
+    border-radius: var(--cms-radius-sm);
+    background: var(--cms-surface);
+    color: var(--cms-ink);
+    font: 600 12.5px/1.2 var(--cms-body);
+    cursor: pointer;
+}
+
+.cms-content input[type="file"]::file-selector-button:hover {
+    background: var(--cms-hover);
+}
+
+.cms-content input[type="date"],
+.cms-content input[type="time"],
+.cms-content input[type="datetime-local"],
+.cms-content input[type="month"] {
+    min-height: 24px;
+}
+
+:root.dark .cms-content :where(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"])::-webkit-calendar-picker-indicator {
+    filter: invert(.8);
+}
+
+.cms-content :where(textarea, input, select):focus-visible {
+    outline-offset: 1px;
+}
+
+.cms-required {
+    color: var(--cms-danger);
+}
+
+/* ==========================================================================
+   11. Tabs, segmented controls
+   ========================================================================== */
+
+@layer components {
+    .cms-tab {
+        color: var(--cms-muted);
+    }
+
+}
+
+.cms-content .cms-tab {
+    min-height: 38px;
+    padding-inline: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    transition: color var(--cms-fast) ease, background-color var(--cms-fast) ease, border-color var(--cms-fast) ease;
+}
+
+.cms-tab[aria-selected="true"],
+.cms-tab[aria-pressed="true"] {
+    color: var(--cms-accent);
+    border-color: var(--cms-accent);
+}
+
+.cms-content .cms-tab[aria-selected="true"],
+.cms-content .cms-tab[aria-pressed="true"] {
+    font-weight: 600;
+}
+
+/* Segmented buttons (no underline) get a filled selected state */
+.cms-content .cms-tab[aria-pressed="true"]:not(.border-b-2) {
+    background: var(--cms-selection);
+}
+
+/* Underline tab bars: one consistent style across modules */
+.cms-content .cms-tab.border-b-2 {
+    min-height: 40px;
+    margin-bottom: -1px;
+    padding: 8px 12px;
+    border-radius: 0;
+    border-top: 0;
+    border-inline: 0;
+    border-bottom-color: transparent;
+    background: transparent;
+    color: var(--cms-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.cms-content .cms-tab.border-b-2:hover {
+    color: var(--cms-ink);
+    border-bottom-color: var(--cms-line-strong);
+}
+
+.cms-content .cms-tab.border-b-2:is([aria-pressed="true"], [aria-selected="true"]) {
+    border-bottom-color: var(--cms-accent);
+    color: var(--cms-ink);
+    font-weight: 600;
+}
+
+.cms-content :has(> .cms-tab.border-b-2) {
+    scrollbar-width: none;
+}
+
+.cms-content :has(> .cms-tab.border-b-2)::-webkit-scrollbar {
+    display: none;
+}
+
+.cms-content .cms-tab:hover {
+    color: var(--cms-ink);
+}
+
+.cms-content .cms-tab[aria-selected="true"]:hover,
+.cms-content .cms-tab[aria-pressed="true"]:hover {
+    color: var(--cms-accent);
+}
+
+@layer components {
+    .cms-tabs {
+        display: flex;
+        gap: 2px;
+        max-width: 100%;
+        overflow-x: auto;
+        border-bottom: 1px solid var(--cms-line);
+        scrollbar-width: none;
+    }
+
+    .cms-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+}
+
+@layer components {
+    /* ==========================================================================
+   12. Overlays and dialogs
+   ========================================================================== */
+
+    .cms-overlay {
+        position: fixed;
+        z-index: 90;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 12px;
+        background: rgb(8 12 20 / 55%);
+        animation: cms-fade-in var(--cms-base) ease;
+        overscroll-behavior: contain;
+    }
+
+    .cms-dialog {
+        width: 100%;
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        border: 1px solid var(--cms-line);
+        border-radius: var(--cms-radius-lg);
+        background: var(--cms-elevated);
+        color: var(--cms-ink);
+        box-shadow: var(--cms-shadow-pop);
+        animation: cms-dialog-in var(--cms-base) var(--cms-ease);
+    }
+
+    .cms-content .cms-dialog .cms-form-panel {
+        padding: 16px;
+    }
+
+    dialog.cms-dialog::backdrop,
+    .cms-content dialog::backdrop {
+        background: rgb(8 12 20 / 55%);
+    }
+
+    .cms-content dialog {
+        color: var(--cms-ink);
+    }
+
+    .cms-drawing-area {
+        min-height: clamp(220px, 42dvh, 440px);
+    }
+
+    /* ==========================================================================
+   13. Boards (lead pipeline)
+   ========================================================================== */
+
+    .cms-board-column {
+        border: 1px solid var(--cms-line);
+        background: var(--cms-subtle);
+        padding: 8px;
+    }
+
+    .cms-board-column h3 {
+        font-family: var(--cms-heading);
+        font-size: 13px;
+        font-weight: 650;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+}
+
+/* ==========================================================================
+   14. Misc legacy component helpers
+   ========================================================================== */
+
+.cms-quotation-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 62px) minmax(0, 88px) 24px 38px;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 29.99rem) {
+    .cms-quotation-line {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px 38px;
+        padding-block-end: 8px;
+        border-bottom: 1px solid var(--cms-line);
+    }
+
+    .cms-quotation-product {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Legacy inline text colours that never received a dark variant */
+:root.dark .cms-content :is(.text-slate-500, .text-slate-600, .text-slate-700):not([class*="dark:text-"]) {
+    color: var(--cms-muted);
+}
+
+:root.dark .cms-content :is(.text-slate-800, .text-slate-900):not([class*="dark:text-"]) {
+    color: var(--cms-ink);
+}
+
+:root.dark .cms-content .bg-white:not([class*="dark:bg-"]) {
+    background-color: var(--cms-surface);
+}
+
+:root.dark .cms-content :is(.bg-slate-50, .bg-slate-100):not([class*="dark:bg-"]) {
+    background-color: var(--cms-subtle);
+}
+
+:root.dark .cms-content :is(.border-slate-100, .border-slate-200, .border-slate-300):not([class*="dark:border-"]) {
+    border-color: var(--cms-line);
+}
+
+/* ==========================================================================
+   15. Touch and small-screen adjustments
+   ========================================================================== */
+
+@media (max-width: 47.99rem) {
+
+    .cms-content :where(.cms-button, .cms-field-control),
+    .cms-content .cms-tab {
+        min-height: 44px;
+    }
+
+    .cms-topbar .cms-icon-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* 16px prevents iOS zoom on focus */
+    .cms-field-control :where(input, select, textarea),
+    .cms-content :is(input, textarea, select).cms-panel,
+    .cms-content textarea {
+        font-size: 16px;
+    }
+
+    .cms-form-panel {
+        padding: 14px;
+    }
+
+    .cms-content th,
+    .cms-content td {
+        padding-inline: 10px;
+    }
+
+    .cms-content table :where(th, td):first-child {
+        padding-inline-start: 12px;
+    }
+
+    .cms-content table :where(th, td):last-child {
+        padding-inline-end: 12px;
+    }
+}
+
+@media (pointer: coarse) {
+    .cms-nav-item {
+        min-height: 44px;
+    }
+}
+
+/* ==========================================================================
+   16. Motion
+   ========================================================================== */
+
+:root.cms-theme-transition,
+:root.cms-theme-transition *,
+:root.cms-theme-transition *::before,
+:root.cms-theme-transition *::after {
+    transition: background-color var(--cms-base) ease, border-color var(--cms-base) ease, color var(--cms-base) ease, fill var(--cms-base) ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Odd KPI count on two-column mobile grid: let the last card span the row */
+@media (max-width: 47.99rem) {
+    .cms-kpi-grid> :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==========================================================================
+   17. Mobile and tablet app shell (below 1024px)
+   Everything here is scoped to max-width: 63.99rem, so the approved
+   desktop layout (64rem and above) is untouched.
+   ========================================================================== */
+
+@layer components {
+    .cms-bottom-nav {
+        display: none;
+    }
+
+    @media (max-width: 63.99rem) {
+        .cms-shell {
+            flex-direction: column;
+        }
+
+        .cms-workspace {
+            min-height: 0;
+        }
+
+        .cms-content {
+            padding: 12px 12px 20px;
+            scroll-padding-block: 12px;
+        }
+
+        .cms-shell[data-sheet-open] .cms-content {
+            overflow: hidden;
+        }
+
+        /* --- App header ------------------------------------------------- */
+        .cms-topbar {
+            height: calc(var(--cms-topbar-height) + env(safe-area-inset-top, 0px));
+            padding: env(safe-area-inset-top, 0px) 6px 0 4px;
+        }
+
+        .cms-appbar {
+            display: flex;
+            width: 100%;
+            min-width: 0;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cms-appbar-logo {
+            width: 30px;
+            height: 30px;
+            flex: none;
+            margin-inline: 8px 6px;
+            border: 1px solid var(--cms-line);
+            border-radius: var(--cms-radius-sm);
+            background: #fff;
+            object-fit: contain;
+        }
+
+        .cms-appbar-heading {
+            display: grid;
+            min-width: 0;
+            flex: 1;
+            gap: 1px;
+        }
+
+        .cms-appbar-title {
+            overflow: hidden;
+            color: var(--cms-ink);
+            font: 600 16px/1.2 var(--cms-heading);
+            letter-spacing: -.01em;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cms-appbar-subtitle {
+            overflow: hidden;
+            color: var(--cms-muted);
+            font-size: 12px;
+            line-height: 1.2;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cms-appbar-actions {
+            display: flex;
+            flex: none;
+            align-items: center;
+        }
+
+        .cms-topbar .cms-icon-button {
+            width: 40px;
+            height: 40px;
+        }
+
+        .cms-appbar .cms-profile-button {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+        }
+
+        .cms-appbar .cms-topbar-search {
+            height: 40px;
+            margin-inline-start: 6px;
+        }
+
+        .cms-appbar .cms-topbar-search input {
+            font-size: 16px;
+        }
+
+        /* --- Bottom navigation ------------------------------------------ */
+        .cms-bottom-nav {
+            position: relative;
+            z-index: 30;
+            display: grid;
+            flex: none;
+            order: 1;
+            grid-auto-columns: minmax(0, 1fr);
+            grid-auto-flow: column;
+            height: calc(62px + env(safe-area-inset-bottom, 0px));
+            padding: 0 max(4px, (100% - 640px) / 2) env(safe-area-inset-bottom, 0px);
+            border-top: 1px solid var(--cms-line);
+            background: var(--cms-surface);
+        }
+
+        .cms-bottom-item {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: var(--cms-muted);
+            font-size: 11.5px;
+            font-weight: 500;
+            line-height: 1.1;
+            -webkit-tap-highlight-color: transparent;
+            transition: color var(--cms-fast) ease;
+        }
+
+        .cms-bottom-icon {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 28px;
+            border-radius: 999px;
+            transition: background-color var(--cms-base) var(--cms-ease), transform var(--cms-fast) ease;
+        }
+
+        .cms-bottom-label {
+            max-width: 100%;
+            overflow: hidden;
+            padding-inline: 2px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cms-bottom-item:is([aria-current="page"], [data-active], [aria-expanded="true"]) {
+            color: var(--cms-accent);
+            font-weight: 600;
+        }
+
+        .cms-bottom-item:is([aria-current="page"], [data-active], [aria-expanded="true"]) .cms-bottom-icon {
+            background: var(--cms-selection);
+        }
+
+        .cms-bottom-item:active .cms-bottom-icon {
+            transform: scale(.92);
+        }
+
+        .cms-bottom-item:focus-visible {
+            outline: none;
+        }
+
+        .cms-bottom-item:focus-visible .cms-bottom-icon {
+            outline: 2px solid var(--cms-ring);
+            outline-offset: 2px;
+        }
+
+        /* Hide the bar while typing on touch devices so it never rides on the keyboard */
+        @media (pointer: coarse) {
+            .cms-shell:has(.cms-content :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]), textarea, select):focus) .cms-bottom-nav {
+                display: none;
+            }
+        }
+
+        /* --- More bottom sheet (reuses the drawer element) -------------- */
+        .cms-drawer {
+            inset: auto 0 0;
+            width: 100%;
+            max-width: 560px;
+            max-height: min(82dvh, 680px);
+            margin-inline: auto;
+            border: 1px solid var(--cms-line);
+            border-bottom: 0;
+            border-radius: 14px 14px 0 0;
+            transform: translateY(102%);
+            transition: transform 240ms var(--cms-ease), visibility 0s linear 240ms;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        .cms-drawer[data-open="true"] {
+            transition: transform 240ms var(--cms-ease), visibility 0s;
+        }
+
+        .cms-drawer-backdrop {
+            background: rgb(8 12 20 / 42%);
+        }
+
+        .cms-sheet-handle {
+            width: 36px;
+            height: 4px;
+            flex: none;
+            margin: 8px auto 0;
+            border-radius: 999px;
+            background: var(--cms-line-strong);
+        }
+
+        .cms-sheet-header {
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 8px 2px 18px;
+        }
+
+        .cms-sheet-title {
+            color: var(--cms-ink);
+            font: 600 16px/1.3 var(--cms-heading);
+        }
+
+        .cms-sheet-scroll {
+            min-height: 0;
+            flex: 1;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 2px 10px 10px;
+        }
+
+        .cms-sheet-grid {
+            display: grid;
+            gap: 2px;
+        }
+
+        .cms-sheet-section {
+            padding: 12px 8px 4px;
+            color: var(--cms-faint);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cms-sheet-item {
+            display: flex;
+            width: 100%;
+            min-height: 48px;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 8px;
+            border-radius: var(--cms-radius);
+            color: var(--cms-ink-2);
+            font-size: 14.5px;
+            font-weight: 500;
+            text-align: start;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color var(--cms-fast) ease, color var(--cms-fast) ease;
+        }
+
+        .cms-sheet-item:hover,
+        .cms-sheet-item:active {
+            background: var(--cms-hover);
+        }
+
+        .cms-sheet-icon {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            flex: none;
+            border: 1px solid var(--cms-line);
+            border-radius: var(--cms-radius-sm);
+            background: var(--cms-subtle);
+            color: var(--cms-muted);
+        }
+
+        .cms-sheet-item[aria-current="page"] {
+            background: var(--cms-selection);
+            color: var(--cms-accent);
+            font-weight: 600;
+        }
+
+        .cms-sheet-item[aria-current="page"] .cms-sheet-icon {
+            border-color: var(--cms-selection-line);
+            background: var(--cms-surface);
+            color: var(--cms-accent);
+        }
+
+        .cms-sheet-footer {
+            flex: none;
+            padding: 6px 10px 8px;
+            border-top: 1px solid var(--cms-line);
+        }
+    }
+
+    @media (min-width: 30rem) and (max-width: 63.99rem) {
+        .cms-sheet-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 6px;
+        }
+    }
+
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+        .cms-content {
+            padding: 18px 20px 24px;
+        }
+
+        .cms-topbar {
+            padding-inline: 10px 14px;
+        }
+    }
+}
+
+@media (max-width: 63.99rem) {
+    .cms-content h1 {
+        font-size: 1.25rem;
+    }
+
+    /* The app header shows this heading on nested screens */
+    .cms-content h1[data-appbar-title] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+/* --- Dialogs on phones: native-style bottom sheets ------------------------ */
+@keyframes cms-sheet-in {
+    from {
+        opacity: .6;
+        transform: translateY(32px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 63.99rem) {
+    .cms-shell[data-dialog-open] .cms-content {
+        overflow: hidden;
+    }
+
+    .cms-overlay {
+        z-index: 90;
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .cms-overlay {
+        place-items: end stretch;
+        padding: max(24px, env(safe-area-inset-top, 0px)) 0 0;
+    }
+
+    .cms-overlay>.cms-dialog {
+        width: 100%;
+        max-width: none;
+        max-height: calc(100dvh - max(24px, env(safe-area-inset-top, 0px)));
+        border-bottom: env(safe-area-inset-bottom, 0px) solid var(--cms-elevated);
+        border-radius: 14px 14px 0 0;
+        animation: cms-sheet-in 220ms var(--cms-ease);
+    }
+
+    /* Side-by-side fields stack on narrow phones */
+    .cms-overlay>.cms-dialog .grid.grid-cols-2:has(input, select, textarea) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cms-overlay>.cms-dialog .grid.grid-cols-2:has(input, select, textarea)>* {
+        grid-column: auto;
+    }
+}
+
+/* --- Listing tables become compact record rows on phones ------------------
+   Same table, same rows and handlers; only the presentation changes. */
+@media (max-width: 47.99rem) {
+    .cms-content table.cms-table-cards {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cms-content table.cms-table-cards thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .cms-content table.cms-table-cards tbody {
+        display: block;
+    }
+
+    .cms-content table.cms-table-cards tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+        padding: 12px 14px;
+        min-height: 0;
+    }
+
+    .cms-content table.cms-table-cards tbody td,
+    .cms-content table.cms-table-cards tbody td:first-child,
+    .cms-content table.cms-table-cards tbody td:last-child {
+        display: flex;
+        min-width: 0;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 2px;
+        padding: 0;
+        border: 0;
+        text-align: start;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .cms-content table.cms-table-cards tbody td::before {
+        content: attr(data-label);
+        color: var(--cms-muted);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    /* Primary column: the record title spans the row */
+    .cms-content table.cms-table-cards tbody td:first-child {
+        grid-column: 1 / -1;
+        font-size: 14.5px;
+    }
+
+    .cms-content table.cms-table-cards tbody td:first-child::before,
+    .cms-content table.cms-table-cards tbody td[data-label=""]::before {
+        display: none;
+    }
+
+    /* Action-only cells sit on their own line */
+    .cms-content table.cms-table-cards tbody td:is([data-label=""], [data-label="Actions"], [data-label="Edit"]) {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .cms-content table.cms-table-cards tbody td[data-label="Actions"]::before,
+    .cms-content table.cms-table-cards tbody td[data-label="Edit"]::before {
+        display: none;
+    }
+
+    .cms-content table.cms-table-cards tbody td>* {
+        max-width: 100%;
+    }
+
+    /* Empty-state rows (single cell spanning the table) */
+    .cms-content table.cms-table-cards tbody td[colspan] {
+        grid-column: 1 / -1;
+        align-items: center;
+    }
+
+    .cms-content table.cms-table-cards tbody td[colspan]::before {
+        display: none;
+    }
+}
+
+@media (max-width: 63.99rem) {
+
+    /* The app header back button replaces the page's own back link */
+    .cms-content [data-appbar-back] {
+        display: none;
+    }
+}
+
+@media (max-width: 47.99rem) {
+
+    /* Form and toolbar action rows wrap instead of overflowing */
+    .cms-content .justify-end:has(> button, > a, > .cms-button) {
+        flex-wrap: wrap;
+    }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+    .cms-kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 22.49rem) {
+    .cms-bottom-item {
+        font-size: 10.5px;
+        letter-spacing: -.01em;
+    }
+
+    .cms-bottom-label {
+        padding-inline: 0;
+    }
+
+    .cms-bottom-icon {
+        width: 46px;
+    }
+}
+
+@media (max-width: 47.99rem) {
+
+    /* Progress bars inside record rows take the available width */
+    .cms-content table.cms-table-cards td>.flex:has(> .rounded-full) {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .cms-content table.cms-table-cards td>.flex>.rounded-full[class*="w-"] {
+        width: auto;
+        min-width: 40px;
+        flex: 1;
+    }
+}
+/* ==========================================================================
+   Brand-coloured text in dark mode
+   #2C59A0 is 2.5:1 on dark surfaces, so brand-coloured text and links use the
+   approved lighter interaction colour there (fills keep #2C59A0).
+   ========================================================================== */
+:root.dark :is(.text-primary, .hover\:text-primary:hover, .group:hover .group-hover\:text-primary) {
+    color: var(--cms-accent);
+}
+
+/* Touch targets: on touch screens below desktop width, buttons reach 44px. */
+@media (max-width: 63.99rem) and (pointer: coarse) {
+    .cms-content :is(.cms-button, .cms-icon-button) {
+        min-height: 44px;
+    }
+
+    .cms-content .cms-icon-button {
+        min-width: 44px;
+    }
+}
+
+/* The field container already draws the focus ring; avoid a second outline on the inner input. */
+.cms-field-control :where(input, select, textarea):focus-visible {
+    outline: none;
+}
+
+/* Printing a workspace page (e.g. GST report, balance sheet) prints the page content across as many sheets as needed. */
+@media print {
+    html:has(.cms-shell),
+    html:has(.cms-shell) body {
+        height: auto;
+        overflow: visible;
+    }
+
+    .cms-shell {
+        position: static;
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .cms-workspace {
+        display: block;
+    }
+
+    .cms-content {
+        overflow: visible;
+        padding: 0;
+    }
+
+    .cms-content-inner {
+        max-width: none;
+    }
+
+    :where(.cms-sidebar, .cms-topbar, .cms-bottom-nav, .cms-drawer, .cms-drawer-backdrop) {
+        display: none !important;
+    }
+}
