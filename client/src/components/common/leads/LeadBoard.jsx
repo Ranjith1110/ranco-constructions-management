@@ -96,7 +96,7 @@ const LeadBoard = ({ leads, stageTotals, busyId, onMove, loading }) => {
                             <div className="flex items-center justify-between pb-1">
                                 <h3 className="flex items-center gap-2 text-(--cms-ink-2)">
                                     <span className={`h-2 w-2 rounded-full ${stage.dot}`} />
-                                    {stage.label} <span className="ml-1 text-(--cms-muted)">{totals.count}</span>
+                                    {stage.label} <span className="cms-board-count ml-1 text-(--cms-muted)">{totals.count}</span>
                                 </h3>
                                 {totals.budget > 0 && <span className="text-[11px] font-semibold text-(--cms-muted)">{formatINRCompact(totals.budget)}</span>}
                             </div>

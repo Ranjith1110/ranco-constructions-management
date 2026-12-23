@@ -32,6 +32,18 @@ describe('palette tokens', () => {
     assert.deepEqual([...contrastProblems({}, 'light'), ...contrastProblems({}, 'dark')], []);
     assert.equal(paletteCss({ light: {}, dark: {} }), '');
   });
+  test('the main button is checked against the colour that fills it in each theme', () => {
+    const labels = (overrides, mode) => contrastProblems(overrides, mode).map((p) => p.label);
+    assert.ok(labels({ primaryButton: '#FFFFFF' }, 'dark').includes('Main button text'));
+    assert.ok(!labels({ text: '#FFFFFF' }, 'dark').includes('Main button text'), 'dark text no longer fills the button');
+    assert.ok(labels({ text: '#FFFFFF' }, 'light').includes('Main button text'));
+    assert.match(paletteCss({ light: {}, dark: { primaryButton: '#22C1AE' } }), /:root\.dark\{--cms-brand-fill:#22C1AE;--cms-primary:#22C1AE\}/);
+  });
+  test('dark-only colours are not checked against the light theme', () => {
+    const dark = contrastProblems({ text: '#FFFFFF', card: '#000000' }, 'light').map((p) => p.label);
+    assert.ok(!dark.includes('Body text on cards'));
+    assert.match(paletteCss({ light: { bodyText: '#123456' }, dark: {} }), /^$/);
+  });
   test('stored junk never reaches the CSS', () => {
     assert.equal(paletteCss({ light: { header: 'url(x)', '}': '#000000' }, dark: { header: '#000000}html{' } }), '');
   });

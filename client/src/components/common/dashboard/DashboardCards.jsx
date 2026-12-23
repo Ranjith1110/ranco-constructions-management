@@ -127,7 +127,7 @@ export function TimelineCard({ data, rolePath }) {
                         </ul>
                         {layout.today !== null && (
                             <div className="pointer-events-none absolute bottom-0 top-0 z-[5]" style={{ left: `calc(11rem + (100% - 11rem) * ${layout.today / 100})` }}>
-                                <span className="absolute -top-0 -translate-x-1/2 rounded bg-(--cms-danger) px-1 text-[11px] font-semibold text-white">Today</span>
+                                <span className="absolute -top-0 -translate-x-1/2 rounded bg-(--cms-danger-fill) px-1 text-[11px] font-semibold text-white">Today</span>
                                 <span className="block h-full w-px bg-(--cms-danger)" />
                             </div>
                         )}

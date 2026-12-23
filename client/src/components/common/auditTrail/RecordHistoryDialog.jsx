@@ -19,7 +19,7 @@ const RecordHistoryDialog = ({ target, onClose }) => {
     }, [target, page]);
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3" role="dialog" aria-modal="true" aria-label="Record history">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 dark:bg-black/65" role="dialog" aria-modal="true" aria-label="Record history">
             <div className="cms-surface flex max-h-[90vh] w-full max-w-3xl flex-col gap-3 overflow-hidden rounded-xl border border-(--cms-line) p-4 shadow-xl">
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">

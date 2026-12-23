@@ -53,7 +53,7 @@ const DefaultBranding = () => {
                                     {data.tokens.filter((t) => t.group === group).map((t) => (
                                         <Fragment key={t.key}>
                                             <span className="min-w-0 text-[13px] text-(--cms-ink)">{t.label}</span>
-                                            <Swatch colour={t.light.default} />
+                                            {t.light.vars.length ? <Swatch colour={t.light.default} /> : <span className="text-xs text-(--cms-muted)" title="Not used in the light theme">—</span>}
                                             <Swatch colour={t.dark.default} />
                                         </Fragment>
                                     ))}

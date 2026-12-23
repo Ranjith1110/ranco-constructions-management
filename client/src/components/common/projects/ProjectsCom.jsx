@@ -24,7 +24,7 @@ const StatCard = ({ label, value, icon: Icon, tone = 'neutral', active, onClick,
             type={onClick ? 'button' : undefined}
             onClick={onClick}
             aria-pressed={onClick ? Boolean(active) : undefined}
-            className={`group relative flex flex-col justify-between overflow-hidden rounded-lg border p-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-all duration-200 ${active ? 'border-primary/40 bg-(--cms-selection) dark:border-(--cms-accent)/40 dark:bg-blue-900/10' : 'border-(--cms-line) bg-(--cms-surface)'} ${onClick ? 'cursor-pointer hover:border-(--cms-line-strong)' : ''}`}
+            className={`group relative flex flex-col justify-between overflow-hidden rounded-lg border p-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-all duration-200 ${active ? 'border-primary/40 bg-(--cms-selection) dark:border-(--cms-accent)/40 dark:bg-(--cms-selection)' : 'border-(--cms-line) bg-(--cms-surface)'} ${onClick ? 'cursor-pointer hover:border-(--cms-line-strong)' : ''}`}
         >
             <div className="flex items-start justify-between">
                 <p className={`flex items-center gap-1.5 text-xs font-semibold ${tone === 'negative' ? 'text-(--cms-danger)' : tone === 'positive' ? 'text-(--cms-success)' : 'text-(--cms-muted)'}`}>{label}</p>

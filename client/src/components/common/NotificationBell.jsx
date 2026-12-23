@@ -31,7 +31,7 @@ const NotificationBell = () => {
             <button className="cms-icon-button relative" type="button" aria-label={enabled && feed.unread ? `Notifications, ${feed.unread} unread` : 'Notifications'} aria-haspopup="dialog" aria-expanded={open} title="Notifications"
                 onClick={() => { if (enabled) { if (!open) feed.reload(); setOpen((v) => !v); } }}>
                 <FiBell size={18} aria-hidden="true" />
-                {enabled && feed.unread > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--cms-danger) px-1 text-[10px] font-bold text-white" aria-hidden="true">{feed.unread > 99 ? '99+' : feed.unread}</span>}
+                {enabled && feed.unread > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--cms-danger-fill) px-1 text-[10px] font-bold text-white" aria-hidden="true">{feed.unread > 99 ? '99+' : feed.unread}</span>}
             </button>
             {open && (
                 <div role="dialog" aria-label="Notifications" className="absolute right-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-lg border border-(--cms-line) bg-(--cms-surface) shadow-(--cms-shadow-pop)">

@@ -47,7 +47,11 @@ export const contrast = (a, b) => {
 /** Every readability rule the palette of one theme breaks. */
 export function contrastProblems(overrides, mode) {
     const value = (key) => overrides[key] ?? BY_KEY.get(key)[mode].default;
-    const pairs = CONTRAST_PAIRS.map(([fg, bg, min, label]) => ({ tokens: [fg, bg], label, min, ratio: contrast(value(fg), value(bg)) }));
+    const fill = mode === 'dark' ? 'primaryButton' : 'text';
+    // A colour with no stylesheet variable in this theme is not used there, so it is not checked.
+    const pairs = CONTRAST_PAIRS.filter(([fg]) => BY_KEY.get(fg)[mode].vars.length)
+        .map(([fg, bg, min, label]) => [fg, bg === 'buttonFill' ? fill : bg, min, label])
+        .map(([fg, bg, min, label]) => ({ tokens: [fg, bg], label, min, ratio: contrast(value(fg), value(bg)) }));
     for (const [key, badge] of Object.entries(STATUS_PAIRS)) {
         const colour = value(key);
         const card = value('card');

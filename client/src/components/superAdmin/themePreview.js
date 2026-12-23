@@ -36,7 +36,9 @@ const contrast = (a, b) => {
 export const readabilityProblems = ({ tokens, tint, contrast_pairs: pairs, status_pairs: badges }, overrides, mode) => {
     const byKey = Object.fromEntries(tokens.map((t) => [t.key, t]));
     const value = (key) => overrides[key] ?? byKey[key][mode].default;
-    const checks = pairs.map(([fg, bg, min, label]) => ({ label, min, ratio: contrast(value(fg), value(bg)) }));
+    const fill = mode === 'dark' ? 'primaryButton' : 'text'; // the main button's background, as on the server
+    const used = pairs.filter(([fg]) => byKey[fg][mode].vars.length); // some colours exist in one theme only
+    const checks = used.map(([fg, bg, min, label]) => ({ label, min, ratio: contrast(value(fg), value(bg === 'buttonFill' ? fill : bg)) }));
     for (const [key, badge] of Object.entries(badges)) {
         const card = value('card');
         const [fill, alpha] = badge[mode];

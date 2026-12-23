@@ -152,7 +152,7 @@ describe('super admin (real PostgreSQL)', { skip: SKIP_NO_DATABASE }, () => {
 
     const url = `/super-admin/companies/${a.id}/branding`;
     const start = (await api('get', url, root)).body;
-    assert.equal(start.tokens.length, 36);
+    assert.equal(start.tokens.length, 41);
     const put = (body) => api('put', url, root, { version: start.version, light: {}, dark: {}, ...body });
     for (const light of [{ header: 'red' }, { header: '#123' }, { header: '#000000;}body{display:none' }, { nope: '#000000' }, { header: ['#000000'] }, []]) {
       assert.equal((await put({ light })).status, 400, JSON.stringify(light));

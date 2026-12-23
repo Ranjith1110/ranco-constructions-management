@@ -169,110 +169,126 @@
 .cms-theme-dark {
     color-scheme: dark;
 
-    /* Dark theme: proposed extensions of the Ranco palette v2 (documented in BRAND_GUIDELINES.md) */
-    --cms-brand: #75CFB0;
-    --cms-brand-hover: #DCE6E1;
-    --cms-brand-pressed: #C5D3CD;
-    --cms-brand-fill: #F1F5F3;
-    --cms-brand-subtle: #203C34;
-    --cms-on-brand: #161616;
-    --cms-primary: #75CFB0;
-    --cms-on-primary: #101715;
-    --cms-accent: #FF6F00;
-    --cms-accent-text: #75CFB0;
-    --cms-selection: #203C34;
-    --cms-selection-line: #2F5A4D;
-    --cms-ring: #75CFB0;
+    /* Default Ranco dark theme: charcoal surfaces and blue accents. See docs/design/RANCO_DARK_THEME_IMPLEMENTATION.md */
+    --cms-brand: #008EDE;
+    --cms-brand-hover: #005E89;
+    --cms-brand-pressed: #025479;
+    --cms-brand-fill: #0576AD;
+    --cms-brand-subtle: #1A2D38;
+    --cms-on-brand: #FFFFFF;
+    --cms-primary: #0576AD;
+    --cms-on-primary: #FFFFFF;
+    --cms-accent: #008EDE;
+    --cms-accent-text: #008EDE;
+    --cms-link-contrast: #77B8DD;
+    --cms-selection: #1A2D38;
+    --cms-selection-line: #144A63;
+    --cms-ring: #77B8DD;
+    --cms-btn2-bg: #2B2D32;
+    --cms-btn2-hover: #3E4046;
+    --cms-btn2-active: #2F3034;
+    --cms-btn2-line: #575A61;
+    --cms-btn2-text: #D3D6DE;
+    --cms-disabled-bg: #35434A;
+    --cms-disabled-text: #A7ACB7;
+    --cms-chrome: #1E1F22;
+    --cms-chrome-hover: #2A3236;
+    --cms-chrome-active: #2A3236;
+    --cms-chrome-text: #D3D6DE;
+    --cms-chrome-muted: #A7ACB7;
+    --cms-chrome-line: #363940;
+    --cms-chrome-icon-active: #E4E8F1;
+    --cms-nav-bg: #1E1F22;
+    --cms-nav-line: #3C3F48;
+    --cms-nav-text: #D3D6DE;
+    --cms-nav-muted: #A7ACB7;
+    --cms-nav-icon: #A7ACB7;
+    --cms-nav-hover: #2A3236;
+    --cms-nav-active: #2A3236;
+    --cms-nav-field-bg: #1E1F22;
+    --cms-nav-field-hover-bg: #242529;
+    --cms-nav-field-line: #6B6E75;
+    --cms-nav-field-hover-line: #A5AAB6;
+    --cms-nav-field-focus-line: #008EDE;
+    --cms-nav-field-focus-bg: #1E1F22;
+    --cms-nav-focus-shadow: rgb(8 142 222 / 60%);
+    --cms-nav-ring: #77B8DD;
+    --cms-nav-avatar-bg: #E4E8F1;
+    --cms-nav-avatar-text: #1E1F22;
+    --cms-canvas: #111213;
+    --cms-surface: #1E1F22;
+    --cms-elevated: #1E1F22;
+    --cms-menu: #242529;
+    --cms-tooltip: #37383D;
+    --cms-subtle: #2B2D32;
+    --cms-soft: #1A2D38;
+    --cms-hover: #31383C;
+    --cms-sunken: #1E1F22;
+    --cms-row-hover: #0C2C3B;
+    --cms-row-selected: #3B4054;
+    --cms-field-disabled: #2F3036;
+    --cms-field-disabled-line: #494B54;
+    --cms-overlay: rgb(0 0 0 / 70%);
+    --cms-skeleton: #41434A;
+    --cms-scroll-track: #323337;
+    --cms-scroll-thumb: #7B7D82;
+    --cms-line: #3C3F48;
+    --cms-line-subtle: #2E3035;
+    --cms-line-strong: #575A61;
+    --cms-input-line: #6B6E75;
+    --cms-input-hover-line: #A5AAB6;
+    --cms-ink: #E4E8F1;
+    --cms-ink-2: #D3D6DE;
+    --cms-muted: #A7ACB7;
+    --cms-faint: #8A8F99;
 
-    --cms-btn2-bg: #1D2A25;
-    --cms-btn2-hover: #25362F;
-    --cms-btn2-line: #4A5E55;
-    --cms-btn2-text: #F1F5F3;
-    --cms-disabled-bg: #1D2A25;
-    --cms-disabled-text: #7F918A;
-
-    --cms-chrome-icon-active: #D6EEE7;
-
-    --cms-nav-bg: #0A3A34;
-    --cms-nav-line: rgb(255 255 255 / 16%);
-    --cms-nav-text: #FFFFFF;
-    --cms-nav-muted: rgb(255 255 255 / 72%);
-    --cms-nav-icon: rgb(255 255 255 / 80%);
-    --cms-nav-hover: #0D5F53;
-    --cms-nav-active: rgb(255 255 255 / 12%);
-    --cms-nav-field-bg: rgb(255 255 255 / 10%);
-    --cms-nav-field-hover-bg: rgb(255 255 255 / 14%);
-    --cms-nav-field-line: rgb(255 255 255 / 24%);
-    --cms-nav-field-hover-line: rgb(255 255 255 / 40%);
-    --cms-nav-field-focus-line: #FFFFFF;
-    --cms-nav-field-focus-bg: rgb(255 255 255 / 16%);
-    --cms-nav-focus-shadow: rgb(117 207 176 / 40%);
-    --cms-nav-ring: #FFFFFF;
-    --cms-nav-avatar-bg: #D6EEE7;
-    --cms-nav-avatar-text: #0A3A34;
-
-    --cms-canvas: #101715;
-    --cms-surface: #17211E;
-    --cms-elevated: #1D2A25;
-    --cms-subtle: #1A2622;
-    --cms-soft: #203C34;
-    --cms-hover: #22312B;
-    --cms-sunken: #0C1210;
-
-    --cms-line: #33443D;
-    --cms-line-strong: #46594F;
-    --cms-input-line: #6F847B;
-
-    --cms-ink: #F1F5F3;
-    --cms-ink-2: #D2DDD8;
-    --cms-muted: #B1C1BA;
-    --cms-faint: #7F918A;
-
-    --cms-success: #75CFB0;
-    --cms-success-bg: rgb(117 207 176 / 12%);
-    --cms-success-line: rgb(117 207 176 / 32%);
-    --cms-warning: #FF9B52;
-    --cms-warning-bg: rgb(255 155 82 / 12%);
-    --cms-warning-line: rgb(255 155 82 / 32%);
-    --cms-danger: #F87171;
-    --cms-danger-bg: rgb(248 113 113 / 12%);
-    --cms-danger-line: rgb(248 113 113 / 32%);
-    --cms-info: #7DD3FC;
-    --cms-info-bg: rgb(125 211 252 / 12%);
-    --cms-info-line: rgb(125 211 252 / 30%);
-    --cms-pending: #FF9B52;
-    --cms-pending-bg: rgb(255 155 82 / 12%);
-    --cms-pending-line: rgb(255 155 82 / 32%);
-    --cms-paid: #75CFB0;
-    --cms-paid-bg: rgb(117 207 176 / 12%);
-    --cms-paid-line: rgb(117 207 176 / 32%);
-    --cms-indigo: #75CFB0;
-    --cms-indigo-bg: rgb(117 207 176 / 12%);
-    --cms-indigo-line: rgb(117 207 176 / 32%);
-    --cms-orange: #FF9B52;
-    --cms-orange-bg: rgb(255 155 82 / 12%);
-    --cms-orange-line: rgb(255 155 82 / 32%);
+    --cms-success: #3BD48F;
+    --cms-success-bg: #192B21;
+    --cms-success-line: #21633D;
+    --cms-warning: #FF8533;
+    --cms-warning-bg: #271D13;
+    --cms-warning-line: #8A6B30;
+    --cms-danger: #F66B6B;
+    --cms-danger-bg: #2C1B1C;
+    --cms-danger-line: #A3433B;
+    --cms-info: #4AC1CE;
+    --cms-info-bg: #2C2E34;
+    --cms-info-line: #67696D;
+    --cms-pending: #FF8533;
+    --cms-pending-bg: #271D13;
+    --cms-pending-line: #8A6B30;
+    --cms-paid: #3BD48F;
+    --cms-paid-bg: #192B21;
+    --cms-paid-line: #21633D;
+    --cms-indigo: #3BD48F;
+    --cms-indigo-bg: #192B21;
+    --cms-indigo-line: #21633D;
+    --cms-orange: #FF8533;
+    --cms-orange-bg: #271D13;
+    --cms-orange-line: #8A6B30;
     --cms-purple: #C4B5FD;
-    --cms-purple-bg: rgb(167 139 250 / 12%);
-    --cms-purple-line: rgb(167 139 250 / 30%);
-    --cms-neutral: #B1C1BA;
-    --cms-neutral-bg: rgb(177 193 186 / 12%);
-    --cms-neutral-line: rgb(177 193 186 / 26%);
+    --cms-purple-bg: #27233A;
+    --cms-purple-line: #544A7D;
+    --cms-neutral: #A7ACB7;
+    --cms-neutral-bg: #2B2D32;
+    --cms-neutral-line: #494B54;
     --cms-danger-fill: #B91C1C;
-    --cms-success-fill: #0D5F53;
+    --cms-success-fill: #047857;
 
-    --cms-chart-1: #75CFB0;
-    --cms-chart-2: #FF9B52;
-    --cms-chart-3: #B1C1BA;
-    --cms-chart-4: #4FA68C;
-    --cms-chart-5: #D6EEE7;
-    --cms-chart-positive: #75CFB0;
-    --cms-chart-negative: #F87171;
-    --cms-chart-grid: #33443D;
-    --cms-chart-text: #B1C1BA;
+    --cms-chart-1: #78E08F;
+    --cms-chart-2: #60A3BC;
+    --cms-chart-3: #4969BD;
+    --cms-chart-4: #E55039;
+    --cms-chart-5: #F6B93B;
+    --cms-chart-6: #C062B0;
+    --cms-chart-7: #02CEC9;
+    --cms-chart-positive: #3BD48F;
+    --cms-chart-negative: #F66B6B;
+    --cms-chart-grid: #3C3F48;
+    --cms-chart-text: #A7ACB7;
 
-    --cms-shadow: 0 1px 2px rgb(0 0 0 / 28%);
-    --cms-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 55%), 0 0 0 1px #33443D;
+    --cms-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+    --cms-shadow-pop: 0 6px 16px rgb(0 0 0 / 60%), 0 0 0 1px #404147;
 }
 
 /* ==========================================================================
@@ -617,8 +633,9 @@ html:has(.cms-shell) body {
     }
 
     :root.dark .cms-nav-tooltip {
-        background: #E8F0EC;
-        color: #161616;
+        border: 1px solid var(--cms-line-strong);
+        background: var(--cms-tooltip);
+        color: var(--cms-ink);
     }
 
     .cms-sidebar[data-collapsed="true"] .cms-nav-item:is(:hover, :focus-visible) .cms-nav-tooltip {
@@ -631,7 +648,7 @@ html:has(.cms-shell) body {
         position: fixed;
         inset: 0;
         z-index: 70;
-        background: rgb(8 14 12 / 50%);
+        background: var(--cms-overlay, rgb(8 14 12 / 50%));
         opacity: 0;
         pointer-events: none;
         transition: opacity var(--cms-base) ease;
@@ -1522,6 +1539,15 @@ html:has(.cms-shell) body {
         background: #0A4A40;
     }
 
+    /* White text on the filled status buttons; the dark theme's primary text colour is for teal fills only. */
+    :root.dark .cms-button:is([data-variant="danger"], [data-variant="success"]) {
+        color: #FFFFFF;
+    }
+
+    :root.dark .cms-button[data-variant="success"]:hover:not(:disabled) {
+        background: #065F46;
+    }
+
     .cms-button[data-variant="warning"] {
         border-color: var(--cms-warning-line);
         background: var(--cms-warning-bg);
@@ -1830,7 +1856,7 @@ html:has(.cms-shell) body {
         display: grid;
         place-items: center;
         padding: 12px;
-        background: rgb(8 14 12 / 55%);
+        background: var(--cms-overlay, rgb(8 14 12 / 55%));
         animation: cms-fade-in var(--cms-base) ease;
         overscroll-behavior: contain;
     }
@@ -1854,7 +1880,7 @@ html:has(.cms-shell) body {
 
     dialog.cms-dialog::backdrop,
     .cms-content dialog::backdrop {
-        background: rgb(8 14 12 / 55%);
+        background: var(--cms-overlay, rgb(8 14 12 / 55%));
     }
 
     .cms-content dialog {
@@ -2209,7 +2235,7 @@ html:has(.cms-shell) body {
         }
 
         .cms-drawer-backdrop {
-            background: rgb(8 14 12 / 42%);
+            background: var(--cms-overlay, rgb(8 14 12 / 42%));
         }
 
         .cms-sheet-handle {
@@ -2589,4 +2615,143 @@ html:has(.cms-shell) body {
     :where(.cms-sidebar, .cms-topbar, .cms-bottom-nav, .cms-drawer, .cms-drawer-backdrop) {
         display: none !important;
     }
+}
+
+/* ==========================================================================
+   Default dark theme: component rules. Every selector is dark-only; the light theme is not affected.
+   ========================================================================== */
+
+:root.dark .cms-shell {
+    scrollbar-color: var(--cms-scroll-thumb) var(--cms-scroll-track);
+}
+
+:root.dark .cms-shell ::-webkit-scrollbar-thumb {
+    background: var(--cms-scroll-thumb) padding-box;
+}
+
+:root.dark .cms-shell ::-webkit-scrollbar-track {
+    background: var(--cms-scroll-track);
+}
+
+/* Tables */
+:root.dark .cms-content td {
+    border-bottom-color: var(--cms-line-subtle);
+}
+
+:root.dark .cms-content tbody tr:last-child td {
+    border-bottom-color: transparent;
+}
+
+:root.dark .cms-content tbody tr:hover>td {
+    --cms-accent-text: var(--cms-link-contrast);
+    background: var(--cms-row-hover);
+}
+
+:root.dark .cms-content tbody tr:is([aria-selected="true"], [data-selected="true"])>td {
+    --cms-accent-text: var(--cms-link-contrast);
+    --cms-muted: var(--cms-ink-2);
+    --cms-faint: var(--cms-ink-2);
+    border-bottom-color: var(--cms-selection-line);
+    background: var(--cms-row-selected);
+}
+
+/* The accent and faint text are too weak on the nested surface; use the lighter contextual shades there. */
+:root.dark :is(.bg-\(--cms-subtle\), .bg-\(--cms-hover\), .bg-\(--cms-selection\), .bg-\(--cms-soft\), .bg-primary\/10, th) {
+    --cms-accent-text: var(--cms-link-contrast);
+    --cms-faint: var(--cms-muted);
+}
+
+/* Menus, tooltips and chart tooltips */
+:root.dark .cms-popover {
+    --cms-accent-text: var(--cms-link-contrast);
+    --cms-faint: var(--cms-muted);
+    background: var(--cms-menu);
+}
+
+:root.dark .cms-content .apexcharts-tooltip,
+:root.dark .cms-content .apexcharts-tooltip-title,
+:root.dark .cms-content .apexcharts-xaxistooltip,
+:root.dark .cms-content .apexcharts-yaxistooltip {
+    background: var(--cms-tooltip) !important;
+}
+
+/* Fields and controls */
+:root.dark .cms-field-control:hover,
+:root.dark .cms-content :is(input, textarea, select).cms-panel:hover {
+    border-color: var(--cms-input-hover-line);
+}
+
+:root.dark .cms-field-control:focus-within,
+:root.dark .cms-content :is(input, textarea, select).cms-panel:focus {
+    border-color: var(--cms-accent-text);
+    box-shadow: 0 0 6px rgb(8 142 222 / 60%);
+}
+
+:root.dark .cms-field-control[data-invalid="true"] {
+    border-color: var(--cms-danger);
+}
+
+:root.dark .cms-field-control[data-disabled="true"] {
+    border-color: var(--cms-field-disabled-line);
+    background: var(--cms-field-disabled);
+    opacity: 1;
+}
+
+:root.dark .cms-content :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--cms-accent-text);
+}
+
+:root.dark .cms-button[data-variant="primary"]:disabled {
+    background: var(--cms-disabled-bg);
+    color: var(--cms-disabled-text);
+    opacity: 1;
+}
+
+:root.dark .cms-button[data-variant="secondary"]:active:not(:disabled) {
+    background: var(--cms-btn2-active);
+}
+
+/* Loading placeholders */
+:root.dark .cms-content .animate-pulse {
+    background-color: var(--cms-skeleton);
+}
+
+/* Lead board */
+:root.dark .cms-board-column>div:first-child {
+    padding: 8px 10px;
+    border-top: 2px solid #85BBBD;
+    border-radius: var(--cms-radius);
+    background: #313A3A;
+}
+
+:root.dark .cms-board-column>div:first-child * {
+    --cms-muted: var(--cms-ink-2);
+}
+
+:root.dark .cms-board-count {
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #6DBBBE;
+    color: #313949;
+}
+
+/* Workflow and permission states, and primary-coloured text that sits outside the page content. */
+:root.dark :is(.text-primary, .aria-selected\:text-primary[aria-selected="true"]):not([class*="dark:text-"]) {
+    color: var(--cms-accent-text);
+}
+
+:root.dark .aria-selected\:bg-primary\/10[aria-selected="true"] {
+    --cms-accent-text: var(--cms-link-contrast);
+}
+
+:root.dark .bg-emerald-500\/15 {
+    background-color: var(--cms-success-bg);
+}
+
+:root.dark .bg-amber-500\/15 {
+    background-color: var(--cms-warning-bg);
+}
+
+:root.dark .bg-rose-500\/15 {
+    background-color: var(--cms-danger-bg);
 }

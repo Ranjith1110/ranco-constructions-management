@@ -158,6 +158,7 @@ const BrandingEditor = ({ companyId, onDirty, onPublished }) => {
 
     const problems = MODES.flatMap(([key]) => readabilityProblems(data, draft[key], key));
     const groups = [...new Set(data.tokens.map((t) => t.group))];
+    const editable = data.tokens.filter((t) => t[mode].vars.length); // some colours exist in one theme only
 
     return (
         <>
@@ -203,7 +204,7 @@ const BrandingEditor = ({ companyId, onDirty, onPublished }) => {
                         <section key={group} className="cms-panel p-4" aria-label={group}>
                             <h3 className="text-sm font-bold text-(--cms-ink)">{group}</h3>
                             <ul className="m-0 mt-1 list-none p-0">
-                                {data.tokens.filter((t) => t.group === group).map((t) => <TokenRow key={`${mode}-${t.key}`} token={t} mode={mode} value={draft[mode][t.key]} onChange={change} />)}
+                                {editable.filter((t) => t.group === group).map((t) => <TokenRow key={`${mode}-${t.key}`} token={t} mode={mode} value={draft[mode][t.key]} onChange={change} />)}
                             </ul>
                         </section>
                     ))}

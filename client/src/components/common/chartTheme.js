@@ -15,20 +15,20 @@ const LIGHT = {
 };
 
 const DARK = {
-    series: ['#75CFB0', '#FF9B52', '#B1C1BA', '#4FA68C', '#D6EEE7'],
-    text: '#B1C1BA',
-    strong: '#F1F5F3',
-    grid: '#33443D',
-    track: '#22312B',
-    positive: '#75CFB0',
-    negative: '#F87171',
+    series: ['#78E08F', '#60A3BC', '#4969BD', '#E55039', '#F6B93B', '#C062B0', '#02CEC9'],
+    text: '#D3D6DE',
+    strong: '#E4E8F1',
+    grid: '#444750',
+    track: '#41434A',
+    positive: '#3BD48F',
+    negative: '#F66B6B',
 };
 
 // Project status colours follow the semantic status tokens, so a chart bar and its badge agree.
 const STATUS_LIGHT = { planning: '#5F6B67', ongoing: '#0A3A34', 'on hold': '#C25200', completed: '#3E9C82', cancelled: '#B91C1C' };
-const STATUS_DARK = { planning: '#B1C1BA', ongoing: '#75CFB0', 'on hold': '#FF9B52', completed: '#4FA68C', cancelled: '#F87171' };
+const STATUS_DARK = { planning: '#A7ACB7', ongoing: '#60A3BC', 'on hold': '#FF8533', completed: '#3BD48F', cancelled: '#F66B6B' };
 // Which palette token drives each status colour, so a Super Admin's colour change reaches the charts too.
-const STATUS_TOKENS = { planning: ['mutedText', 'mutedText'], ongoing: ['header', 'chart1'], 'on hold': ['pending', 'pending'], completed: ['chart2', 'chart4'], cancelled: ['error', 'error'] };
+const STATUS_TOKENS = { planning: ['mutedText', 'mutedText'], ongoing: ['header', 'chart2'], 'on hold': ['pending', 'pending'], completed: ['chart2', 'success'], cancelled: ['error', 'error'] };
 let overrides = { light: {}, dark: {} };
 export const setChartPalette = (values) => { overrides = { light: values?.light ?? {}, dark: values?.dark ?? {} }; };
 
@@ -38,7 +38,7 @@ export const statusChartColor = (isDarkMode, status, fallback) => {
     return overrides[isDarkMode ? 'dark' : 'light'][token] ?? (isDarkMode ? STATUS_DARK : STATUS_LIGHT)[name] ?? fallback;
 };
 // Text drawn on top of a bar: white on the light theme's dark bars, near-black on the dark theme's light bars.
-export const onBarText = (isDarkMode) => (isDarkMode ? '#101715' : '#FFFFFF');
+export const onBarText = (isDarkMode) => (isDarkMode ? '#111213' : '#FFFFFF');
 
 export const getChartTokens = (isDarkMode) => {
     const base = isDarkMode ? DARK : LIGHT;
