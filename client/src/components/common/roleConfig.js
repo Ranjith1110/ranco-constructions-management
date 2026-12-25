@@ -1,4 +1,5 @@
-import { FiActivity, FiBarChart2, FiBox, FiBriefcase, FiClock, FiDroplet, FiFileText, FiGrid, FiHardDrive, FiMail, FiSettings, FiShield, FiTarget, FiTruck, FiUser, FiUsers } from 'react-icons/fi';
+import { FiActivity, FiBarChart2, FiBox, FiBriefcase, FiClock, FiDroplet, FiFileText, FiGlobe, FiGrid, FiHardDrive, FiMail, FiSettings, FiShield, FiTarget, FiTruck, FiUser, FiUsers } from 'react-icons/fi';
+import { tr } from '../../i18n';
 
 // Single source of truth for everything that differs between the role workspaces:
 // base URL, sidebar entries and how "back / cancel" actions behave. Who is signed in (name, role) is never
@@ -11,7 +12,7 @@ import { FiActivity, FiBarChart2, FiBox, FiBriefcase, FiClock, FiDroplet, FiFile
 // capabilities: boolean flags for actions a role's screens show or hide.
 // persona / projectPersona: optional {title} shown in screen headers (see RolePersona.jsx); the name is the signed-in user's.
 // persona applies to every shared screen; projectPersona only to the project screens.
-const SITE_ENGINEER_PERSONA = { title: 'Site Engineer' };
+const SITE_ENGINEER_PERSONA = { get title() { return tr('common:shared.siteEngineer'); } };
 
 // UI actions a role's screens offer. Roles that don't use a screen simply never read its flag.
 const FULL_CAPABILITIES = { addClient: true, deleteClient: false, assetCosts: true, createProject: true, editProject: true, fieldCategories: true, leadNameLinks: false };
@@ -31,6 +32,7 @@ export const ROLES = {
             ['Admin Management', FiUsers, ''],
             ['All Roles Matrix', FiShield, '/roles-matrix'],
             ['Company Branding', FiDroplet, '/palette'],
+            ['Language Management', FiGlobe, '/languages'],
         ],
         bottomNavigation: ['', '/roles-matrix', '/palette'],
         exitBehavior: 'back',
@@ -80,7 +82,7 @@ export const ROLES = {
         exitBehavior: 'back',
         capabilities: FULL_CAPABILITIES,
         financeRoutes: { addIncome: '/finance/add-income', addExpense: '/finance/add-expense' },
-        projectPersona: { title: 'Project Manager' },
+        projectPersona: { get title() { return tr('common:roleConfig.projectManager'); } },
     },
     'site-engineer': {
         basePath: '/site-engineer',
@@ -164,6 +166,9 @@ export const ROLES = {
     },
 };
 
+// Navigation entries keep their English name as identity; only what is displayed is translated.
+export const navLabel = (name) => tr(`common:nav.${name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`, { defaultValue: name });
+
 const resolve = (basePath, relativePaths) => relativePaths.map((path) => basePath + path);
 
 // Shape consumed by the shared sidebar: { name, icon, path } items and absolute bottom-bar paths.
@@ -176,14 +181,14 @@ export const getSidebarProps = ({ basePath, navigation, bottomNavigation }) => (
 // workspace above and the first URL segment. This is the single mapping between the two, used by login redirection,
 // route protection, the shell and the user forms.
 export const ROLE_OPTIONS = Object.freeze([
-    { value: 'super_admin', label: 'Super Admin', workspace: 'super-admin' },
-    { value: 'admin', label: 'Admin', workspace: 'admin' },
-    { value: 'project_manager', label: 'Project Manager', workspace: 'project-manager' },
-    { value: 'site_engineer', label: 'Site Engineer', workspace: 'site-engineer' },
-    { value: 'accountant', label: 'Accountant', workspace: 'accountant' },
-    { value: 'procurement_officer', label: 'Procurement Officer', workspace: 'procurement-officer' },
-    { value: 'client', label: 'Client', workspace: 'client' },
-    { value: 'vendor', label: 'Vendor', workspace: 'vendor' },
+    { value: 'super_admin', get label() { return tr('common:roleConfig.superAdmin'); }, workspace: 'super-admin' },
+    { value: 'admin', get label() { return tr('common:roleConfig.admin'); }, workspace: 'admin' },
+    { value: 'project_manager', get label() { return tr('common:roleConfig.projectManager'); }, workspace: 'project-manager' },
+    { value: 'site_engineer', get label() { return tr('common:shared.siteEngineer'); }, workspace: 'site-engineer' },
+    { value: 'accountant', get label() { return tr('common:roleConfig.accountant'); }, workspace: 'accountant' },
+    { value: 'procurement_officer', get label() { return tr('common:roleConfig.procurementOfficer'); }, workspace: 'procurement-officer' },
+    { value: 'client', get label() { return tr('common:shared.client'); }, workspace: 'client' },
+    { value: 'vendor', get label() { return tr('common:shared.vendor'); }, workspace: 'vendor' },
 ]);
 
 /** Roles that appear in the administrator's user list. */
@@ -193,7 +198,7 @@ export const ASSIGNABLE_ROLE_OPTIONS = Object.freeze(STAFF_ROLE_OPTIONS.filter((
 
 const optionFor = (role) => ROLE_OPTIONS.find((option) => option.value === role);
 
-export const roleLabel = (role) => optionFor(role)?.label ?? 'Unknown role';
+export const roleLabel = (role) => optionFor(role)?.label ?? tr('common:roleConfig.unknownRole');
 export const workspaceForRole = (role) => optionFor(role)?.workspace ?? null;
 export const homePathForRole = (role) => {
     const workspace = workspaceForRole(role);

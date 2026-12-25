@@ -4,29 +4,36 @@ import Button from '../common/Button';
 import PasswordField from '../common/auth/PasswordField';
 import { Shell } from '../admin/user/UserDialogs';
 import { passwordIssue, temporaryPassword } from './passwords';
+import { tr, useLanguage } from '../../i18n';
+import { activeLocale } from '../../i18n/format';
+import { tv } from '../../i18n/values';
 
-const dateTime = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+const dateTime = { format: (value) => new Intl.DateTimeFormat(activeLocale('en-IN'), { dateStyle: 'medium', timeStyle: 'short' }).format(value) };
 const when = (value) => (value ? dateTime.format(new Date(value)) : 'Never');
 
-export const DetailsDialog = ({ admin, onCancel }) => (
+export const DetailsDialog = ({ admin, onCancel }) => {
+    useLanguage();
+    return (
     <Shell id="admin-details-title" title={admin.name} hideConfirm onCancel={onCancel}>
         <dl className="rounded-lg border border-(--cms-line) bg-(--cms-subtle) px-3 py-1">
             {[
                 ['Email', admin.email], ['Mobile', admin.phone || '—'], ['Status', admin.status === 'active' ? 'Active' : 'Inactive'],
                 ['Designation', admin.designation || '—'], ['Department', admin.department || '—'], ['Employee ID', admin.employee_id || '—'],
-                ['Password change pending', admin.must_change_password ? 'Yes' : 'No'], ['Last sign-in', when(admin.last_login_at)], ['Created', when(admin.created_at)],
+                [tr('common:more.tb43db9f9'), admin.must_change_password ? 'Yes' : 'No'], [tr('common:more.t2637334f'), when(admin.last_login_at)], ['Created', when(admin.created_at)],
             ].map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4 border-b border-(--cms-line) py-1.5 last:border-0">
-                    <dt className="text-(--cms-muted)">{label}</dt>
-                    <dd className="min-w-0 break-words text-right font-semibold text-(--cms-ink)">{value}</dd>
+                    <dt className="text-(--cms-muted)">{tv(label)}</dt>
+                    <dd className="min-w-0 break-words text-end font-semibold text-(--cms-ink)">{value}</dd>
                 </div>
             ))}
         </dl>
     </Shell>
 );
+};
 
 /** The Super Admin chooses the temporary password: the server never sends one back. */
 export const AdminResetDialog = ({ admin, busy, error, onConfirm, onCancel }) => {
+    useLanguage();
     const [password, setPassword] = useState('');
     const [problem, setProblem] = useState('');
     const [copied, setCopied] = useState(false);
@@ -39,12 +46,12 @@ export const AdminResetDialog = ({ admin, busy, error, onConfirm, onCancel }) =>
         if (!issue) onConfirm(password);
     };
     return (
-        <Shell id="admin-reset-title" title="Reset password" confirmText="Reset password" busy={busy} error={error} onConfirm={confirm} onCancel={onCancel}>
-            <p>Set a temporary password for <strong>{admin.name}</strong>. Their current password stops working, they are signed out everywhere and must choose a new one at next sign-in. Share it with them securely before closing.</p>
-            <PasswordField label="Temporary password" required value={password} onChange={(e) => { setPassword(e.target.value); setProblem(''); setCopied(false); }} error={problem} maxLength={72} autoComplete="new-password" />
+        <Shell id="admin-reset-title" title={tr('common:shared.resetPassword')} confirmText={tr('common:more.t5c4bc97e')} busy={busy} error={error} onConfirm={confirm} onCancel={onCancel}>
+            <p>{tr('superAdmin:AdminDialogs.setATemporaryPasswordFor')} <strong>{admin.name}</strong>{tr('superAdmin:AdminDialogs.theirCurrentPasswordStopsWorking')}</p>
+            <PasswordField label={tr('common:shared.temporaryPassword')} required value={password} onChange={(e) => { setPassword(e.target.value); setProblem(''); setCopied(false); }} error={problem} maxLength={72} autoComplete="new-password" />
             <div className="flex flex-wrap gap-2">
-                <Button text="Generate" variant="secondary" icon={FiRefreshCw} onClick={() => { setPassword(temporaryPassword()); setProblem(''); setCopied(false); }} />
-                <Button text={copied ? 'Copied' : 'Copy'} variant="secondary" icon={copied ? FiCheck : FiCopy} disabled={!password} onClick={copy} />
+                <Button text={tr('superAdmin:AdminDialogs.generate')} variant="secondary" icon={FiRefreshCw} onClick={() => { setPassword(temporaryPassword()); setProblem(''); setCopied(false); }} />
+                <Button text={copied ? tr('superAdmin:AdminDialogs.copied') : tr('superAdmin:AdminDialogs.copy')} variant="secondary" icon={copied ? FiCheck : FiCopy} disabled={!password} onClick={copy} />
             </div>
         </Shell>
     );

@@ -7,6 +7,8 @@ import { useRole } from '../roleContext';
 import { useDialogDismiss } from '../useDialogDismiss';
 import { usePermissions } from '../permissions/permissionContext';
 import { searchApi } from './searchApi';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 // Screens that are reached from a module rather than the sidebar: [label, path, permission, workspaces that have the route].
 const ACTIONS = [
@@ -17,6 +19,7 @@ const ACTIONS = [
 ];
 
 const Highlight = ({ text, term }) => {
+    useLanguage();
     const at = term ? text.toLowerCase().indexOf(term.toLowerCase()) : -1;
     if (at < 0) return text;
     return <>{text.slice(0, at)}<mark className="bg-transparent font-bold text-(--cms-brand)">{text.slice(at, at + term.length)}</mark>{text.slice(at + term.length)}</>;
@@ -37,6 +40,7 @@ const useSearch = (term, category, page) => {
 };
 
 const SearchPalette = ({ onClose }) => {
+    useLanguage();
     const navigate = useNavigate();
     const { basePath, navigation, capabilities } = useRole();
     const { can } = usePermissions();
@@ -73,13 +77,13 @@ const SearchPalette = ({ onClose }) => {
     const typed = text.trim();
     const sections = [];
     if (!typed) {
-        if (recent.length) sections.push({ title: 'Recent', items: recent.map((r) => (r.kind === 'query'
+        if (recent.length) sections.push({ title: tr('search:SearchPalette.recent'), items: recent.map((r) => (r.kind === 'query'
             ? { key: `h${r.id}`, historyId: r.id, title: r.query, icon: FiClock, run: () => { setText(r.query); input.current?.focus(); } }
             : { key: `h${r.id}`, historyId: r.id, title: r.record.title, subtitle: r.record.category, run: () => open(basePath + r.record.path, { kind: 'record', type: r.record.type, id: r.record.id }) })) });
-        sections.push({ title: 'Go to', items: screens.slice(0, 8).map((s) => ({ key: s.path, title: s.label, icon: FiArrowRight, run: () => open(s.path) })) });
+        sections.push({ title: tr('search:SearchPalette.goTo'), items: screens.slice(0, 8).map((s) => ({ key: s.path, title: s.label, icon: FiArrowRight, run: () => open(s.path) })) });
     } else {
         const matches = category ? [] : screens.filter((s) => s.label.toLowerCase().includes(typed.toLowerCase())).slice(0, 5);
-        if (matches.length) sections.push({ title: 'Screens and actions', items: matches.map((s) => ({ key: s.path, title: s.label, icon: FiArrowRight, run: () => open(s.path) })) });
+        if (matches.length) sections.push({ title: tr('search:SearchPalette.screensAndActions'), items: matches.map((s) => ({ key: s.path, title: s.label, icon: FiArrowRight, run: () => open(s.path) })) });
         // Results are shown only for the text that is in the box now, never for an earlier keystroke.
         if (typed === term && !loading) {
             for (const group of data?.groups ?? []) {
@@ -115,28 +119,28 @@ const SearchPalette = ({ onClose }) => {
     let index = -1;
     return (
         <div className="cms-overlay !items-start sm:pt-[10vh]" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-            <div role="dialog" aria-modal="true" aria-label="Search" className="cms-dialog flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden !p-0">
+            <div role="dialog" aria-modal="true" aria-label={tr('common:shared.search')} className="cms-dialog flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden !p-0">
                 <div className="flex items-center gap-2 border-b border-(--cms-line) px-3">
                     <FiSearch size={17} className="shrink-0 text-(--cms-muted)" aria-hidden="true" />
                     <input ref={input} className="min-h-12 min-w-0 flex-1 border-0 bg-transparent text-base text-(--cms-ink) focus-visible:outline-0! sm:text-sm" value={text} maxLength={80} onChange={(e) => change(e.target.value)} onKeyDown={onKeyDown}
-                        placeholder="Search records and screens…" aria-label="Search records and screens" role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant={flat.length ? `search-option-${current}` : undefined} autoComplete="off" spellCheck="false" />
-                    <button type="button" className="cms-icon-button shrink-0" onClick={onClose} aria-label="Close search"><FiX size={17} aria-hidden="true" /></button>
+                        placeholder={tr('search:SearchPalette.searchRecordsAndScreens')} aria-label={tr('search:SearchPalette.searchRecordsAndScreens2')} role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant={flat.length ? `search-option-${current}` : undefined} autoComplete="off" spellCheck="false" />
+                    <button type="button" className="cms-icon-button shrink-0" onClick={onClose} aria-label={tr('search:SearchPalette.closeSearch')}><FiX size={17} aria-hidden="true" /></button>
                 </div>
                 {typed.length >= 2 && data?.categories && (
-                    <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-(--cms-line) px-3 py-2" role="group" aria-label="Filter by category">
-                        {[{ type: '', label: 'All' }, ...data.categories].map((c) => (
+                    <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-(--cms-line) px-3 py-2" role="group" aria-label={tr('search:SearchPalette.filterByCategory')}>
+                        {[{ type: '', label: tr('common:shared.all') }, ...data.categories].map((c) => (
                             <button key={c.type} type="button" aria-pressed={category === c.type} onClick={() => pick(c.type)}
-                                className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${category === c.type ? 'border-(--cms-brand) text-(--cms-brand)' : 'border-(--cms-line) text-(--cms-muted)'}`}>{c.label}</button>
+                                className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${category === c.type ? 'border-(--cms-brand) text-(--cms-brand)' : 'border-(--cms-line) text-(--cms-muted)'}`}>{tv(c.label)}</button>
                         ))}
                     </div>
                 )}
-                <div id="search-results" role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto p-1.5">
+                <div id="search-results" role="listbox" aria-label={tr('search:SearchPalette.results')} className="min-h-0 flex-1 overflow-y-auto p-1.5">
                     {sections.map((section) => (
                         <div key={section.title} role="group" aria-label={section.title}>
                             <div className="flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-(--cms-muted)">
                                 <span>{section.title}</span>
-                                {section.title === 'Recent' && <button type="button" className="underline" onClick={clearRecent}>Clear all</button>}
-                                {section.hasMore && !category && <button type="button" className="underline" onClick={() => pick(section.type)}>See more</button>}
+                                {section.title === 'Recent' && <button type="button" className="underline" onClick={clearRecent}>{tr('search:SearchPalette.clearAll')}</button>}
+                                {section.hasMore && !category && <button type="button" className="underline" onClick={() => pick(section.type)}>{tr('search:SearchPalette.seeMore')}</button>}
                             </div>
                             {section.items.map((item) => {
                                 index += 1;
@@ -152,20 +156,20 @@ const SearchPalette = ({ onClose }) => {
                                             </span>
                                             {own === current && <FiCornerDownLeft size={13} className="hidden shrink-0 text-(--cms-muted) sm:block" aria-hidden="true" />}
                                         </div>
-                                        {item.historyId && <button type="button" className="cms-icon-button shrink-0" aria-label={`Remove ${item.title} from recent searches`} onClick={() => removeRecent(item.historyId)}><FiX size={13} aria-hidden="true" /></button>}
+                                        {item.historyId && <button type="button" className="cms-icon-button shrink-0" aria-label={tr('search:SearchPalette.removeFromRecentSearches', { title: item.title })} onClick={() => removeRecent(item.historyId)}><FiX size={13} aria-hidden="true" /></button>}
                                     </div>
                                 );
                             })}
                         </div>
                     ))}
-                    {pending && <p role="status" className="p-3 text-[13px] text-(--cms-muted)">Searching…</p>}
-                    {typed.length === 1 && <p className="p-3 text-[13px] text-(--cms-muted)">Type at least 2 characters to search records.</p>}
+                    {pending && <p role="status" className="p-3 text-[13px] text-(--cms-muted)">{tr('search:SearchPalette.searching')}</p>}
+                    {typed.length === 1 && <p className="p-3 text-[13px] text-(--cms-muted)">{tr('search:SearchPalette.typeAtLeast2Characters')}</p>}
                     {error && typed === term && <p role="alert" className="p-3 text-[13px] text-(--cms-danger)">{error}</p>}
-                    {nothing && <p role="status" className="p-6 text-center text-[13px] text-(--cms-muted)">No results for “{typed}”.</p>}
+                    {nothing && <p role="status" className="p-6 text-center text-[13px] text-(--cms-muted)">{tr('search:SearchPalette.noResultsFor', { typed })}</p>}
                     {category && data && typed === term && (page > 1 || data.groups[0]?.has_more) && (
                         <div className="flex justify-between gap-2 p-2">
-                            <button type="button" className="cms-button" data-variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
-                            <button type="button" className="cms-button" data-variant="secondary" disabled={!data.groups[0]?.has_more} onClick={() => setPage(page + 1)}>Next</button>
+                            <button type="button" className="cms-button" data-variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>{tr('common:shared.previous')}</button>
+                            <button type="button" className="cms-button" data-variant="secondary" disabled={!data.groups[0]?.has_more} onClick={() => setPage(page + 1)}>{tr('common:shared.next')}</button>
                         </div>
                     )}
                 </div>

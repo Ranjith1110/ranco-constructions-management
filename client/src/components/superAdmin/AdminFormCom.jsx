@@ -6,12 +6,14 @@ import Input from '../common/Input';
 import PasswordField from '../common/auth/PasswordField';
 import { passwordIssue, temporaryPassword } from './passwords';
 import { adminApi, companyApi } from './superAdminApi';
+import { tr, useLanguage } from '../../i18n';
 
 const EMPTY = { name: '', email: '', phone: '', status: 'active', designation: '', department: '', employee_id: '', joining_date: '', password: '', company_id: '' };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Create and edit an administrator. The role is fixed by the server and is not part of the form.
 const AdminFormCom = () => {
+    useLanguage();
     const navigate = useNavigate();
     const { id } = useParams();
     const editing = Boolean(id);
@@ -55,10 +57,10 @@ const AdminFormCom = () => {
         event.preventDefault();
         if (busy) return;
         const found = {};
-        if (!form.company_id) found.company_id = 'Choose the company this administrator belongs to';
-        if (!form.name.trim()) found.name = 'Name is required';
-        if (!EMAIL.test(form.email.trim())) found.email = 'Enter a valid email address';
-        if (form.phone && !/^\+?[0-9\s\-().]{7,30}$/.test(form.phone)) found.phone = 'Enter a valid mobile number';
+        if (!form.company_id) found.company_id = tr('superAdmin:AdminFormCom.chooseTheCompanyThisAdministrator');
+        if (!form.name.trim()) found.name = tr('common:shared.nameIsRequired');
+        if (!EMAIL.test(form.email.trim())) found.email = tr('common:shared.enterAValidEmailAddress');
+        if (form.phone && !/^\+?[0-9\s\-().]{7,30}$/.test(form.phone)) found.phone = tr('superAdmin:AdminFormCom.enterAValidMobileNumber');
         if (!editing && passwordIssue(form.password)) found.password = passwordIssue(form.password);
         setErrors(found);
         setFailure('');
@@ -86,43 +88,43 @@ const AdminFormCom = () => {
         <div className="cms-page flex w-full flex-col gap-4">
             <div className="cms-feature-header flex flex-col gap-2">
                 <button type="button" onClick={back} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text)">
-                    <FiArrowLeft size={12} /> Back to administrators
+                    <FiArrowLeft size={12} className="rtl:-scale-x-100" /> {tr('superAdmin:AdminFormCom.backToAdministrators')}
                 </button>
-                <h1 className="text-(--cms-ink)">{editing ? 'Edit Admin' : 'New Admin'}</h1>
+                <h1 className="text-(--cms-ink)">{editing ? tr('superAdmin:AdminFormCom.editAdmin') : tr('superAdmin:AdminFormCom.newAdmin')}</h1>
                 <p className="mt-1 text-[12px] font-medium text-(--cms-muted)">
-                    {editing ? 'Update profile details. Status and password are changed from the list.' : 'The account signs in with the temporary password below and must replace it at first sign-in. Share it securely before saving.'}
+                    {editing ? tr('superAdmin:AdminFormCom.updateProfileDetailsStatusAnd') : tr('superAdmin:AdminFormCom.theAccountSignsInWith')}
                 </p>
             </div>
 
             <form onSubmit={submit} noValidate className="cms-form-panel cms-panel flex flex-col gap-4 p-4">
                 {failure && <p role="alert" className="text-[13px] font-medium text-(--cms-danger)">{failure}</p>}
-                {loading ? <p className="text-[13px] text-(--cms-muted)">Loading…</p> : (
+                {loading ? <p className="text-[13px] text-(--cms-muted)">{tr('common:shared.loading')}</p> : (
                     <>
                         <label className="cms-field">
-                            <span className="cms-field-label">Company<span className="cms-required ms-0.5" aria-hidden="true">*</span></span>
+                            <span className="cms-field-label">{tr('common:shared.company')}<span className="cms-required ms-0.5" aria-hidden="true">*</span></span>
                             <span className="cms-field-control" data-invalid={Boolean(errors.company_id)}>
-                                <select className="w-full bg-transparent text-[13px] outline-none" value={form.company_id} onChange={set('company_id')} aria-label="Company" required>
-                                    <option value="">Choose a company</option>
+                                <select className="w-full bg-transparent text-[13px] outline-none" value={form.company_id} onChange={set('company_id')} aria-label={tr('common:shared.company')} required>
+                                    <option value="">{tr('superAdmin:AdminFormCom.chooseACompany')}</option>
                                     {companies.map((c) => <option key={c.id} value={c.id} disabled={c.status !== 'active'}>{c.name}</option>)}
                                 </select>
                             </span>
                             <span className={`text-xs ${errors.company_id ? 'text-(--cms-danger)' : 'text-(--cms-muted)'}`} role={errors.company_id ? 'alert' : undefined}>
-                                {errors.company_id ?? (chosen && !chosen.data_access ? 'This company has no access to business data: the account gets sign-in, its branding and its own users.' : 'Companies are added on the Company Branding page.')}
+                                {errors.company_id ?? (chosen && !chosen.data_access ? tr('superAdmin:AdminFormCom.thisCompanyHasNoAccess') : tr('superAdmin:AdminFormCom.companiesAreAddedOnThe'))}
                             </span>
                         </label>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Input label="Name" required value={form.name} onChange={set('name')} error={errors.name} maxLength={120} placeholder="Full name" />
-                            <Input label="Mobile" type="tel" value={form.phone} onChange={set('phone')} error={errors.phone} maxLength={30} placeholder="Mobile number" />
+                            <Input label={tr('common:shared.name')} required value={form.name} onChange={set('name')} error={errors.name} maxLength={120} placeholder={tr('common:shared.fullName')} />
+                            <Input label={tr('superAdmin:AdminFormCom.mobile')} type="tel" value={form.phone} onChange={set('phone')} error={errors.phone} maxLength={30} placeholder={tr('superAdmin:AdminFormCom.mobileNumber')} />
                         </div>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Input label="Email" type="email" required value={form.email} onChange={set('email')} error={errors.email} maxLength={150} placeholder="name@company.com" autoComplete="off" />
+                            <Input label={tr('common:shared.email')} type="email" required value={form.email} onChange={set('email')} error={errors.email} maxLength={150} placeholder="name@company.com" autoComplete="off" />
                             {!editing && (
                                 <label className="cms-field">
-                                    <span className="cms-field-label">Status</span>
+                                    <span className="cms-field-label">{tr('common:shared.status')}</span>
                                     <span className="cms-field-control">
-                                        <select className="w-full bg-transparent text-[13px] outline-none" value={form.status} onChange={set('status')} aria-label="Status">
-                                            <option value="active">Active</option>
-                                            <option value="inactive">Inactive</option>
+                                        <select className="w-full bg-transparent text-[13px] outline-none" value={form.status} onChange={set('status')} aria-label={tr('common:shared.status')}>
+                                            <option value="active">{tr('common:shared.active')}</option>
+                                            <option value="inactive">{tr('common:shared.inactive')}</option>
                                         </select>
                                     </span>
                                 </label>
@@ -130,25 +132,25 @@ const AdminFormCom = () => {
                         </div>
                         {!editing && (
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <PasswordField label="Temporary password" required value={form.password} onChange={set('password')} error={errors.password} maxLength={72} autoComplete="new-password" helperText="At least 10 characters with a letter and a number." />
+                                <PasswordField label={tr('common:shared.temporaryPassword')} required value={form.password} onChange={set('password')} error={errors.password} maxLength={72} autoComplete="new-password" helperText={tr('common:more.t083c9d3f')} />
                                 <div className="flex items-center">
-                                    <Button text="Generate password" variant="secondary" icon={FiRefreshCw} onClick={() => { setForm((c) => ({ ...c, password: temporaryPassword() })); setErrors((c) => ({ ...c, password: undefined })); }} />
+                                    <Button text={tr('superAdmin:AdminFormCom.generatePassword')} variant="secondary" icon={FiRefreshCw} onClick={() => { setForm((c) => ({ ...c, password: temporaryPassword() })); setErrors((c) => ({ ...c, password: undefined })); }} />
                                 </div>
                             </div>
                         )}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Input label="Designation" value={form.designation} onChange={set('designation')} maxLength={100} />
-                            <Input label="Department" value={form.department} onChange={set('department')} maxLength={100} />
+                            <Input label={tr('superAdmin:AdminFormCom.designation')} value={form.designation} onChange={set('designation')} maxLength={100} />
+                            <Input label={tr('superAdmin:AdminFormCom.department')} value={form.department} onChange={set('department')} maxLength={100} />
                         </div>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Input label="Employee ID" value={form.employee_id} onChange={set('employee_id')} maxLength={50} />
-                            <Input label="Joining date" type="date" value={form.joining_date} onChange={set('joining_date')} />
+                            <Input label={tr('superAdmin:AdminFormCom.employeeId')} value={form.employee_id} onChange={set('employee_id')} maxLength={50} />
+                            <Input label={tr('common:shared.joiningDate')} type="date" value={form.joining_date} onChange={set('joining_date')} />
                         </div>
                     </>
                 )}
                 <div className="mt-2 flex items-center justify-end gap-3 border-t border-(--cms-line) pt-4">
-                    <Button text="Cancel" variant="secondary" onClick={back} disabled={busy} />
-                    <Button text={busy ? 'Saving…' : editing ? 'Save changes' : 'Create admin'} type="submit" variant="primary" disabled={busy || loading} />
+                    <Button text={tr('common:shared.cancel')} variant="secondary" onClick={back} disabled={busy} />
+                    <Button text={busy ? tr('common:shared.saving') : editing ? tr('common:shared.saveChanges') : tr('superAdmin:AdminFormCom.createAdmin')} type="submit" variant="primary" disabled={busy || loading} />
                 </div>
             </form>
         </div>

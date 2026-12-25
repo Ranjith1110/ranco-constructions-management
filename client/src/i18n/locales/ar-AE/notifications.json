@@ -1,0 +1,30 @@
+{
+  "NotificationCenterCom": {
+    "notifications": "الإشعارات",
+    "allCaughtUp": "لا جديد",
+    "show": "إظهار",
+    "allTypes": "جميع الأنواع",
+    "searchNotifications": "البحث في الإشعارات",
+    "nothingMatches": "لا توجد نتائج مطابقة",
+    "noNotifications": "لا توجد إشعارات",
+    "changeTheFiltersOrThe": "غيّر عوامل التصفية أو البحث لرؤية إشعارات أخرى.",
+    "youWillBeToldHere": "سنخبرك هنا عندما يحتاج أمر إلى انتباهك."
+  },
+  "NotificationRow": {
+    "unread": "(غير مقروء)",
+    "general": "عام",
+    "open": "فتح",
+    "markRead": "تحديد كمقروء",
+    "markRead2": "تحديد كمقروء: {{title}}",
+    "archive": "أرشفة: {{title}}"
+  },
+  "notificationFormat": {
+    "changeOrders": "أوامر التغيير",
+    "estimates": "التقديرات",
+    "vendorsAndPurchasing": "المورّدون والمشتريات",
+    "inventory": "المخزون",
+    "assets": "الأصول",
+    "account": "الحساب",
+    "justNow": "الآن"
+  }
+}

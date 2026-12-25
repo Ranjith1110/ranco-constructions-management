@@ -1,0 +1,15 @@
+{
+  "VendorBidInvitationsCom": {
+    "cementAndSteelSupply": "சிமெண்ட், எஃகு வழங்கல்",
+    "brickAndAggregateSupply": "செங்கல், ஜல்லி வழங்கல்",
+    "equipmentRental": "உபகரண வாடகை",
+    "bidInvitations": "ஏல அழைப்புகள்",
+    "bidInvitations2": "ஏல அழைப்புகள்",
+    "searchBidInvitations": "ஏல அழைப்புகளைத் தேடு",
+    "searchInvitations": "அழைப்புகளைத் தேடு…",
+    "open": "திற",
+    "closed": "மூடப்பட்டது",
+    "invitation": "அழைப்பு",
+    "noInvitationsMatchYourFilters": "உங்கள் வடிகட்டிகளுக்குப் பொருந்தும் அழைப்புகள் இல்லை."
+  }
+}

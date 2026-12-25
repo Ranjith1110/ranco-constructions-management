@@ -1,0 +1,57 @@
+{
+  "AuditEventCard": {
+    "project": "திட்டம்: {{project_name}}",
+    "field": "புலம்",
+    "changed": "மாற்றப்பட்டன:",
+    "whereThisEventCameFrom": "இந்நிகழ்வு எங்கிருந்து வந்தது",
+    "showDetails": "விவரங்களைக் காட்டு",
+    "eventId": "நிகழ்வு ID:",
+    "source": "மூலம்:",
+    "recorded": "பதிவானது:",
+    "request": "கோரிக்கை:",
+    "networkAddress": "பிணைய முகவரி:",
+    "noFieldLevelChangesWere": "இந்நிகழ்வுக்குப் புல அளவிலான மாற்றங்கள் பதிவாகவில்லை.",
+    "whatChanged": "என்ன மாறியது",
+    "before": "முன்பு",
+    "after": "பின்பு",
+    "seeEveryChangeToThis": "இப்பதிவின் ஒவ்வொரு மாற்றத்தையும் பார்"
+  },
+  "AuditFeed": {
+    "pagination": "பக்க வழிசெலுத்தல்",
+    "event": "நிகழ்வு"
+  },
+  "AuditFilters": {
+    "auditFilters": "தணிக்கை வடிகட்டிகள்",
+    "searchTheAuditTrail": "தணிக்கைத் தடத்தில் தேடு",
+    "searchSummariesRecordsAndUsers": "சுருக்கங்கள், பதிவுகள், பயனர்களைத் தேடு…",
+    "user": "பயனர்",
+    "allUsers": "அனைத்துப் பயனர்களும்",
+    "allActions": "அனைத்துச் செயல்களும்",
+    "recordType": "பதிவு வகை",
+    "allRecordTypes": "அனைத்துப் பதிவு வகைகளும்",
+    "module": "பகுதி",
+    "clearFilters": "வடிகட்டிகளை அழி"
+  },
+  "AuditTrailCom": {
+    "exportedTheFirst5000": "பொருந்தும் முதல் 5,000 நிகழ்வுகள் ஏற்றுமதியாயின. மீதியைப் பெற வடிகட்டிகளைக் குறுக்கவும்.",
+    "exportDownloadedThisExportHas": "ஏற்றுமதி பதிவிறக்கப்பட்டது. இந்த ஏற்றுமதி தணிக்கைத் தடத்தில் பதிவானது.",
+    "auditTrail": "தணிக்கைத் தடம்",
+    "aReadOnlyRecordOf": "யார் எதை எப்போது செய்தார் என்பதன் படிக்க-மட்டும் பதிவு. நிகழ்வுகள் சேவையகத்தால் எழுதப்படும்; திருத்தவோ அழிக்கவோ முடியாது.",
+    "exporting": "ஏற்றுமதி செய்யப்படுகிறது…",
+    "exportForAuditor": "தணிக்கையாளருக்கு ஏற்றுமதி",
+    "loadingAuditEvents": "தணிக்கை நிகழ்வுகள் ஏற்றப்படுகின்றன…",
+    "noAuditEventsMatchThese": "இந்த வடிகட்டிகளுக்குப் பொருந்தும் தணிக்கை நிகழ்வுகள் இல்லை."
+  },
+  "RecordHistoryDialog": {
+    "recordHistory": "பதிவு வரலாறு",
+    "everyRecordedChangeNewestFirst": "· பதிவான ஒவ்வொரு மாற்றமும், புதியது முதலில்",
+    "loadingHistory": "வரலாறு ஏற்றப்படுகிறது…",
+    "noHistoryHasBeenRecorded": "இப்பதிவுக்கு வரலாறு பதிவாகவில்லை."
+  },
+  "msg": {
+    "fieldsChanged_one": "{{count}} புலம் மாற்றப்பட்டது:",
+    "fieldsChanged_other": "{{count}} புலங்கள் மாற்றப்பட்டன:",
+    "events_one": "{{count}} நிகழ்வு",
+    "events_other": "{{count}} நிகழ்வுகள்"
+  }
+}

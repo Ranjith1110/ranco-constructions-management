@@ -1,0 +1,61 @@
+{
+  "AccessLegend": {
+    "succeedsButReturnsNoEligible": "வெற்றியடைகிறது; ஆனால் தகுதியான பதிவுகள் எதுவும் திரும்பாது.",
+    "accessLegend": "அணுகல் விளக்கக்குறிப்பு"
+  },
+  "JourneyCanvas": {
+    "dragToPanCtrlScroll": "நகர்த்த இழுக்கவும் · பெரிதாக்க Ctrl + உருட்டு அல்லது +/− · படிகளுக்கிடையே அம்புக்குறி விசைகள்",
+    "canvasControls": "கேன்வாஸ் கட்டுப்பாடுகள்",
+    "zoomIn": "பெரிதாக்கு",
+    "zoomOut": "சிறிதாக்கு",
+    "fitToView": "காட்சிக்குப் பொருத்து",
+    "resetView": "காட்சியை மீட்டமை",
+    "roleJourneyCanvas": "பங்குப் பயண வரைபடம்"
+  },
+  "JourneyNode": {
+    "allowed": "அனுமதி",
+    "limited": "வரம்புடன்",
+    "refused": "மறுக்கப்பட்டது",
+    "unverified": "சரிபார்க்கப்படாதது",
+    "empty": "வெற்று"
+  },
+  "RoleJourney": {
+    "journeyFor": "{{label}} – பயணம்",
+    "scope": "வரம்பு:"
+  },
+  "RoleMatrix": {
+    "searchActions": "செயல்களைத் தேடு",
+    "searchActions2": "செயல்களைத் தேடு…",
+    "module": "பகுதி",
+    "accessStatus": "அணுகல் நிலை",
+    "quickFilters": "விரைவு வடிகட்டிகள்",
+    "loadingMatrix": "அட்டவணை ஏற்றப்படுகிறது…",
+    "noActionsMatchTheseFilters": "இந்த வடிகட்டிகளுக்குப் பொருந்தும் செயல்கள் இல்லை.",
+    "actions": "{{action_count}} செயல்கள் · {{value}}",
+    "roleAccessMatrix": "பங்கு அணுகல் அட்டவணை",
+    "noServerApi": "சேவையக API இல்லை"
+  },
+  "StepDetailPanel": {
+    "selectAStepOnThe": "செயல்களையும் அணுகலையும் காணப் பயணத்தில் ஒரு படியைத் தேர்ந்தெடுக்கவும்.",
+    "stepDetails": "படி விவரங்கள்",
+    "step": "படி {{number}}",
+    "screen": "திரை:",
+    "noIndividualActionsAreDefined": "இப்படிக்குத் தனிச் செயல்கள் வரையறுக்கப்படவில்லை.",
+    "scope": "வரம்பு:",
+    "noServerApi": "சேவையக API இல்லை",
+    "implemented": "செயல்படுத்தப்பட்டது"
+  },
+  "WorkflowCom": {
+    "workflow": "பணி ஓட்டம்",
+    "whatEachRoleCanDo": "ஒவ்வொரு பங்கும் இன்று என்ன செய்யலாம் என்பது, சேவையகத்தின் நடத்தையிலிருந்து. இப்பக்கம் அணுகலைக் காட்டுவது மட்டுமே; மாற்ற முடியாது.",
+    "roleSummary": "பங்குச் சுருக்கம்",
+    "loadingJourney": "பயணம் ஏற்றப்படுகிறது…"
+  },
+  "workflowFormat": {
+    "allowed": "அனுமதி",
+    "limited": "வரம்புடன்",
+    "emptyResult": "வெற்று முடிவு",
+    "refused": "மறுக்கப்பட்டது",
+    "unverified": "சரிபார்க்கப்படாதது"
+  }
+}

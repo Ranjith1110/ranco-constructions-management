@@ -4,9 +4,11 @@ import Button from '../../common/Button';
 import { messageOf } from '../../common/projects/projectHooks';
 import { ConfirmDialog, FormError } from '../../common/projects/projectUi';
 import { companyApi } from './companyApi';
+import { tr, useLanguage } from '../../../i18n';
 
 /** Company logo: preview, upload, replace, remove. The image is fetched through the authorised endpoint, never from a public URL. */
 const CompanyLogoPanel = ({ hasLogo, logoVersion, canEdit, onChanged }) => {
+    useLanguage();
     const [url, setUrl] = useState('');
     const [loadError, setLoadError] = useState('');
     const [busy, setBusy] = useState(false);
@@ -28,34 +30,34 @@ const CompanyLogoPanel = ({ hasLogo, logoVersion, canEdit, onChanged }) => {
         event.target.value = '';
         if (!file) return;
         setBusy(true); setError(''); setDone('');
-        try { await companyApi.uploadLogo(file); setDone(hasLogo ? 'Logo replaced.' : 'Logo uploaded.'); onChanged(); } catch (err) { setError(messageOf(err)); }
+        try { await companyApi.uploadLogo(file); setDone(hasLogo ? tr('settings:CompanyLogoPanel.logoReplaced') : tr('settings:CompanyLogoPanel.logoUploaded')); onChanged(); } catch (err) { setError(messageOf(err)); }
         setBusy(false);
     };
     const remove = async () => {
         setBusy(true); setError('');
-        try { await companyApi.removeLogo(); setConfirm(false); setDone('Logo removed.'); onChanged(); } catch (err) { setError(messageOf(err)); }
+        try { await companyApi.removeLogo(); setConfirm(false); setDone(tr('settings:CompanyLogoPanel.logoRemoved')); onChanged(); } catch (err) { setError(messageOf(err)); }
         setBusy(false);
     };
 
     return (
         <div className="cms-panel p-4">
-            <h2 className="text-[16px] font-bold text-(--cms-ink)">Company logo</h2>
-            <p className="mb-4 mt-1 text-xs font-medium text-(--cms-muted)">Printed at the top of new invoices, quotations, purchase orders and reports. Documents already issued keep the logo they were issued with. PNG (transparent background works best) or JPEG, up to 2 MB.</p>
+            <h2 className="text-[16px] font-bold text-(--cms-ink)">{tr('common:shared.companyLogo')}</h2>
+            <p className="mb-4 mt-1 text-xs font-medium text-(--cms-muted)">{tr('settings:CompanyLogoPanel.printedAtTheTopOf')}</p>
             <div className={`mb-4 flex min-h-40 w-full items-center justify-center rounded-lg border-2 border-dashed border-(--cms-line) p-4 ${hasLogo && url ? 'bg-white dark:bg-[#E8E8E8]' : 'bg-white dark:bg-(--cms-sunken)'}`}>
-                {hasLogo && url ? <img src={url} alt="Current company logo" className="max-h-32 max-w-full object-contain" />
+                {hasLogo && url ? <img src={url} alt={tr('settings:CompanyLogoPanel.currentCompanyLogo')} className="max-h-32 max-w-full object-contain" />
                     : hasLogo && loadError ? <p role="alert" className="text-sm text-(--cms-danger)">{loadError}</p>
-                        : <div className="flex flex-col items-center gap-1 text-center text-(--cms-muted)"><FiImage size={28} aria-hidden="true" /><p className="text-sm font-medium">No logo uploaded</p></div>}
+                        : <div className="flex flex-col items-center gap-1 text-center text-(--cms-muted)"><FiImage size={28} aria-hidden="true" /><p className="text-sm font-medium">{tr('settings:CompanyLogoPanel.noLogoUploaded')}</p></div>}
             </div>
             <FormError message={error} />
             {done && <p role="status" className="mb-2 text-[13px] font-medium text-(--cms-success)">{done}</p>}
             {canEdit ? (
                 <div className="flex flex-wrap items-center gap-3">
-                    <input ref={input} type="file" accept="image/png,image/jpeg" className="sr-only" onChange={choose} aria-label="Choose logo file" tabIndex={-1} />
-                    <Button text={busy ? 'Working…' : hasLogo ? 'Replace logo' : 'Upload logo'} variant="primary" icon="FiImage" disabled={busy} onClick={() => input.current?.click()} />
-                    {hasLogo && <button type="button" disabled={busy} onClick={() => setConfirm(true)} className="cms-button" data-variant="secondary"><FiTrash2 size={14} aria-hidden="true" />Remove</button>}
+                    <input ref={input} type="file" accept="image/png,image/jpeg" className="sr-only" onChange={choose} aria-label={tr('settings:CompanyLogoPanel.chooseLogoFile')} tabIndex={-1} />
+                    <Button text={busy ? tr('common:shared.working') : hasLogo ? tr('settings:CompanyLogoPanel.replaceLogo') : tr('settings:CompanyLogoPanel.uploadLogo')} variant="primary" icon="FiImage" disabled={busy} onClick={() => input.current?.click()} />
+                    {hasLogo && <button type="button" disabled={busy} onClick={() => setConfirm(true)} className="cms-button" data-variant="secondary"><FiTrash2 size={14} aria-hidden="true" />{tr('common:shared.remove')}</button>}
                 </div>
-            ) : <p className="text-xs text-(--cms-muted)">Only an admin can change the logo.</p>}
-            {confirm && <ConfirmDialog id="remove-logo" title="Remove company logo?" confirmText="Remove logo" busy={busy} error={error} onConfirm={remove} onCancel={() => setConfirm(false)}>New documents will print without a logo. Documents already issued keep theirs.</ConfirmDialog>}
+            ) : <p className="text-xs text-(--cms-muted)">{tr('settings:CompanyLogoPanel.onlyAnAdminCanChange')}</p>}
+            {confirm && <ConfirmDialog id="remove-logo" title={tr('settings:CompanyLogoPanel.removeCompanyLogo')} confirmText={tr('common:more.ta42817a0')} busy={busy} error={error} onConfirm={remove} onCancel={() => setConfirm(false)}>{tr('settings:CompanyLogoPanel.newDocumentsWillPrintWithout')}</ConfirmDialog>}
         </div>
     );
 };

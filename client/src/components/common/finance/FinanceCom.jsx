@@ -11,10 +11,12 @@ import CompanyBalanceSheet from './CompanyBalanceSheet';
 import { companyFinanceApi } from './companyFinanceApi';
 import FinanceOverview from './FinanceOverview';
 import GstReport from './GstReport';
+import { tr, useLanguage } from '../../../i18n';
 
 const TABS = ['OVERVIEW', 'BALANCE SHEET', 'GST REPORT'];
 
 const FinanceCom = () => {
+    useLanguage();
     const navigate = useNavigate();
     const rolePath = useRolePath();
     const { financeRoutes } = useRole();
@@ -27,16 +29,16 @@ const FinanceCom = () => {
             <LeadToast toast={toast} />
             <div className="cms-feature-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div className="min-w-0">
-                    <h1 className="mt-1 text-(--cms-ink)">Finance</h1>
+                    <h1 className="mt-1 text-(--cms-ink)">{tr('common:shared.finance')}</h1>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-3 sm:mt-0">
-                    <Button text="Add income" variant="primary" icon="FiPlus" onClick={() => navigate(rolePath(financeRoutes.addIncome))} />
-                    <Button text="Add expense" variant="secondary" icon="FiPlus" onClick={() => navigate(rolePath(financeRoutes.addExpense))} />
-                    <Button text="Payroll" variant="secondary" onClick={() => navigate(rolePath('/finance/payroll'))} />
+                    <Button text={tr('common:shared.addIncome')} variant="primary" icon="FiPlus" onClick={() => navigate(rolePath(financeRoutes.addIncome))} />
+                    <Button text={tr('common:shared.addExpense')} variant="secondary" icon="FiPlus" onClick={() => navigate(rolePath(financeRoutes.addExpense))} />
+                    <Button text={tr('finance:FinanceCom.payroll')} variant="secondary" onClick={() => navigate(rolePath('/finance/payroll'))} />
                 </div>
             </div>
 
-            <div className="custom-scrollbar flex overflow-x-auto border-b border-(--cms-line)" role="tablist" aria-label="Finance sections">
+            <div className="custom-scrollbar flex overflow-x-auto border-b border-(--cms-line)" role="tablist" aria-label={tr('finance:FinanceCom.financeSections')}>
                 {TABS.map((tab) => (
                     <button key={tab} type="button" role="tab" aria-selected={activeTab === tab} onClick={() => setActiveTab(tab)}
                         className={`cms-tab shrink-0 border-b-2 px-5 py-3.5 text-xs font-semibold transition-colors ${activeTab === tab ? 'border-primary text-(--cms-accent-text)' : 'border-transparent text-(--cms-muted) hover:text-(--cms-ink)'}`}>
@@ -45,7 +47,7 @@ const FinanceCom = () => {
                 ))}
             </div>
 
-            {projects.error && !projects.data ? <ErrorNotice message={projects.error} onRetry={projects.reload} /> : !projects.data ? <p className="text-[13px] text-(--cms-muted)" role="status">Loading finance…</p> : (
+            {projects.error && !projects.data ? <ErrorNotice message={projects.error} onRetry={projects.reload} /> : !projects.data ? <p className="text-[13px] text-(--cms-muted)" role="status">{tr('finance:FinanceCom.loadingFinance')}</p> : (
                 <div role="tabpanel">
                     {activeTab === 'OVERVIEW' && <FinanceOverview projects={projects.data.projects} />}
                     {activeTab === 'BALANCE SHEET' && <CompanyBalanceSheet projects={projects.data.projects} notify={notify} />}

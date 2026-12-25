@@ -18,6 +18,8 @@ import { useDebounced, useLeadToast } from './leadHooks';
 import { useLeadStageFlow } from './useLeadStageFlow';
 import { saveBlob } from './downloadBlob';
 import { usePermissions } from '../permissions/permissionContext';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 const selectClasses = 'cms-panel appearance-none px-3 py-2 text-[13px] font-medium text-(--cms-ink-2) outline-none transition-all hover:bg-(--cms-subtle) focus:border-primary';
 const BOARD_LIMIT = 500;
@@ -40,6 +42,7 @@ function moveLocally(data, leadId, target) {
 }
 
 const LeadsCom = () => {
+    useLanguage();
     const navigate = useNavigate();
     const location = useLocation();
     const rolePath = useRolePath();
@@ -150,9 +153,9 @@ const LeadsCom = () => {
         try {
             const blob = await leadApi.exportBlob({ search: debouncedSearch, source, owner, sort: view === 'list' ? sort : 'created_at', order: view === 'list' ? order : 'desc' });
             saveBlob(blob, `leads-${new Date().toISOString().slice(0, 10)}.csv`);
-            notify('Leads exported.');
+            notify(tr('leads:LeadsCom.leadsExported'));
         } catch (failure) {
-            notify(`Export failed: ${failure.message}`, 'error');
+            notify(tr('leads:LeadsCom.exportFailed', { message: failure.message }), 'error');
         } finally {
             setExporting(false);
         }
@@ -171,13 +174,13 @@ const LeadsCom = () => {
             {/* 1. HEADER */}
             <div className="cms-feature-header flex shrink-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div className="min-w-0">
-                    <h1 className="mt-1 text-(--cms-ink)">Leads</h1>
+                    <h1 className="mt-1 text-(--cms-ink)">{tr('common:shared.leads')}</h1>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-4 sm:mt-0">
-                    <Button text="Web form" variant="secondary" icon="FiGlobe" onClick={() => setIsWebFormModalOpen(true)} />
-                    {can('leads.import') && <Button text="Import" variant="secondary" icon="FiUploadCloud" onClick={() => setIsImportModalOpen(true)} />}
-                    {can('leads.export') && <Button text={exporting ? 'Exporting…' : 'Export'} variant="secondary" icon="FiDownload" disabled={exporting} onClick={exportLeads} />}
-                    {can('leads.create') && <Button text="Add lead" variant="primary" icon="FiPlus" onClick={() => navigate(rolePath('/leads/add'))} />}
+                    <Button text={tr('leads:LeadsCom.webForm')} variant="secondary" icon="FiGlobe" onClick={() => setIsWebFormModalOpen(true)} />
+                    {can('leads.import') && <Button text={tr('common:shared.import')} variant="secondary" icon="FiUploadCloud" onClick={() => setIsImportModalOpen(true)} />}
+                    {can('leads.export') && <Button text={exporting ? tr('leads:LeadsCom.exporting') : tr('common:shared.export')} variant="secondary" icon="FiDownload" disabled={exporting} onClick={exportLeads} />}
+                    {can('leads.create') && <Button text={tr('leads:LeadsCom.addLead')} variant="primary" icon="FiPlus" onClick={() => navigate(rolePath('/leads/add'))} />}
                 </div>
             </div>
 
@@ -193,19 +196,19 @@ const LeadsCom = () => {
                             type="search"
                             value={search}
                             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-                            aria-label="Search leads"
-                            placeholder="Search name, phone, place..."
-                            className="ml-2 w-full bg-transparent text-[13px] font-medium text-(--cms-ink-2) outline-none placeholder:font-normal placeholder:text-(--cms-faint) dark:placeholder:text-(--cms-muted)"
+                            aria-label={tr('leads:LeadsCom.searchLeads')}
+                            placeholder={tr('leads:LeadsCom.searchNamePhonePlace')}
+                            className="ms-2 w-full bg-transparent text-[13px] font-medium text-(--cms-ink-2) outline-none placeholder:font-normal placeholder:text-(--cms-faint) dark:placeholder:text-(--cms-muted)"
                         />
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <select aria-label="Filter by source" value={source} onChange={(e) => { setSource(e.target.value); setPage(1); }} className={selectClasses}>
-                            <option value="">All sources</option>
-                            {options.sources.map((item) => <option key={item} value={item}>{item}</option>)}
+                        <select aria-label={tr('leads:LeadsCom.filterBySource')} value={source} onChange={(e) => { setSource(e.target.value); setPage(1); }} className={selectClasses}>
+                            <option value="">{tr('common:shared.allSources')}</option>
+                            {options.sources.map((item) => <option key={item} value={item}>{tv(item)}</option>)}
                         </select>
-                        <select aria-label="Filter by owner" value={owner} onChange={(e) => { setOwner(e.target.value); setPage(1); }} className={selectClasses}>
-                            <option value="">Everyone</option>
-                            <option value="unassigned">Unassigned</option>
+                        <select aria-label={tr('leads:LeadsCom.filterByOwner')} value={owner} onChange={(e) => { setOwner(e.target.value); setPage(1); }} className={selectClasses}>
+                            <option value="">{tr('leads:LeadsCom.everyone')}</option>
+                            <option value="unassigned">{tr('common:shared.unassigned')}</option>
                             {options.owners.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
                         </select>
                     </div>
@@ -213,29 +216,29 @@ const LeadsCom = () => {
 
                 <div className="cms-panel flex shrink-0 items-center overflow-hidden">
                     <button type="button" aria-pressed={view === 'board'} onClick={() => changeView('board')} className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-colors ${view === 'board' ? 'bg-(--cms-brand-fill) text-(--cms-on-brand)' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
-                        <FiTrello size={14} /> Board
+                        <FiTrello size={14} /> {tr('leads:LeadsCom.board')}
                     </button>
-                    <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')} className={`flex items-center gap-2 border-l border-(--cms-line) px-4 py-2 text-xs font-semibold transition-colors ${view === 'list' ? 'bg-(--cms-brand-fill) text-(--cms-on-brand)' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
-                        <FiList size={14} /> List
+                    <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')} className={`flex items-center gap-2 border-s border-(--cms-line) px-4 py-2 text-xs font-semibold transition-colors ${view === 'list' ? 'bg-(--cms-brand-fill) text-(--cms-on-brand)' : 'text-(--cms-muted) hover:bg-(--cms-subtle)'}`}>
+                        <FiList size={14} /> {tr('leads:LeadsCom.list')}
                     </button>
                 </div>
             </div>
 
             {/* 4. MAIN VIEW */}
             <div className="mt-2 w-full flex-1 overflow-hidden">
-                {loading && <p className="py-12 text-center text-[13px] text-(--cms-muted)">Loading leads…</p>}
+                {loading && <p className="py-12 text-center text-[13px] text-(--cms-muted)">{tr('leads:LeadsCom.loadingLeads')}</p>}
 
                 {!loading && error && (
                     <div className="cms-panel flex flex-col items-center gap-3 py-10 text-center" role="alert">
                         <p className="text-[13px] font-medium text-(--cms-danger)">{error}</p>
-                        <Button text="Try again" variant="secondary" onClick={refresh} />
+                        <Button text={tr('common:shared.tryAgain')} variant="secondary" onClick={refresh} />
                     </div>
                 )}
 
                 {!loading && !error && data.pagination.total === 0 && (
                     <div className="cms-panel flex flex-col items-center gap-3 py-10 text-center">
-                        <p className="text-[13px] font-medium text-(--cms-muted)">{filtersActive ? 'No leads match your search or filters.' : 'No leads yet. Add your first lead to start the pipeline.'}</p>
-                        {!filtersActive && can('leads.create') && <Button text="Add lead" variant="primary" icon="FiPlus" onClick={() => navigate(rolePath('/leads/add'))} />}
+                        <p className="text-[13px] font-medium text-(--cms-muted)">{filtersActive ? tr('leads:LeadsCom.noLeadsMatchYourSearch') : tr('leads:LeadsCom.noLeadsYetAddYour')}</p>
+                        {!filtersActive && can('leads.create') && <Button text={tr('leads:LeadsCom.addLead')} variant="primary" icon="FiPlus" onClick={() => navigate(rolePath('/leads/add'))} />}
                     </div>
                 )}
 
@@ -268,7 +271,7 @@ const LeadsCom = () => {
             {isWebFormModalOpen && <WebFormDialog canEdit={['admin', 'project_manager'].includes(currentUser?.role)} onClose={() => setIsWebFormModalOpen(false)} />}
 
             {/* 2. IMPORT LEADS (CSV, preview then confirm) */}
-            {isImportModalOpen && <ImportLeadsDialog onClose={() => setIsImportModalOpen(false)} onImported={(count) => { refresh(); notify(`Imported ${count} lead${count === 1 ? '' : 's'}.`); }} />}
+            {isImportModalOpen && <ImportLeadsDialog onClose={() => setIsImportModalOpen(false)} onImported={(count) => { refresh(); notify(tr('leads:msg.imported', { count })); }} />}
 
         </div>
     );

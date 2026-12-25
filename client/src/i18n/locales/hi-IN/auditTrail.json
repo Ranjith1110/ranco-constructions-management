@@ -1,0 +1,57 @@
+{
+  "AuditEventCard": {
+    "project": "परियोजना: {{project_name}}",
+    "field": "फ़ील्ड",
+    "changed": "बदले:",
+    "whereThisEventCameFrom": "यह घटना कहाँ से आई",
+    "showDetails": "विवरण दिखाएँ",
+    "eventId": "घटना ID:",
+    "source": "स्रोत:",
+    "recorded": "दर्ज:",
+    "request": "अनुरोध:",
+    "networkAddress": "नेटवर्क पता:",
+    "noFieldLevelChangesWere": "इस घटना के लिए कोई फ़ील्ड-स्तर बदलाव दर्ज नहीं।",
+    "whatChanged": "क्या बदला",
+    "before": "पहले",
+    "after": "बाद में",
+    "seeEveryChangeToThis": "इस रिकॉर्ड का हर बदलाव देखें"
+  },
+  "AuditFeed": {
+    "pagination": "पृष्ठ क्रमांकन",
+    "event": "घटना"
+  },
+  "AuditFilters": {
+    "auditFilters": "ऑडिट फ़िल्टर",
+    "searchTheAuditTrail": "ऑडिट ट्रेल खोजें",
+    "searchSummariesRecordsAndUsers": "सारांश, रिकॉर्ड और उपयोगकर्ता खोजें…",
+    "user": "उपयोगकर्ता",
+    "allUsers": "सभी उपयोगकर्ता",
+    "allActions": "सभी कार्रवाइयाँ",
+    "recordType": "रिकॉर्ड प्रकार",
+    "allRecordTypes": "सभी रिकॉर्ड प्रकार",
+    "module": "मॉड्यूल",
+    "clearFilters": "फ़िल्टर हटाएँ"
+  },
+  "AuditTrailCom": {
+    "exportedTheFirst5000": "पहली 5,000 मेल खाती घटनाएँ निर्यात हुईं। बाकी के लिए फ़िल्टर सीमित करें।",
+    "exportDownloadedThisExportHas": "निर्यात डाउनलोड हुआ। यह निर्यात ऑडिट ट्रेल में दर्ज है।",
+    "auditTrail": "ऑडिट ट्रेल",
+    "aReadOnlyRecordOf": "किसने क्या, कब किया — केवल पढ़ने योग्य रिकॉर्ड। घटनाएँ सर्वर लिखता है; संपादित या मिटाई नहीं जा सकतीं।",
+    "exporting": "निर्यात हो रहा है…",
+    "exportForAuditor": "ऑडिटर के लिए निर्यात",
+    "loadingAuditEvents": "ऑडिट घटनाएँ लोड हो रही हैं…",
+    "noAuditEventsMatchThese": "इन फ़िल्टर से कोई ऑडिट घटना मेल नहीं खाती।"
+  },
+  "RecordHistoryDialog": {
+    "recordHistory": "रिकॉर्ड इतिहास",
+    "everyRecordedChangeNewestFirst": "· हर दर्ज बदलाव, नवीनतम पहले",
+    "loadingHistory": "इतिहास लोड हो रहा है…",
+    "noHistoryHasBeenRecorded": "इस रिकॉर्ड का कोई इतिहास दर्ज नहीं।"
+  },
+  "msg": {
+    "fieldsChanged_one": "{{count}} फ़ील्ड बदला:",
+    "fieldsChanged_other": "{{count}} फ़ील्ड बदले:",
+    "events_one": "{{count}} घटना",
+    "events_other": "{{count}} घटनाएँ"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "AuditEventCard": {
+    "project": "المشروع: {{project_name}}",
+    "field": "حقل",
+    "changed": "تغيّر:",
+    "whereThisEventCameFrom": "مصدر هذا الحدث",
+    "showDetails": "إظهار التفاصيل",
+    "eventId": "معرّف الحدث:",
+    "source": "المصدر:",
+    "recorded": "سُجل:",
+    "request": "الطلب:",
+    "networkAddress": "عنوان الشبكة:",
+    "noFieldLevelChangesWere": "لم تُسجل تغييرات على مستوى الحقول لهذا الحدث.",
+    "whatChanged": "ما الذي تغيّر",
+    "before": "قبل",
+    "after": "بعد",
+    "seeEveryChangeToThis": "عرض كل تغييرات هذا السجل"
+  },
+  "AuditFeed": {
+    "pagination": "ترقيم الصفحات",
+    "event": "حدث"
+  },
+  "AuditFilters": {
+    "auditFilters": "عوامل تصفية التدقيق",
+    "searchTheAuditTrail": "البحث في سجل التدقيق",
+    "searchSummariesRecordsAndUsers": "ابحث في الملخصات والسجلات والمستخدمين…",
+    "user": "المستخدم",
+    "allUsers": "جميع المستخدمين",
+    "allActions": "جميع الإجراءات",
+    "recordType": "نوع السجل",
+    "allRecordTypes": "جميع أنواع السجلات",
+    "module": "الوحدة",
+    "clearFilters": "مسح عوامل التصفية"
+  },
+  "AuditTrailCom": {
+    "exportedTheFirst5000": "صُدّرت أول 5,000 حدث مطابق. ضيّق التصفية لتصدير الباقي.",
+    "exportDownloadedThisExportHas": "تم تنزيل التصدير. سُجل في سجل التدقيق.",
+    "auditTrail": "سجل التدقيق",
+    "aReadOnlyRecordOf": "سجل للقراءة فقط يبين من فعل ماذا ومتى. يكتب الخادم الأحداث ولا يمكن تعديلها أو حذفها.",
+    "exporting": "جارٍ التصدير…",
+    "exportForAuditor": "تصدير للمدقق",
+    "loadingAuditEvents": "جارٍ تحميل أحداث التدقيق…",
+    "noAuditEventsMatchThese": "لا توجد أحداث تدقيق تطابق عوامل التصفية."
+  },
+  "RecordHistoryDialog": {
+    "recordHistory": "تاريخ السجل",
+    "everyRecordedChangeNewestFirst": "· كل تغيير مسجل، الأحدث أولًا",
+    "loadingHistory": "جارٍ تحميل التاريخ…",
+    "noHistoryHasBeenRecorded": "لم يُسجل تاريخ لهذا السجل."
+  },
+  "msg": {
+    "fieldsChanged_zero": "لم يتغير أي حقل:",
+    "fieldsChanged_one": "تغيّر حقل واحد:",
+    "fieldsChanged_two": "تغيّر حقلان:",
+    "fieldsChanged_few": "تغيّرت {{count}} حقول:",
+    "fieldsChanged_many": "تغيّر {{count}} حقلًا:",
+    "fieldsChanged_other": "تغيّر {{count}} حقل:",
+    "events_zero": "لا أحداث",
+    "events_one": "حدث واحد",
+    "events_two": "حدثان",
+    "events_few": "{{count}} أحداث",
+    "events_many": "{{count}} حدثًا",
+    "events_other": "{{count}} حدث"
+  }
+}

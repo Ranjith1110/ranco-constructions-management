@@ -2755,3 +2755,6 @@ html:has(.cms-shell) body {
 :root.dark .bg-rose-500\/15 {
     background-color: var(--cms-danger-bg);
 }
+
+/* Compact figures ("₹25 L") keep their own reading order inside right-to-left pages. */
+[dir="rtl"] .cms-stat-value { direction: ltr; text-align: right; }

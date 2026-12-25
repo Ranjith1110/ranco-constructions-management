@@ -1,4 +1,5 @@
 import { formatINRCompact } from '../leads/leadFormat';
+import { activeLocale } from '../../../i18n/format';
 
 export { formatINRCompact };
 
@@ -29,5 +30,5 @@ export const formatBytes = (bytes) => {
 
 export const formatDateTime = (value) => {
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+    return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString(activeLocale('en-GB'), { dateStyle: 'short', timeStyle: 'short' });
 };

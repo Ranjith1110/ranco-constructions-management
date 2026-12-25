@@ -1,0 +1,61 @@
+{
+  "AccessLegend": {
+    "succeedsButReturnsNoEligible": "Succeeds but returns no eligible records.",
+    "accessLegend": "Access legend"
+  },
+  "JourneyCanvas": {
+    "dragToPanCtrlScroll": "Drag to pan · Ctrl + scroll or +/− to zoom · arrow keys to move between steps",
+    "canvasControls": "Canvas controls",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitToView": "Fit to view",
+    "resetView": "Reset view",
+    "roleJourneyCanvas": "Role journey canvas"
+  },
+  "JourneyNode": {
+    "allowed": "Allowed",
+    "limited": "Limited",
+    "refused": "Refused",
+    "unverified": "Unverified",
+    "empty": "Empty"
+  },
+  "RoleJourney": {
+    "journeyFor": "Journey for {{label}}",
+    "scope": "Scope:"
+  },
+  "RoleMatrix": {
+    "searchActions": "Search actions",
+    "searchActions2": "Search actions…",
+    "module": "Module",
+    "accessStatus": "Access status",
+    "quickFilters": "Quick filters",
+    "loadingMatrix": "Loading matrix…",
+    "noActionsMatchTheseFilters": "No actions match these filters.",
+    "actions": "{{action_count}} actions · {{value}}",
+    "roleAccessMatrix": "Role access matrix",
+    "noServerApi": "no server API"
+  },
+  "StepDetailPanel": {
+    "selectAStepOnThe": "Select a step on the journey to see its actions and access.",
+    "stepDetails": "Step details",
+    "step": "Step {{number}}",
+    "screen": "Screen:",
+    "noIndividualActionsAreDefined": "No individual actions are defined for this step.",
+    "scope": "Scope:",
+    "noServerApi": "No server API",
+    "implemented": "Implemented"
+  },
+  "WorkflowCom": {
+    "workflow": "Workflow",
+    "whatEachRoleCanDo": "What each role can do today, taken from how the server behaves. This page only shows access; it cannot change it.",
+    "roleSummary": "Role summary",
+    "loadingJourney": "Loading journey…"
+  },
+  "workflowFormat": {
+    "allowed": "Allowed",
+    "limited": "Limited",
+    "emptyResult": "Empty result",
+    "refused": "Refused",
+    "unverified": "Unverified"
+  }
+}

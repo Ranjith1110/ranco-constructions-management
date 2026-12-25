@@ -1,16 +1,17 @@
 import { FiAlignLeft, FiMail, FiMapPin, FiMessageCircle, FiPhone, FiUsers } from 'react-icons/fi';
+import { tr } from '../../../i18n';
 
 // Frontend view of the server's vocabulary (server/utils/leadConstants.js is the authority; ids must match).
 
 export const STAGES = [
-    { id: 'new', label: 'New', dot: 'bg-(--cms-brand)' },
-    { id: 'contacted', label: 'Contacted', dot: 'bg-(--cms-muted)' },
-    { id: 'qualified', label: 'Qualified', dot: 'bg-(--cms-paid)' },
-    { id: 'site_visit', label: 'Site Visit', dot: 'bg-amber-500' },
-    { id: 'proposal_sent', label: 'Proposal Sent', dot: 'bg-orange-500' },
-    { id: 'negotiation', label: 'Negotiation', dot: 'bg-fuchsia-500' },
-    { id: 'won', label: 'Won · Convert', dot: 'bg-emerald-500' },
-    { id: 'lost', label: 'Lost', dot: 'bg-rose-500' },
+    { id: 'new', get label() { return tr('leads:leadConstants.new'); }, dot: 'bg-(--cms-brand)' },
+    { id: 'contacted', get label() { return tr('leads:leadConstants.contacted'); }, dot: 'bg-(--cms-muted)' },
+    { id: 'qualified', get label() { return tr('leads:leadConstants.qualified'); }, dot: 'bg-(--cms-paid)' },
+    { id: 'site_visit', get label() { return tr('leads:leadConstants.siteVisit'); }, dot: 'bg-amber-500' },
+    { id: 'proposal_sent', get label() { return tr('leads:leadConstants.proposalSent'); }, dot: 'bg-orange-500' },
+    { id: 'negotiation', get label() { return tr('leads:leadConstants.negotiation'); }, dot: 'bg-fuchsia-500' },
+    { id: 'won', get label() { return tr('common:shared.wonConvert'); }, dot: 'bg-emerald-500' },
+    { id: 'lost', get label() { return tr('common:shared.lost'); }, dot: 'bg-rose-500' },
 ];
 export const ACTIVE_STAGE_IDS = STAGES.slice(0, 6).map((stage) => stage.id);
 export const stageById = (id) => STAGES.find((stage) => stage.id === id);
@@ -18,12 +19,12 @@ export const stageLabel = (id) => stageById(id)?.label ?? id;
 export const isClosedStage = (id) => id === 'won' || id === 'lost';
 
 export const ACTIVITY_TYPES = [
-    { id: 'call', label: 'Call', icon: FiPhone, placeholder: 'What did you discuss?' },
-    { id: 'whatsapp', label: 'WhatsApp', icon: FiMessageCircle, placeholder: 'Summarize your conversation.' },
-    { id: 'email', label: 'Email', icon: FiMail, placeholder: 'Record the email discussion.' },
-    { id: 'meeting', label: 'Meeting', icon: FiUsers, placeholder: 'Meeting notes and outcomes.' },
-    { id: 'site_visit', label: 'Site Visit', icon: FiMapPin, placeholder: 'Site visit notes — plot size, access, soil, requirements.' },
-    { id: 'note', label: 'Note', icon: FiAlignLeft, placeholder: 'Add a note about this lead.' },
+    { id: 'call', get label() { return tr('common:shared.call'); }, icon: FiPhone, get placeholder() { return tr('leads:leadConstants.whatDidYouDiscuss'); } },
+    { id: 'whatsapp', get label() { return tr('common:shared.whatsapp'); }, icon: FiMessageCircle, get placeholder() { return tr('leads:leadConstants.summarizeYourConversation'); } },
+    { id: 'email', get label() { return tr('common:shared.email'); }, icon: FiMail, get placeholder() { return tr('leads:leadConstants.recordTheEmailDiscussion'); } },
+    { id: 'meeting', get label() { return tr('leads:leadConstants.meeting'); }, icon: FiUsers, get placeholder() { return tr('leads:leadConstants.meetingNotesAndOutcomes'); } },
+    { id: 'site_visit', get label() { return tr('leads:leadConstants.siteVisit'); }, icon: FiMapPin, get placeholder() { return tr('leads:leadConstants.siteVisitNotesPlotSize'); } },
+    { id: 'note', get label() { return tr('leads:leadConstants.note'); }, icon: FiAlignLeft, get placeholder() { return tr('leads:leadConstants.addANoteAboutThis'); } },
 ];
 
 // Used until the server's /leads/options answer arrives, and as the Add Lead defaults.

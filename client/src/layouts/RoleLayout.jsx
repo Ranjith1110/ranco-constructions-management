@@ -9,16 +9,20 @@ import PermissionProvider from '../components/common/permissions/PermissionProvi
 import { usePermissions } from '../components/common/permissions/permissionContext';
 import { permissionForScreen, restrictWorkspace } from '../components/common/permissions/permissionRules';
 import WorkspaceLayout from './WorkspaceLayout';
+import { tr, useLanguage } from '../i18n';
 
 const RESTRICTABLE = ['admin', 'project_manager', 'site_engineer', 'accountant', 'procurement_officer'];
 
-const NoAccess = ({ home }) => (
+const NoAccess = ({ home }) => {
+    useLanguage();
+    return (
     <div className="cms-panel mx-auto mt-6 max-w-md p-6 text-center">
-        <h1 className="text-lg font-bold text-(--cms-ink)">You do not have access to this page</h1>
-        <p className="mt-2 text-[13px] text-(--cms-muted)">Ask your system administrator if you need it.</p>
-        <Link to={home} className="cms-button mt-4 inline-flex" data-variant="secondary">Go to Dashboard</Link>
+        <h1 className="text-lg font-bold text-(--cms-ink)">{tr('common:RoleLayout.youDoNotHaveAccess')}</h1>
+        <p className="mt-2 text-[13px] text-(--cms-muted)">{tr('common:RoleLayout.askYourSystemAdministratorIf')}</p>
+        <Link to={home} className="cms-button mt-4 inline-flex" data-variant="secondary">{tr('common:RoleLayout.goToDashboard')}</Link>
     </div>
 );
+};
 
 // A company without access to business data gets user management (administrators) and its own branding, nothing else.
 // The server refuses the rest; this only keeps the screens in step with it.
@@ -28,15 +32,19 @@ const brandingOnly = (config) => ({
     bottomNavigation: config.bottomNavigation.filter((path) => path === '/users'),
 });
 
-const NoCompanyData = ({ company, users }) => (
+const NoCompanyData = ({ company, users }) => {
+    useLanguage();
+    return (
     <div className="cms-panel mx-auto mt-6 max-w-md p-6 text-center">
-        <h1 className="text-lg font-bold text-(--cms-ink)">{company ?? 'Your company'}</h1>
-        <p className="mt-2 text-[13px] text-(--cms-muted)">Business modules are not yet available to your company.</p>
-        {users && <Link to={users} className="cms-button mt-4 inline-flex" data-variant="secondary">Manage users</Link>}
+        <h1 className="text-lg font-bold text-(--cms-ink)">{company ?? tr('common:RoleLayout.yourCompany')}</h1>
+        <p className="mt-2 text-[13px] text-(--cms-muted)">{tr('common:RoleLayout.businessModulesAreNotYet')}</p>
+        {users && <Link to={users} className="cms-button mt-4 inline-flex" data-variant="secondary">{tr('common:RoleLayout.manageUsers')}</Link>}
     </div>
 );
+};
 
 const Workspace = ({ role }) => {
+    useLanguage();
     const { user } = useAuth();
     const { can } = usePermissions();
     const { pathname } = useLocation();
@@ -64,6 +72,7 @@ const Workspace = ({ role }) => {
 
 // Rendered only inside ProtectedRoute, so a signed-in user whose role owns this workspace is always present.
 const RoleLayout = ({ role }) => {
+    useLanguage();
     const { user } = useAuth();
     return (
         <PermissionProvider userId={user.id} enabled={RESTRICTABLE.includes(user.role)}>

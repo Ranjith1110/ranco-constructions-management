@@ -1,0 +1,18 @@
+{
+  "SearchPalette": {
+    "recent": "الأخيرة",
+    "goTo": "الانتقال إلى",
+    "screensAndActions": "الشاشات والإجراءات",
+    "searchRecordsAndScreens": "ابحث في السجلات والشاشات…",
+    "searchRecordsAndScreens2": "البحث في السجلات والشاشات",
+    "closeSearch": "إغلاق البحث",
+    "filterByCategory": "تصفية حسب الفئة",
+    "results": "النتائج",
+    "clearAll": "مسح الكل",
+    "seeMore": "عرض المزيد",
+    "removeFromRecentSearches": "إزالة {{title}} من عمليات البحث الأخيرة",
+    "searching": "جارٍ البحث…",
+    "typeAtLeast2Characters": "اكتب حرفين على الأقل للبحث في السجلات.",
+    "noResultsFor": "لا توجد نتائج لـ «{{typed}}»."
+  }
+}

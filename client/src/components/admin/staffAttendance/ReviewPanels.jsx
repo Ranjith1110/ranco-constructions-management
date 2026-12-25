@@ -5,12 +5,15 @@ import { messageOf, useResource } from '../../common/projects/projectHooks';
 import { textareaClasses } from '../../common/projects/projectStyles';
 import { LEAVE_TYPE_LABEL, REQUEST_TONE, longDate } from '../../common/attendance/attendanceFormat';
 import { staffApi } from './staffApi';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 const FILTERS = ['pending', 'approved', 'rejected', 'cancelled', ''];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 /** Approve or reject one request. Leave also needs a Paid / Unpaid classification; a rejection needs a reason. */
 const DecisionDialog = ({ kind, item, decision, onClose, onDone }) => {
+    useLanguage();
     const [payClass, setPayClass] = useState(kind === 'leave' && item.leave_type === 'unpaid' ? 'unpaid' : '');
     const [notes, setNotes] = useState('');
     const [busy, setBusy] = useState(false);
@@ -25,15 +28,15 @@ const DecisionDialog = ({ kind, item, decision, onClose, onDone }) => {
         } catch (err) { setError(messageOf(err)); setBusy(false); }
     };
     return (
-        <Dialog id="review-decision" title={`${approve ? 'Approve' : 'Reject'} ${kind === 'leave' ? 'leave request' : 'site-visit request'}`} onClose={busy ? () => {} : onClose}
-            footer={<><Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Saving…' : approve ? 'Approve' : 'Reject'} variant={approve ? 'primary' : 'danger'} onClick={submit} disabled={busy || (kind === 'leave' && approve && !payClass) || (!approve && !notes.trim())} /></>}>
+        <Dialog id="review-decision" title={`${approve ? tr('common:more.t7b2c7f14') : tr('common:more.t2b03b592')} ${kind === 'leave' ? tr('common:more.td9206cb6') : tr('common:more.t0b243f1a')}`} onClose={busy ? () => {} : onClose}
+            footer={<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('common:shared.saving') : approve ? tr('common:shared.approve') : tr('common:shared.reject')} variant={approve ? 'primary' : 'danger'} onClick={submit} disabled={busy || (kind === 'leave' && approve && !payClass) || (!approve && !notes.trim())} /></>}>
             <p className="font-semibold text-(--cms-ink)">{item.user_name}</p>
             <p className="text-xs text-(--cms-muted)">{kind === 'leave' ? `${LEAVE_TYPE_LABEL[item.leave_type]} · ${longDate(item.from_date)}${item.to_date !== item.from_date ? ` to ${longDate(item.to_date)}` : ''} · ${item.days} day(s)` : `${longDate(item.visit_date)} · ${item.purpose}`}</p>
             {kind === 'leave' && approve && (
-                <SelectField label="Paid or unpaid" required value={payClass} onChange={setPayClass} placeholder="Choose" options={[{ value: 'paid', label: 'Paid leave' }, { value: 'unpaid', label: 'Unpaid leave' }]} />
+                <SelectField label={tr('attendance:ReviewPanels.paidOrUnpaid')} required value={payClass} onChange={setPayClass} placeholder={tr('attendance:ReviewPanels.choose')} options={[{ value: 'paid', label: tr('attendance:ReviewPanels.paidLeave') }, { value: 'unpaid', label: tr('attendance:ReviewPanels.unpaidLeave') }]} />
             )}
-            {kind === 'leave' && approve && <p className="text-xs text-(--cms-muted)">This only classifies the leave. Salary is not changed automatically; no deduction policy has been approved.</p>}
-            <label className="flex flex-col gap-1.5 text-xs font-semibold text-(--cms-ink-2)">{approve ? 'Notes (optional)' : 'Reason for rejecting'}
+            {kind === 'leave' && approve && <p className="text-xs text-(--cms-muted)">{tr('attendance:ReviewPanels.thisOnlyClassifiesTheLeave')}</p>}
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-(--cms-ink-2)">{approve ? tr('common:shared.notesOptional') : tr('attendance:ReviewPanels.reasonForRejecting')}
                 <textarea rows={3} maxLength={300} className={`${textareaClasses} font-normal`} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
             <FormError message={error} />
         </Dialog>
@@ -41,6 +44,7 @@ const DecisionDialog = ({ kind, item, decision, onClose, onDone }) => {
 };
 
 const ReviewList = ({ kind }) => {
+    useLanguage();
     const [status, setStatus] = useState('pending');
     const [acting, setActing] = useState(null);
     const load = kind === 'leave' ? staffApi.leaves : staffApi.visits;
@@ -48,11 +52,11 @@ const ReviewList = ({ kind }) => {
     const items = data ? (kind === 'leave' ? data.leaves : data.requests) : [];
     return (
         <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap gap-1" role="group" aria-label="Filter requests">
-                {FILTERS.map((s) => <button key={s || 'all'} type="button" className="cms-button" data-variant={status === s ? 'primary' : 'secondary'} onClick={() => setStatus(s)}>{s ? `${cap(s)}${data?.counts?.[s] !== undefined ? ` (${data.counts[s]})` : ''}` : 'All'}</button>)}
+            <div className="flex flex-wrap gap-1" role="group" aria-label={tr('attendance:ReviewPanels.filterRequests')}>
+                {FILTERS.map((s) => <button key={s || 'all'} type="button" className="cms-button" data-variant={status === s ? 'primary' : 'secondary'} onClick={() => setStatus(s)}>{s ? `${cap(s)}${data?.counts?.[s] !== undefined ? ` (${data.counts[s]})` : ''}` : tr('common:shared.all')}</button>)}
             </div>
-            {error && !data ? <ErrorNotice message={error} onRetry={reload} /> : !data ? <p role="status" className="text-[13px] text-(--cms-muted)">Loading…</p> : items.length === 0 ? (
-                <EmptyPanel title="Nothing to review">{status === 'pending' ? 'There are no requests waiting for a decision.' : 'No requests match this filter.'}</EmptyPanel>
+            {error && !data ? <ErrorNotice message={error} onRetry={reload} /> : !data ? <p role="status" className="text-[13px] text-(--cms-muted)">{tr('common:shared.loading')}</p> : items.length === 0 ? (
+                <EmptyPanel title={tr('attendance:ReviewPanels.nothingToReview')}>{status === 'pending' ? tr('attendance:ReviewPanels.thereAreNoRequestsWaiting') : tr('attendance:ReviewPanels.noRequestsMatchThisFilter')}</EmptyPanel>
             ) : (
                 <ul className="m-0 grid list-none gap-2 p-0">
                     {items.map((r) => (
@@ -61,11 +65,11 @@ const ReviewList = ({ kind }) => {
                                 <p className="font-semibold text-(--cms-ink)">{r.user_name}{r.employee_id ? ` · ${r.employee_id}` : ''}</p>
                                 <p className="text-xs text-(--cms-ink-2)">{kind === 'leave' ? `${LEAVE_TYPE_LABEL[r.leave_type]} · ${longDate(r.from_date)}${r.to_date !== r.from_date ? ` to ${longDate(r.to_date)}` : ''}${r.half_day ? ' (half day)' : ''} · ${r.days} day(s)${r.pay_class ? ` · ${r.pay_class}` : ''}` : `${longDate(r.visit_date)} · ${r.purpose} · ${r.location_text}${r.project_name ? ` · ${r.project_name}` : ''}`}</p>
                                 <p className="mt-1 break-words text-xs text-(--cms-muted)">{r.reason}{r.notes ? ` (${r.notes})` : ''}</p>
-                                {r.reviewed_at && <p className="mt-1 text-xs text-(--cms-muted)">{cap(r.status)} by {r.reviewed_by_name ?? 'an administrator'} on {longDate(r.reviewed_at)}{r.review_notes ? `: ${r.review_notes}` : ''}</p>}
+                                {r.reviewed_at && <p className="mt-1 text-xs text-(--cms-muted)">{tr('attendance:msg.reviewedBy', { status: cap(r.status), name: r.reviewed_by_name ?? tr('attendance:msg.anAdministrator'), date: longDate(r.reviewed_at) })}{r.review_notes ? `: ${r.review_notes}` : ''}</p>}
                             </div>
                             <div className="flex shrink-0 flex-wrap items-center gap-2">
-                                <Badge tone={REQUEST_TONE[r.status]}>{cap(r.status)}</Badge>
-                                {r.status === 'pending' && <><Button text="Approve" variant="primary" onClick={() => setActing({ item: r, decision: 'approve' })} /><Button text="Reject" variant="secondary" onClick={() => setActing({ item: r, decision: 'reject' })} /></>}
+                                <Badge tone={REQUEST_TONE[r.status]}>{tv(cap(r.status))}</Badge>
+                                {r.status === 'pending' && <><Button text={tr('common:shared.approve')} variant="primary" onClick={() => setActing({ item: r, decision: 'approve' })} /><Button text={tr('common:shared.reject')} variant="secondary" onClick={() => setActing({ item: r, decision: 'reject' })} /></>}
                             </div>
                         </li>
                     ))}
@@ -76,5 +80,11 @@ const ReviewList = ({ kind }) => {
     );
 };
 
-export const LeaveReview = () => <ReviewList kind="leave" />;
-export const SiteVisitReview = () => <ReviewList kind="visit" />;
+export const LeaveReview = () => {
+    useLanguage();
+    return <ReviewList kind="leave" />;
+};
+export const SiteVisitReview = () => {
+    useLanguage();
+    return <ReviewList kind="visit" />;
+};

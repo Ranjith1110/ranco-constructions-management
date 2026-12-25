@@ -1,8 +1,10 @@
 import { useParams } from 'react-router-dom';
 import { FiArrowLeft, FiBox } from 'react-icons/fi';
 import { useExit, useRole } from '../roleContext';
+import { tr, useLanguage } from '../../../i18n';
 
 const ProjectDrawingViewerCom = () => {
+    useLanguage();
     const exit = useExit();
     const { id } = useParams();
     const { persona } = useRole();
@@ -16,18 +18,18 @@ const ProjectDrawingViewerCom = () => {
                     onClick={() => exit(`/projects/${id}`)}
                     className="flex items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-ink) transition-colors"
                 >
-                    <FiArrowLeft size={14} /> Back
+                    <FiArrowLeft size={14} className="rtl:-scale-x-100" /> {tr('projects:ProjectDrawingViewerCom.back')}
                 </button>
 
-                <div className="text-right">
+                <div className="text-end">
                     <p className="text-xs font-semibold text-(--cms-muted)">
-                        PROJECT #{id || '34'}
+                        {tr('projects:ProjectDrawingViewerCom.project')}{id || '34'}
                         {persona && (
                             <> · {persona.title.toUpperCase()}: <span className="text-(--cms-ink-2)">{persona.name.toUpperCase()}</span></>
                         )}
                     </p>
                     <h1 className="text-(--cms-ink)">
-                        3D Drawing Viewer
+                        {tr('projects:ProjectDrawingViewerCom.3dDrawingViewer')}
                     </h1>
                 </div>
             </div>
@@ -41,11 +43,11 @@ const ProjectDrawingViewerCom = () => {
                     </div>
 
                     <h2 className="text-[16px] font-bold text-(--cms-ink) mb-2">
-                        Upload a 3D model
+                        {tr('projects:ProjectDrawingViewerCom.uploadA3dModel')}
                     </h2>
 
                     <p className="text-[12px] font-medium text-(--cms-muted)">
-                        GLB or GLTF — up to 100 MB. Camera presets, pin annotations, and free orbit will appear once the model loads.
+                        {tr('projects:ProjectDrawingViewerCom.glbOrGltfUpTo')}
                     </p>
 
                 </div>

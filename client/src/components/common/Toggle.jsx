@@ -1,3 +1,4 @@
+import { tv } from '../../i18n/values';
 const Toggle = ({
     checked,
     onChange,
@@ -25,14 +26,14 @@ const Toggle = ({
             />
             <span
                 aria-hidden="true"
-                className={`absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded-full bg-(--cms-on-brand) shadow-sm transition-transform duration-150 ease-out ${
+                className={`absolute start-[3px] top-[3px] h-3.5 w-3.5 rounded-full bg-(--cms-on-brand) shadow-sm transition-transform duration-150 ease-out ${
                     checked ? 'translate-x-4' : 'translate-x-0'
                 }`}
             />
         </span>
         {(label || description) && (
             <span className="flex min-w-0 flex-col leading-tight">
-                {label && <span className="text-[13px] font-medium text-(--cms-ink)">{label}</span>}
+                {label && <span className="text-[13px] font-medium text-(--cms-ink)">{tv(label)}</span>}
                 {description && <span className={`text-[12.5px] text-(--cms-muted) ${label ? 'mt-0.5' : 'mt-px'}`}>{description}</span>}
             </span>
         )}

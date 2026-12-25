@@ -1,0 +1,18 @@
+{
+  "SearchPalette": {
+    "recent": "हाल के",
+    "goTo": "यहाँ जाएँ",
+    "screensAndActions": "स्क्रीन और कार्रवाइयाँ",
+    "searchRecordsAndScreens": "रिकॉर्ड और स्क्रीन खोजें…",
+    "searchRecordsAndScreens2": "रिकॉर्ड और स्क्रीन खोजें",
+    "closeSearch": "खोज बंद करें",
+    "filterByCategory": "श्रेणी से फ़िल्टर करें",
+    "results": "परिणाम",
+    "clearAll": "सब साफ़ करें",
+    "seeMore": "और देखें",
+    "removeFromRecentSearches": "{{title}} को हाल की खोजों से हटाएँ",
+    "searching": "खोज रहे हैं…",
+    "typeAtLeast2Characters": "रिकॉर्ड खोजने के लिए कम से कम 2 अक्षर लिखें।",
+    "noResultsFor": "“{{typed}}” के लिए कोई परिणाम नहीं।"
+  }
+}

@@ -10,6 +10,8 @@ import InventoryTransfers from './InventoryTransfers';
 import InventoryApprovals from './InventoryApprovals';
 import InventoryMasters from './InventoryMasters';
 import { usePermissions } from '../permissions/permissionContext';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 const TABS = [
     ['stock', 'Stock'], ['receive', 'Receive'], ['movement', 'Issue or transfer'], ['issues', 'Issue log'],
@@ -26,6 +28,7 @@ const capabilities = (role) => ({
 });
 
 const InventoryCom = () => {
+    useLanguage();
     const { user } = useAuth();
     const { can } = usePermissions();
     const base = capabilities(user?.role);
@@ -38,12 +41,12 @@ const InventoryCom = () => {
     const common = { notify, refreshKey, onChanged, canSeeCost: cap.canSeeCost };
 
     return (
-        <section className="cms-page flex min-w-0 flex-col" aria-label="Inventory">
+        <section className="cms-page flex min-w-0 flex-col" aria-label={tr('inventory:InventoryCom.inventory')}>
             <LeadToast toast={toast} />
-            <header className="cms-feature-header"><h1>Inventory</h1></header>
-            <nav aria-label="Inventory sections" className="cms-tabs">
+            <header className="cms-feature-header"><h1>{tr('inventory:InventoryCom.inventory')}</h1></header>
+            <nav aria-label={tr('inventory:InventoryCom.inventorySections')} className="cms-tabs">
                 {TABS.map(([id, label]) => (
-                    <button key={id} type="button" className="cms-tab shrink-0 border-b-2 border-transparent" aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
+                    <button key={id} type="button" className="cms-tab shrink-0 border-b-2 border-transparent" aria-pressed={tab === id} onClick={() => setTab(id)}>{tv(label)}</button>
                 ))}
             </nav>
             <div className="min-w-0 pt-4">
@@ -51,7 +54,7 @@ const InventoryCom = () => {
                 {tab === 'receive' && <InventoryReceive key={refreshKey} notify={notify} canReceive={cap.canReceive} isAdmin={cap.isAdmin} isEngineer={cap.isEngineer} />}
                 {tab === 'movement' && (cap.canMove
                     ? <InventoryMovement notify={notify} onChanged={onChanged} isAdmin={cap.isAdmin} />
-                    : <p className="cms-panel p-4 text-[13px] text-(--cms-muted)">Your role can view stock but cannot issue or transfer material.</p>)}
+                    : <p className="cms-panel p-4 text-[13px] text-(--cms-muted)">{tr('inventory:InventoryCom.yourRoleCanViewStock')}</p>)}
                 {tab === 'issues' && <InventoryIssueLog {...common} canReturn={cap.canMove} />}
                 {tab === 'transfers' && <InventoryTransfers {...common} />}
                 {tab === 'approvals' && <InventoryApprovals {...common} />}

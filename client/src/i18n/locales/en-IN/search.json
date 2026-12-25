@@ -1,0 +1,18 @@
+{
+  "SearchPalette": {
+    "recent": "Recent",
+    "goTo": "Go to",
+    "screensAndActions": "Screens and actions",
+    "searchRecordsAndScreens": "Search records and screens…",
+    "searchRecordsAndScreens2": "Search records and screens",
+    "closeSearch": "Close search",
+    "filterByCategory": "Filter by category",
+    "results": "Results",
+    "clearAll": "Clear all",
+    "seeMore": "See more",
+    "removeFromRecentSearches": "Remove {{title}} from recent searches",
+    "searching": "Searching…",
+    "typeAtLeast2Characters": "Type at least 2 characters to search records.",
+    "noResultsFor": "No results for “{{typed}}”."
+  }
+}

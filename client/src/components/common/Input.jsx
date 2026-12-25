@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { tv } from '../../i18n/values';
 
 const Input = ({
     label,
@@ -20,7 +21,7 @@ const Input = ({
         <div className={`cms-field ${className}`}>
             {label && (
                 <label htmlFor={inputId} className="cms-field-label">
-                    {label}{props.required && <span className="cms-required ms-0.5" aria-hidden="true">*</span>}
+                    {tv(label)}{props.required && <span className="cms-required ms-0.5" aria-hidden="true">*</span>}
                 </label>
             )}
             <div className="cms-field-control" data-invalid={Boolean(error)} data-disabled={disabled}>

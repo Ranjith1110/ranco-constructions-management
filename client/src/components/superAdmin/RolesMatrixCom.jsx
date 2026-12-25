@@ -7,12 +7,15 @@ import CompanyPicker from './CompanyPicker';
 import IndividualAccess from './IndividualAccess';
 import PermissionMatrix from './PermissionMatrix';
 import { companyApi } from './superAdminApi';
+import { tr, useLanguage } from '../../i18n';
+import { tv } from '../../i18n/values';
 
 const VIEWS = [['roles', 'Role permissions'], ['people', 'Individual people'], ['explorer', 'Access explorer']];
-const permissionBadge = (c) => ({ on: c.permissions_customized, text: c.permissions_customized ? 'Custom permissions' : 'Default permissions' });
+const permissionBadge = (c) => ({ on: c.permissions_customized, text: c.permissions_customized ? tr('superAdmin:RolesMatrixCom.customPermissions') : tr('superAdmin:RolesMatrixCom.defaultPermissions') });
 const avatar = (c) => <CompanyAvatar company={c} />;
 
 const RolesMatrixCom = () => {
+    useLanguage();
     const [view, setView] = useState('roles');
     const [companies, setCompanies] = useState(null);
     const [selected, setSelected] = useState(null); // never chosen automatically
@@ -38,7 +41,7 @@ const RolesMatrixCom = () => {
     };
     const open = (next) => {
         if (next === view) return;
-        if (dirty.current && !window.confirm('Discard the changes you have not saved?')) return;
+        if (dirty.current && !window.confirm(tr('superAdmin:RolesMatrixCom.discardTheChangesYouHave'))) return;
         dirty.current = false;
         setView(next);
     };
@@ -46,21 +49,21 @@ const RolesMatrixCom = () => {
     return (
         <div className="cms-page flex w-full min-w-0 flex-col gap-4">
             <div className="cms-feature-header flex flex-col gap-1">
-                <h1 className="text-(--cms-ink)">All Roles Matrix</h1>
+                <h1 className="text-(--cms-ink)">{tr('superAdmin:RolesMatrixCom.allRolesMatrix')}</h1>
             </div>
 
-            {error && <div role="alert" className="flex items-center justify-between gap-3 text-[13px] text-(--cms-danger)"><span>{error}</span><Button text="Retry" variant="secondary" onClick={() => refresh()} /></div>}
-            {companies === null ? !error && <p className="text-sm text-(--cms-muted)">Loading companies…</p>
+            {error && <div role="alert" className="flex items-center justify-between gap-3 text-[13px] text-(--cms-danger)"><span>{error}</span><Button text={tr('common:shared.retry')} variant="secondary" onClick={() => refresh()} /></div>}
+            {companies === null ? !error && <p className="text-sm text-(--cms-muted)">{tr('superAdmin:RolesMatrixCom.loadingCompanies')}</p>
                 : <CompanyPicker companies={companies} selected={selected} onSelect={select} badge={permissionBadge} avatar={avatar} />}
 
-            {!company ? companies !== null && <p className="text-sm text-(--cms-muted)">Select a company to configure its role permissions.</p> : (
+            {!company ? companies !== null && <p className="text-sm text-(--cms-muted)">{tr('superAdmin:RolesMatrixCom.selectACompanyToConfigure')}</p> : (
                 <>
                     <div className="flex flex-col gap-1">
-                        <h2 className="flex items-center gap-2 text-base font-bold text-(--cms-ink)"><CompanyAvatar company={company} />Permissions for: {company.name}</h2>
-                        {!company.data_access && <p className="text-[13px] text-(--cms-muted)">This company has no access to business data yet, so its users cannot open business modules whatever is ticked here. The settings are kept for when it does.</p>}
+                        <h2 className="flex items-center gap-2 text-base font-bold text-(--cms-ink)"><CompanyAvatar company={company} />{tr('superAdmin:RolesMatrixCom.permissionsFor', { name: company.name })}</h2>
+                        {!company.data_access && <p className="text-[13px] text-(--cms-muted)">{tr('superAdmin:RolesMatrixCom.thisCompanyHasNoAccess')}</p>}
                     </div>
-                    <div role="tablist" aria-label="View" className="flex flex-wrap gap-2">
-                        {VIEWS.map(([key, label]) => <button key={key} role="tab" type="button" aria-selected={view === key} className="cms-button" data-variant={view === key ? 'primary' : 'secondary'} onClick={() => open(key)}>{label}</button>)}
+                    <div role="tablist" aria-label={tr('common:shared.view')} className="flex flex-wrap gap-2">
+                        {VIEWS.map(([key, label]) => <button key={key} role="tab" type="button" aria-selected={view === key} className="cms-button" data-variant={view === key ? 'primary' : 'secondary'} onClick={() => open(key)}>{tv(label)}</button>)}
                     </div>
                     {view === 'roles' && <PermissionMatrix key={company.id} companyId={company.id} onDirtyChange={onDirtyChange} onSaved={refresh} />}
                     {view === 'people' && <IndividualAccess key={company.id} companyId={company.id} onDirtyChange={onDirtyChange} />}
@@ -69,8 +72,8 @@ const RolesMatrixCom = () => {
             )}
 
             {pending && (
-                <Shell id="matrix-switch-title" title="Discard unsaved changes?" confirmText="Discard" confirmVariant="danger" onCancel={() => setPending(null)} onConfirm={() => { dirty.current = false; setSelected(pending); setPending(null); }}>
-                    <p>The changes you have not saved for <strong>{company?.name}</strong> will be lost.</p>
+                <Shell id="matrix-switch-title" title={tr('superAdmin:RolesMatrixCom.discardUnsavedChanges')} confirmText={tr('common:more.t36fff63c')} confirmVariant="danger" onCancel={() => setPending(null)} onConfirm={() => { dirty.current = false; setSelected(pending); setPending(null); }}>
+                    <p>{tr('superAdmin:RolesMatrixCom.theChangesYouHaveNot')} <strong>{company?.name}</strong> {tr('superAdmin:RolesMatrixCom.willBeLost')}</p>
                 </Shell>
             )}
         </div>

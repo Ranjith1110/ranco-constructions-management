@@ -1,0 +1,30 @@
+{
+  "NotificationCenterCom": {
+    "notifications": "सूचनाएँ",
+    "allCaughtUp": "सब देख लिया गया",
+    "show": "दिखाएँ",
+    "allTypes": "सभी प्रकार",
+    "searchNotifications": "सूचनाएँ खोजें",
+    "nothingMatches": "कुछ भी मेल नहीं खाता",
+    "noNotifications": "कोई सूचना नहीं",
+    "changeTheFiltersOrThe": "अन्य सूचनाएँ देखने के लिए फ़िल्टर या खोज बदलें।",
+    "youWillBeToldHere": "जब किसी चीज़ पर आपका ध्यान चाहिए, यहाँ बताया जाएगा।"
+  },
+  "NotificationRow": {
+    "unread": "(अपठित)",
+    "general": "सामान्य",
+    "open": "खोलें",
+    "markRead": "पढ़ा हुआ चिह्नित करें",
+    "markRead2": "पढ़ा हुआ चिह्नित करें: {{title}}",
+    "archive": "संग्रहित करें: {{title}}"
+  },
+  "notificationFormat": {
+    "changeOrders": "परिवर्तन आदेश",
+    "estimates": "अनुमान",
+    "vendorsAndPurchasing": "विक्रेता और खरीद",
+    "inventory": "इन्वेंटरी",
+    "assets": "परिसंपत्तियाँ",
+    "account": "खाता",
+    "justNow": "अभी-अभी"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "NotificationCenterCom": {
+    "notifications": "Notifications",
+    "allCaughtUp": "All caught up",
+    "show": "Show",
+    "allTypes": "All types",
+    "searchNotifications": "Search notifications",
+    "nothingMatches": "Nothing matches",
+    "noNotifications": "No notifications",
+    "changeTheFiltersOrThe": "Change the filters or the search to see other notifications.",
+    "youWillBeToldHere": "You will be told here when something needs your attention."
+  },
+  "NotificationRow": {
+    "unread": "(unread)",
+    "general": "General",
+    "open": "Open",
+    "markRead": "Mark read",
+    "markRead2": "Mark read: {{title}}",
+    "archive": "Archive: {{title}}"
+  },
+  "notificationFormat": {
+    "changeOrders": "Change orders",
+    "estimates": "Estimates",
+    "vendorsAndPurchasing": "Vendors and purchasing",
+    "inventory": "Inventory",
+    "assets": "Assets",
+    "account": "Account",
+    "justNow": "Just now"
+  }
+}

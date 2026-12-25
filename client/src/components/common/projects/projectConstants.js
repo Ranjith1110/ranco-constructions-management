@@ -1,24 +1,25 @@
+import { tr } from '../../../i18n';
 // Stored values (must match server/utils/projectConstants.js) and how they read on screen.
 export const PROJECT_STATUSES = ['Planning', 'Ongoing', 'On Hold', 'Completed', 'Cancelled'];
 
 export const PHASE_STATUSES = [
-    { value: 'not_started', label: 'Not Started' },
-    { value: 'in_progress', label: 'In Progress' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'on_hold', label: 'On Hold' },
+    { value: 'not_started', get label() { return tr('projects:projectConstants.notStarted'); } },
+    { value: 'in_progress', get label() { return tr('projects:projectConstants.inProgress'); } },
+    { value: 'completed', get label() { return tr('common:shared.completed'); } },
+    { value: 'on_hold', get label() { return tr('projects:projectConstants.onHold'); } },
 ];
 export const TRACKING_STATUSES = [
-    { value: 'on_track', label: 'On Track' },
-    { value: 'delayed', label: 'Delayed' },
-    { value: 'blocked', label: 'Blocked' },
+    { value: 'on_track', get label() { return tr('projects:projectConstants.onTrack'); } },
+    { value: 'delayed', get label() { return tr('projects:projectConstants.delayed'); } },
+    { value: 'blocked', get label() { return tr('projects:projectConstants.blocked'); } },
 ];
 export const DOCUMENT_CATEGORIES = [
-    { value: 'drawing', label: 'Drawing' },
-    { value: 'contract', label: 'Contract' },
-    { value: 'permit', label: 'Permit' },
-    { value: 'report', label: 'Report' },
-    { value: 'photo', label: 'Photo' },
-    { value: 'other', label: 'Other' },
+    { value: 'drawing', get label() { return tr('projects:projectConstants.drawing'); } },
+    { value: 'contract', get label() { return tr('common:shared.contract'); } },
+    { value: 'permit', get label() { return tr('projects:projectConstants.permit'); } },
+    { value: 'report', get label() { return tr('projects:projectConstants.report'); } },
+    { value: 'photo', get label() { return tr('projects:projectConstants.photo'); } },
+    { value: 'other', get label() { return tr('projects:projectConstants.other'); } },
 ];
 
 const labelOf = (list) => (value) => list.find((item) => item.value === value)?.label ?? value;
@@ -47,22 +48,22 @@ export const healthClass = (health) => TONES[{ on_track: 'success', delayed: 'wa
 export const PAYMENT_MODES = ['Cash', 'Bank Transfer', 'UPI', 'Cheque', 'Card', 'Other'];
 
 export const CHANGE_ORDER_STATUS = {
-    draft: { label: 'Draft', tone: 'neutral' },
-    pending_review: { label: 'Pending Client Review', tone: 'warning' },
-    approved: { label: 'Approved', tone: 'success' },
-    rejected: { label: 'Rejected', tone: 'danger' },
-    revision_requested: { label: 'Revision Requested', tone: 'info' },
+    draft: { get label() { return tr('common:shared.draft'); }, tone: 'neutral' },
+    pending_review: { get label() { return tr('projects:projectConstants.pendingClientReview'); }, tone: 'warning' },
+    approved: { get label() { return tr('common:shared.approved'); }, tone: 'success' },
+    rejected: { get label() { return tr('common:shared.rejected'); }, tone: 'danger' },
+    revision_requested: { get label() { return tr('projects:projectConstants.revisionRequested'); }, tone: 'info' },
 };
 
 export const CO_CATEGORIES = ['Client Modification', 'Design Change', 'Additional Work', 'Site Condition', 'Material Change', 'Scope Reduction', 'Other'];
 
 export const SUBCONTRACT_STATUS = {
-    draft: { label: 'Draft', tone: 'neutral' },
-    executed: { label: 'Executed', tone: 'info' },
-    in_progress: { label: 'In Progress', tone: 'warning' },
-    completed: { label: 'Completed', tone: 'success' },
-    closed: { label: 'Closed', tone: 'neutral' },
+    draft: { get label() { return tr('common:shared.draft'); }, tone: 'neutral' },
+    executed: { get label() { return tr('projects:projectConstants.executed'); }, tone: 'info' },
+    in_progress: { get label() { return tr('projects:projectConstants.inProgress'); }, tone: 'warning' },
+    completed: { get label() { return tr('common:shared.completed'); }, tone: 'success' },
+    closed: { get label() { return tr('projects:projectConstants.closed'); }, tone: 'neutral' },
 };
 export const SUBCONTRACT_NEXT = { executed: 'in_progress', in_progress: 'completed', completed: 'closed' };
-export const PAYMENT_STATUS = { not_applicable: { label: '—', tone: 'neutral' }, unpaid: { label: 'Unpaid', tone: 'danger' }, partial: { label: 'Partially Paid', tone: 'warning' }, paid: { label: 'Paid', tone: 'success' } };
-export const INSURANCE_STATUS = { valid: { label: 'Insured', tone: 'success' }, expiring: { label: 'Expiring soon', tone: 'warning' }, expired: { label: 'Insurance expired', tone: 'danger' }, missing: { label: 'No insurance on record', tone: 'danger' } };
+export const PAYMENT_STATUS = { not_applicable: { label: '—', tone: 'neutral' }, unpaid: { get label() { return tr('common:shared.unpaid'); }, tone: 'danger' }, partial: { get label() { return tr('projects:projectConstants.partiallyPaid'); }, tone: 'warning' }, paid: { get label() { return tr('common:shared.paid'); }, tone: 'success' } };
+export const INSURANCE_STATUS = { valid: { get label() { return tr('projects:projectConstants.insured'); }, tone: 'success' }, expiring: { get label() { return tr('projects:projectConstants.expiringSoon'); }, tone: 'warning' }, expired: { get label() { return tr('projects:projectConstants.insuranceExpired'); }, tone: 'danger' }, missing: { get label() { return tr('projects:projectConstants.noInsuranceOnRecord'); }, tone: 'danger' } };

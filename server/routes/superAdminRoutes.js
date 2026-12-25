@@ -6,6 +6,7 @@ import { recordAudit } from '../models/authModel.js';
 import { uploadLogo } from '../middleware/uploadMiddleware.js';
 import * as branding from '../services/brandingService.js';
 import * as users from '../services/userService.js';
+import * as languages from '../services/languageService.js';
 import { handler, ip } from '../utils/controllerHelpers.js';
 import { HttpError } from '../utils/httpError.js';
 import { sendLogo } from '../utils/sendLogo.js';
@@ -52,5 +53,10 @@ router.get('/companies/:companyId/branding', handler(async (req, res) => res.jso
 router.put('/companies/:companyId/branding', uploadLogo, handler(async (req, res) => res.json(await branding.save(req.user, req.params.companyId, config(req), req.file, ip(req)))));
 router.post('/companies/:companyId/branding/reset', handler(async (req, res) => res.json(await branding.reset(req.user, req.params.companyId, req.body, ip(req)))));
 router.get('/companies/:companyId/logo', handler(async (req, res) => sendLogo(res, await branding.companyLogo(req.params.companyId))));
+
+// Language management. Super Admin only, by the guard at the top of this router.
+router.get('/languages', handler(async (req, res) => res.json(await languages.overview())));
+router.put('/languages/platform', handler(async (req, res) => res.json(await languages.savePlatform(req.user, req.body, ip(req)))));
+router.put('/languages/companies/:companyId', handler(async (req, res) => res.json(await languages.saveCompany(req.user, req.params.companyId, req.body, ip(req)))));
 
 export default router;

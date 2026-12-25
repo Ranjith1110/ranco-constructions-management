@@ -8,13 +8,19 @@ import { Dialog, ErrorNotice, FormError, SelectField } from '../projects/project
 import { textareaClasses } from '../projects/projectStyles';
 import { estimateApi } from './estimateApi';
 import { INR, WORK_TYPES } from './estimateFormat';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
-const Area = ({ label, value, onChange, rows = 2 }) => (
-    <label className="text-xs font-semibold text-(--cms-ink-2)">{label}<textarea rows={rows} className={`${textareaClasses} mt-1.5 font-normal`} value={value ?? ''} onChange={(e) => onChange(e.target.value)} maxLength={4000} /></label>
+const Area = ({ label, value, onChange, rows = 2 }) => {
+    useLanguage();
+    return (
+    <label className="text-xs font-semibold text-(--cms-ink-2)">{tv(label)}<textarea rows={rows} className={`${textareaClasses} mt-1.5 font-normal`} value={value ?? ''} onChange={(e) => onChange(e.target.value)} maxLength={4000} /></label>
 );
+};
 
 /** Add / edit one BOQ item. The server computes amounts; the line preview below only mirrors Quantity x Rate. */
 export const ItemDialog = ({ estimateId, item, scopeId, units, canCost, onClose, onSaved }) => {
+    useLanguage();
     const [f, setF] = useState({ item_code: item?.item_code ?? '', description: item?.description ?? '', specification: item?.specification ?? '', unit: item?.unit ?? units[0], quantity: item?.needs_quantity ? '' : item?.quantity ?? '', selling_rate: item?.needs_selling ? '' : item?.selling_rate ?? '', cost_rate: item?.needs_cost ? '' : item?.cost_rate ?? '', work_type: item?.work_type ?? '', covers_codes: item?.covers_codes ?? '', tax_rate: item?.tax_rate ?? '' });
     const set = (k) => (e) => setF((c) => ({ ...c, [k]: e.target ? e.target.value : e }));
     const { busy, error, run } = useSubmit(onClose);
@@ -29,34 +35,35 @@ export const ItemDialog = ({ estimateId, item, scopeId, units, canCost, onClose,
         onSaved();
     });
     return (
-        <Dialog id="boq-item" title={item ? 'Edit BOQ item' : 'Add BOQ item'} wide onClose={onClose} footer={(<><Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Saving…' : 'Save item'} onClick={save} disabled={busy} /></>)}>
+        <Dialog id="boq-item" title={item ? tr('estimates:BoqDialogs.editBoqItem') : tr('estimates:BoqDialogs.addBoqItem')} wide onClose={onClose} footer={(<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('common:shared.saving') : tr('estimates:BoqDialogs.saveItem')} onClick={save} disabled={busy} /></>)}>
             <div className="grid gap-3 sm:grid-cols-3">
-                <Input label="Item code" value={f.item_code} onChange={set('item_code')} maxLength={40} />
-                <div className="sm:col-span-2"><Input label="Description" required value={f.description} onChange={set('description')} maxLength={500} /></div>
-                <SelectField label="Unit" required value={f.unit} onChange={set('unit')} options={units.map((u) => ({ value: u, label: u }))} />
-                <Input label="Quantity" required type="number" min="0" step="0.001" value={f.quantity} onChange={set('quantity')} />
-                <Input label="Selling rate (₹)" required type="number" min="0" step="0.01" value={f.selling_rate} onChange={set('selling_rate')} />
-                {canCost && <Input label="Internal cost rate (₹)" type="number" min="0" step="0.01" value={f.cost_rate} onChange={set('cost_rate')} helperText="Never shown to the client" />}
-                <Input label="Tax %" type="number" min="0" max="100" step="0.01" value={f.tax_rate} onChange={set('tax_rate')} />
+                <Input label={tr('estimates:BoqDialogs.itemCode')} value={f.item_code} onChange={set('item_code')} maxLength={40} />
+                <div className="sm:col-span-2"><Input label={tr('common:shared.description')} required value={f.description} onChange={set('description')} maxLength={500} /></div>
+                <SelectField label={tr('common:shared.unit')} required value={f.unit} onChange={set('unit')} options={units.map((u) => ({ value: u, label: u }))} />
+                <Input label={tr('common:shared.quantity')} required type="number" min="0" step="0.001" value={f.quantity} onChange={set('quantity')} />
+                <Input label={tr('estimates:BoqDialogs.sellingRate')} required type="number" min="0" step="0.01" value={f.selling_rate} onChange={set('selling_rate')} />
+                {canCost && <Input label={tr('estimates:BoqDialogs.internalCostRate')} type="number" min="0" step="0.01" value={f.cost_rate} onChange={set('cost_rate')} helperText={tr('common:more.t357bebd2')} />}
+                <Input label={tr('common:shared.tax')} type="number" min="0" max="100" step="0.01" value={f.tax_rate} onChange={set('tax_rate')} />
             </div>
-            <Area label="Specification" value={f.specification} onChange={set('specification')} />
+            <Area label={tr('estimates:BoqDialogs.specification')} value={f.specification} onChange={set('specification')} />
             <div className="grid gap-3 sm:grid-cols-2">
-                <SelectField label="Work type" value={f.work_type} onChange={set('work_type')} placeholder="Not specified" options={WORK_TYPES} />
-                {f.work_type === 'supply_install' && <Input label="Material items it already includes (codes)" value={f.covers_codes} onChange={set('covers_codes')} maxLength={500} helperText="Comma-separated item codes; they must not be priced separately" />}
+                <SelectField label={tr('estimates:BoqDialogs.workType')} value={f.work_type} onChange={set('work_type')} placeholder={tr('common:shared.notSpecified')} options={WORK_TYPES} />
+                {f.work_type === 'supply_install' && <Input label={tr('estimates:BoqDialogs.materialItemsItAlreadyIncludes')} value={f.covers_codes} onChange={set('covers_codes')} maxLength={500} helperText={tr('common:more.t2fafd815')} />}
             </div>
-            <p className="text-[13px] text-(--cms-muted)">Selling amount ≈ {INR((Number(f.quantity) || 0) * (Number(f.selling_rate) || 0))}. The server calculates the saved amounts and totals.</p>
+            <p className="text-[13px] text-(--cms-muted)">{tr('estimates:BoqDialogs.sellingAmountTheServerCalculates', { value: INR((Number(f.quantity) || 0) * (Number(f.selling_rate) || 0)) })}</p>
             <FormError message={error} />
         </Dialog>
     );
 };
 
 export const GroupDialog = ({ estimateId, group, onClose, onSaved }) => {
+    useLanguage();
     const [name, setName] = useState(group?.name ?? '');
     const { busy, error, run } = useSubmit(onClose);
     const save = () => run(async () => { if (group) await estimateApi.updateGroup(estimateId, group.id, { name }); else await estimateApi.createGroup(estimateId, { name }); onSaved(); });
     return (
-        <Dialog id="boq-group" title={group ? 'Rename group' : 'Add BOQ group'} onClose={onClose} footer={(<><Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Saving…' : 'Save'} onClick={save} disabled={busy || !name.trim()} /></>)}>
-            <Input label="Group name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Engineering, Procurement, Construction…" maxLength={150} />
+        <Dialog id="boq-group" title={group ? tr('estimates:BoqDialogs.renameGroup') : tr('estimates:BoqDialogs.addBoqGroup')} onClose={onClose} footer={(<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('common:shared.saving') : tr('common:shared.save')} onClick={save} disabled={busy || !name.trim()} /></>)}>
+            <Input label={tr('estimates:BoqDialogs.groupName')} required value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('estimates:BoqDialogs.engineeringProcurementConstruction')} maxLength={150} />
             <FormError message={error} />
         </Dialog>
     );
@@ -64,6 +71,7 @@ export const GroupDialog = ({ estimateId, group, onClose, onSaved }) => {
 
 /** Scope of Work: title, description, specifications, inclusions, exclusions, assumptions, notes, and the optional project phase link. */
 export const ScopeDialog = ({ estimateId, scope, groupId, linkedProject, phaseOnly, onClose, onSaved }) => {
+    useLanguage();
     const phases = useResource((signal) => (linkedProject ? projectApi.phases(linkedProject, signal) : Promise.resolve({ phases: [] })), [linkedProject]);
     const [f, setF] = useState({ title: scope?.title ?? '', description: scope?.description ?? '', specifications: scope?.specifications ?? '', inclusions: scope?.inclusions ?? '', exclusions: scope?.exclusions ?? '', assumptions: scope?.assumptions ?? '', notes: scope?.notes ?? '', phase_id: scope?.phase_id ? String(scope.phase_id) : '' });
     const set = (k) => (v) => setF((c) => ({ ...c, [k]: v }));
@@ -75,17 +83,17 @@ export const ScopeDialog = ({ estimateId, scope, groupId, linkedProject, phaseOn
         onSaved();
     });
     return (
-        <Dialog id="boq-scope" title={scope ? (phaseOnly ? 'Link scope to a phase' : 'Edit scope of work') : 'Add scope of work'} wide onClose={onClose} footer={(<><Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Saving…' : 'Save scope'} onClick={save} disabled={busy} /></>)}>
+        <Dialog id="boq-scope" title={scope ? (phaseOnly ? tr('estimates:BoqDialogs.linkScopeToAPhase') : tr('estimates:BoqDialogs.editScopeOfWork')) : tr('estimates:BoqDialogs.addScopeOfWork')} wide onClose={onClose} footer={(<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('common:shared.saving') : tr('estimates:BoqDialogs.saveScope')} onClick={save} disabled={busy} /></>)}>
             {phases.error && <ErrorNotice message={phases.error} onRetry={phases.reload} />}
             {!phaseOnly && <>
-                <Input label="Scope title" required value={f.title} onChange={(e) => set('title')(e.target.value)} maxLength={200} />
-                <Area label="Description" value={f.description} onChange={set('description')} />
-                <Area label="Specifications" value={f.specifications} onChange={set('specifications')} />
-                <div className="grid gap-3 sm:grid-cols-2"><Area label="Inclusions" value={f.inclusions} onChange={set('inclusions')} /><Area label="Exclusions" value={f.exclusions} onChange={set('exclusions')} /></div>
-                <Area label="Assumptions" value={f.assumptions} onChange={set('assumptions')} />
-                <Area label="Internal notes" value={f.notes} onChange={set('notes')} />
+                <Input label={tr('estimates:BoqDialogs.scopeTitle')} required value={f.title} onChange={(e) => set('title')(e.target.value)} maxLength={200} />
+                <Area label={tr('common:shared.description')} value={f.description} onChange={set('description')} />
+                <Area label={tr('estimates:BoqDialogs.specifications')} value={f.specifications} onChange={set('specifications')} />
+                <div className="grid gap-3 sm:grid-cols-2"><Area label={tr('estimates:BoqDialogs.inclusions')} value={f.inclusions} onChange={set('inclusions')} /><Area label={tr('estimates:BoqDialogs.exclusions')} value={f.exclusions} onChange={set('exclusions')} /></div>
+                <Area label={tr('estimates:BoqDialogs.assumptions')} value={f.assumptions} onChange={set('assumptions')} />
+                <Area label={tr('estimates:BoqDialogs.internalNotes')} value={f.notes} onChange={set('notes')} />
             </>}
-            {scope && linkedProject && <SelectField label="Linked project phase" value={f.phase_id} onChange={set('phase_id')} placeholder="Not linked" options={(phases.data?.phases ?? []).map((p) => ({ value: String(p.id), label: p.name }))} />}
+            {scope && linkedProject && <SelectField label={tr('estimates:BoqDialogs.linkedProjectPhase')} value={f.phase_id} onChange={set('phase_id')} placeholder={tr('estimates:BoqDialogs.notLinked')} options={(phases.data?.phases ?? []).map((p) => ({ value: String(p.id), label: p.name }))} />}
             <FormError message={error} />
         </Dialog>
     );
@@ -93,6 +101,7 @@ export const ScopeDialog = ({ estimateId, scope, groupId, linkedProject, phaseOn
 
 /** Propose a revision to a frozen item: previous values are shown, the new values are entered, a reason is mandatory. */
 export const RevisionDialog = ({ estimateId, item, canCost, onClose, onSaved }) => {
+    useLanguage();
     const key = useRef(newRequestKey());
     const [f, setF] = useState({ quantity: String(item.quantity), selling_rate: String(item.selling_rate), cost_rate: String(item.cost_rate ?? ''), reason: '' });
     const set = (k) => (e) => setF((c) => ({ ...c, [k]: e.target.value }));
@@ -101,15 +110,15 @@ export const RevisionDialog = ({ estimateId, item, canCost, onClose, onSaved }) 
     const dq = Number(f.quantity) - item.quantity;
     const dc = Number(f.quantity) * Number(f.selling_rate) - item.quantity * item.selling_rate;
     return (
-        <Dialog id="boq-revision" title={`Propose revision · ${item.description}`} onClose={onClose} footer={(<><Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Submitting…' : 'Propose revision'} onClick={save} disabled={busy || !f.reason.trim()} /></>)}>
-            <p className="text-[13px] text-(--cms-muted)">Approved baseline: {item.baseline_quantity ?? item.quantity} × {INR(item.baseline_selling_rate ?? item.selling_rate)}. Current: {item.quantity} × {INR(item.selling_rate)}.</p>
+        <Dialog id="boq-revision" title={tr('estimates:BoqDialogs.proposeRevision', { description: item.description })} onClose={onClose} footer={(<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('common:shared.submitting') : tr('estimates:BoqDialogs.proposeRevision2')} onClick={save} disabled={busy || !f.reason.trim()} /></>)}>
+            <p className="text-[13px] text-(--cms-muted)">{tr('estimates:msg.baselineCurrent', { baseline: `${item.baseline_quantity ?? item.quantity} × ${INR(item.baseline_selling_rate ?? item.selling_rate)}`, current: `${item.quantity} × ${INR(item.selling_rate)}` })}</p>
             <div className="grid gap-3 sm:grid-cols-3">
-                <Input label="Proposed quantity" type="number" min="0" step="0.001" value={f.quantity} onChange={set('quantity')} />
-                <Input label="Proposed selling rate" type="number" min="0" step="0.01" value={f.selling_rate} onChange={set('selling_rate')} />
-                {canCost && <Input label="Proposed cost rate" type="number" min="0" step="0.01" value={f.cost_rate} onChange={set('cost_rate')} />}
+                <Input label={tr('estimates:BoqDialogs.proposedQuantity')} type="number" min="0" step="0.001" value={f.quantity} onChange={set('quantity')} />
+                <Input label={tr('estimates:BoqDialogs.proposedSellingRate')} type="number" min="0" step="0.01" value={f.selling_rate} onChange={set('selling_rate')} />
+                {canCost && <Input label={tr('estimates:BoqDialogs.proposedCostRate')} type="number" min="0" step="0.01" value={f.cost_rate} onChange={set('cost_rate')} />}
             </div>
-            <p className="text-[13px] text-(--cms-muted)">Impact preview — quantity {dq >= 0 ? '+' : ''}{dq}, commercial {dc >= 0 ? '+' : ''}{INR(dc)} (before tax). Nothing changes until an admin approves.</p>
-            <Area label="Reason" value={f.reason} onChange={(v) => setF((c) => ({ ...c, reason: v }))} />
+            <p className="text-[13px] text-(--cms-muted)">{tr('estimates:msg.impact', { quantity: `${dq >= 0 ? '+' : ''}${dq}`, commercial: `${dc >= 0 ? '+' : ''}${INR(dc)}` })}</p>
+            <Area label={tr('common:shared.reason')} value={f.reason} onChange={(v) => setF((c) => ({ ...c, reason: v }))} />
             <FormError message={error} />
         </Dialog>
     );
@@ -117,29 +126,31 @@ export const RevisionDialog = ({ estimateId, item, canCost, onClose, onSaved }) 
 
 /** Approve (optionally linking an existing change order that carries the commercial effect) or reject a proposed revision. */
 export const DecisionDialog = ({ estimateId, revision, projectId, onClose, onSaved }) => {
+    useLanguage();
     const cos = useResource((signal) => (projectId ? projectApi.changeOrders(projectId, {}, signal) : Promise.resolve({ change_orders: [] })), [projectId]);
     const [note, setNote] = useState('');
     const [co, setCo] = useState('');
     const { busy, error, run } = useSubmit(onClose);
     const decide = (d) => run(async () => { await estimateApi.decideRevision(estimateId, revision.id, d, { note: note || undefined, change_order_id: d === 'approve' && co ? Number(co) : undefined }); onSaved(); });
     return (
-        <Dialog id="boq-decision" title={`REV-${revision.rev_no} · ${revision.item_label}`} onClose={onClose} footer={(<><Button text="Reject" variant="danger" onClick={() => decide('reject')} disabled={busy || !note.trim()} /><Button text={busy ? 'Working…' : 'Approve revision'} onClick={() => decide('approve')} disabled={busy} /></>)}>
+        <Dialog id="boq-decision" title={tr('estimates:BoqDialogs.rev', { rev_no: revision.rev_no, item_label: revision.item_label })} onClose={onClose} footer={(<><Button text={tr('common:shared.reject')} variant="danger" onClick={() => decide('reject')} disabled={busy || !note.trim()} /><Button text={busy ? tr('common:shared.working') : tr('estimates:BoqDialogs.approveRevision')} onClick={() => decide('approve')} disabled={busy} /></>)}>
             <p className="text-[13px]">{revision.reason}</p>
-            <p className="text-[13px] text-(--cms-muted)">Commercial impact {INR(revision.commercial_impact)} · quantity impact {revision.quantity_impact}. Approving changes the BOQ only; the project contract changes through its Change Order.</p>
+            <p className="text-[13px] text-(--cms-muted)">{tr('estimates:BoqDialogs.commercialImpactQuantityImpactApproving', { commercial_impact: INR(revision.commercial_impact), quantity_impact: revision.quantity_impact })}</p>
             {cos.error && <ErrorNotice message={cos.error} onRetry={cos.reload} />}
-            <SelectField label="Link the change order that carries this variation (optional)" value={co} onChange={setCo} placeholder="No change order linked" options={(cos.data?.change_orders ?? []).map((c) => ({ value: String(c.id), label: `${c.ref ?? `CO-${c.id}`} ${c.title ?? ''}`.trim() }))} />
-            <Area label="Decision note (required to reject)" value={note} onChange={setNote} />
+            <SelectField label={tr('estimates:BoqDialogs.linkTheChangeOrderThat')} value={co} onChange={setCo} placeholder={tr('estimates:BoqDialogs.noChangeOrderLinked')} options={(cos.data?.change_orders ?? []).map((c) => ({ value: String(c.id), label: `${c.ref ?? `CO-${c.id}`} ${c.title ?? ''}`.trim() }))} />
+            <Area label={tr('estimates:BoqDialogs.decisionNoteRequiredToReject')} value={note} onChange={setNote} />
             <FormError message={error} />
         </Dialog>
     );
 };
 
 export const ActionDialog = ({ title, needsNote, confirmText, onConfirm, onClose }) => {
+    useLanguage();
     const [note, setNote] = useState('');
     const { busy, error, run } = useSubmit(onClose);
     return (
-        <Dialog id="est-action" title={title} onClose={onClose} footer={(<><Button text="Back" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Working…' : confirmText} onClick={() => run(() => onConfirm(note || undefined))} disabled={busy || (needsNote && !note.trim())} /></>)}>
-            <Area label={needsNote ? 'Reason (required)' : 'Note (optional)'} value={note} onChange={setNote} />
+        <Dialog id="est-action" title={title} onClose={onClose} footer={(<><Button text={tr('estimates:BoqDialogs.back')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('common:shared.working') : confirmText} onClick={() => run(() => onConfirm(note || undefined))} disabled={busy || (needsNote && !note.trim())} /></>)}>
+            <Area label={needsNote ? tr('common:shared.reasonRequired') : tr('estimates:BoqDialogs.noteOptional')} value={note} onChange={setNote} />
             <FormError message={error} />
         </Dialog>
     );
@@ -147,6 +158,7 @@ export const ActionDialog = ({ title, needsNote, confirmText, onConfirm, onClose
 
 /** Convert an approved estimate: create a new project (default) or link an existing project of the same client. */
 export const ConvertDialog = ({ estimate, onClose, onDone }) => {
+    useLanguage();
     const key = useRef(newRequestKey());
     const projects = useResource((signal) => projectApi.list({ client_id: estimate.client_id, limit: 100 }, signal), [estimate.client_id]);
     const [mode, setMode] = useState('create');
@@ -159,16 +171,16 @@ export const ConvertDialog = ({ estimate, onClose, onDone }) => {
         onDone(r);
     });
     return (
-        <Dialog id="est-convert" title="Convert to project" onClose={onClose} footer={(<><Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? 'Converting…' : 'Convert and freeze BOQ'} onClick={go} disabled={busy || (mode === 'link' && !f.project_id)} /></>)}>
-            <p className="text-[13px]">The contract value (grand total including tax) becomes the project budget, the internal cost budget stays on the estimate, and the approved BOQ is frozen. No phases are created automatically.</p>
-            <SelectField label="Project" value={mode} onChange={setMode} options={[{ value: 'create', label: 'Create a new project for this client' }, { value: 'link', label: 'Link an existing project of this client' }]} />
+        <Dialog id="est-convert" title={tr('estimates:BoqDialogs.convertToProject')} onClose={onClose} footer={(<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} /><Button text={busy ? tr('estimates:BoqDialogs.converting') : tr('estimates:BoqDialogs.convertAndFreezeBoq')} onClick={go} disabled={busy || (mode === 'link' && !f.project_id)} /></>)}>
+            <p className="text-[13px]">{tr('estimates:BoqDialogs.theContractValueGrandTotal')}</p>
+            <SelectField label={tr('common:shared.project')} value={mode} onChange={setMode} options={[{ value: 'create', label: tr('estimates:BoqDialogs.createANewProjectFor') }, { value: 'link', label: tr('estimates:BoqDialogs.linkAnExistingProjectOf') }]} />
             {mode === 'create' ? (
-                <div className="grid gap-3 sm:grid-cols-2"><Input label="Project name" value={f.name} onChange={set('name')} /><Input label="Location" value={f.location} onChange={set('location')} /><Input label="Planned start" type="date" value={f.planned_start} onChange={set('planned_start')} /><Input label="Planned end" type="date" value={f.planned_end} onChange={set('planned_end')} /></div>
+                <div className="grid gap-3 sm:grid-cols-2"><Input label={tr('common:shared.projectName')} value={f.name} onChange={set('name')} /><Input label={tr('common:shared.location')} value={f.location} onChange={set('location')} /><Input label={tr('common:shared.plannedStart')} type="date" value={f.planned_start} onChange={set('planned_start')} /><Input label={tr('common:shared.plannedEnd')} type="date" value={f.planned_end} onChange={set('planned_end')} /></div>
             ) : (
                 <>
                     {projects.error && <ErrorNotice message={projects.error} onRetry={projects.reload} />}
-                    <SelectField label="Existing project" value={f.project_id} onChange={set('project_id')} placeholder="Choose a project" options={(projects.data?.projects ?? []).map((p) => ({ value: String(p.id), label: p.name }))} />
-                    <p className="text-[13px] text-(--cms-muted)">An existing project budget is never overwritten; only an empty budget receives the contract value.</p>
+                    <SelectField label={tr('estimates:BoqDialogs.existingProject')} value={f.project_id} onChange={set('project_id')} placeholder={tr('common:shared.chooseAProject')} options={(projects.data?.projects ?? []).map((p) => ({ value: String(p.id), label: p.name }))} />
+                    <p className="text-[13px] text-(--cms-muted)">{tr('estimates:BoqDialogs.anExistingProjectBudgetIs')}</p>
                 </>
             )}
             <FormError message={error} />

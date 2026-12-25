@@ -1,0 +1,61 @@
+{
+  "AccessLegend": {
+    "succeedsButReturnsNoEligible": "ينجح لكنه لا يعيد أي سجلات مؤهلة.",
+    "accessLegend": "دليل رموز الصلاحيات"
+  },
+  "JourneyCanvas": {
+    "dragToPanCtrlScroll": "اسحب للتحريك · Ctrl + التمرير أو +/− للتكبير · مفاتيح الأسهم للتنقل بين الخطوات",
+    "canvasControls": "عناصر التحكم في اللوحة",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير",
+    "fitToView": "ملاءمة العرض",
+    "resetView": "إعادة تعيين العرض",
+    "roleJourneyCanvas": "لوحة مسار الدور"
+  },
+  "JourneyNode": {
+    "allowed": "مسموح",
+    "limited": "محدود",
+    "refused": "مرفوض",
+    "unverified": "غير متحقق منه",
+    "empty": "فارغ"
+  },
+  "RoleJourney": {
+    "journeyFor": "مسار {{label}}",
+    "scope": "النطاق:"
+  },
+  "RoleMatrix": {
+    "searchActions": "البحث في الإجراءات",
+    "searchActions2": "ابحث في الإجراءات…",
+    "module": "الوحدة",
+    "accessStatus": "حالة الصلاحية",
+    "quickFilters": "عوامل تصفية سريعة",
+    "loadingMatrix": "جارٍ تحميل المصفوفة…",
+    "noActionsMatchTheseFilters": "لا توجد إجراءات تطابق عوامل التصفية.",
+    "actions": "{{action_count}} إجراءات · {{value}}",
+    "roleAccessMatrix": "مصفوفة صلاحيات الأدوار",
+    "noServerApi": "لا توجد واجهة خادم"
+  },
+  "StepDetailPanel": {
+    "selectAStepOnThe": "اختر خطوة من المسار لرؤية إجراءاتها وصلاحياتها.",
+    "stepDetails": "تفاصيل الخطوة",
+    "step": "الخطوة {{number}}",
+    "screen": "الشاشة:",
+    "noIndividualActionsAreDefined": "لا توجد إجراءات محددة لهذه الخطوة.",
+    "scope": "النطاق:",
+    "noServerApi": "لا توجد واجهة خادم",
+    "implemented": "مُنفَّذ"
+  },
+  "WorkflowCom": {
+    "workflow": "سير العمل",
+    "whatEachRoleCanDo": "ما يستطيع كل دور فعله اليوم وفق سلوك الخادم. تعرض هذه الصفحة الصلاحيات فقط ولا تغيرها.",
+    "roleSummary": "ملخص الدور",
+    "loadingJourney": "جارٍ تحميل المسار…"
+  },
+  "workflowFormat": {
+    "allowed": "مسموح",
+    "limited": "محدود",
+    "emptyResult": "نتيجة فارغة",
+    "refused": "مرفوض",
+    "unverified": "غير متحقق منه"
+  }
+}

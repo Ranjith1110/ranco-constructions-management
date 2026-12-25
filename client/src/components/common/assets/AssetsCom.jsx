@@ -13,10 +13,12 @@ import { useLeadToast } from '../leads/leadHooks';
 import LeadToast from '../leads/LeadToast';
 import { assetCaps } from './assetConstants';
 import { usePermissions } from '../permissions/permissionContext';
+import { tr, useLanguage } from '../../../i18n';
 
 const TABS = ['REGISTER', 'USAGE', 'MAINTENANCE', 'COST'];
 
 const AssetsCom = () => {
+    useLanguage();
     const { persona, capabilities } = useRole();
     const { user } = useAuth();
     const { toast, notify } = useLeadToast();
@@ -37,14 +39,14 @@ const AssetsCom = () => {
             {/* 1. HEADER */}
             <div className="cms-feature-header flex flex-col gap-1">
                 <p className="mb-1 text-xs font-medium text-(--cms-muted)">
-                    Operations<PersonaSuffix />
+                    {tr('assets:AssetsCom.operations')}<PersonaSuffix />
                 </p>
                 <h1 className="flex items-center gap-3 text-(--cms-ink)">
-                    Assets
+                    {tr('assets:AssetsCom.assets')}
                 </h1>
                 <PersonaLine className="mt-1 text-xs font-medium text-(--cms-muted)" />
                 <p className={`${persona ? 'mt-1' : 'mt-2'} text-[12px] font-medium text-(--cms-muted)`}>
-                    Owned and rented machines. Daily usage is logged from each project's Equipment tab.
+                    {tr('assets:AssetsCom.ownedAndRentedMachinesDaily')}
                 </p>
             </div>
 

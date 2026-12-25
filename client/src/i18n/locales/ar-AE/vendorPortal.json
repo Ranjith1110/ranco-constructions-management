@@ -1,0 +1,15 @@
+{
+  "VendorBidInvitationsCom": {
+    "cementAndSteelSupply": "توريد الإسمنت والحديد",
+    "brickAndAggregateSupply": "توريد الطوب والركام",
+    "equipmentRental": "تأجير المعدات",
+    "bidInvitations": "دعوات تقديم العطاءات",
+    "bidInvitations2": "دعوات العطاءات",
+    "searchBidInvitations": "البحث في دعوات العطاءات",
+    "searchInvitations": "ابحث في الدعوات…",
+    "open": "فتح",
+    "closed": "مغلق",
+    "invitation": "الدعوة",
+    "noInvitationsMatchYourFilters": "لا توجد دعوات تطابق عوامل التصفية."
+  }
+}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PASSWORD_CHANGE_EVENT, SESSION_ENDED_EVENT, setCsrfToken } from '../apiClient';
 import { authApi } from './authApi';
 import { AuthContext } from './authContext';
+import { tr, useLanguage } from '../../../i18n';
 
 // status: 'loading' (checking the existing session) | 'authenticated' | 'anonymous'
 const ANONYMOUS = { status: 'anonymous', user: null };
@@ -9,6 +10,7 @@ const ANONYMOUS = { status: 'anonymous', user: null };
 // The single provider for authentication state. The browser holds no tokens it can read: the session is an HttpOnly
 // cookie, so on every load the server is asked who the user is (GET /auth/me) and that answer is the identity.
 export const AuthProvider = ({ children }) => {
+    useLanguage();
     const [state, setState] = useState({ status: 'loading', user: null });
     const [notice, setNotice] = useState('');
     const restoring = useRef(null);
@@ -39,7 +41,7 @@ export const AuthProvider = ({ children }) => {
     }, [restore]);
 
     useEffect(() => {
-        const ended = () => { setNotice('Your session has ended. Please sign in again.'); clear(); };
+        const ended = () => { setNotice(tr('auth:AuthProvider.yourSessionHasEndedPlease')); clear(); };
         const mustChange = () => restore();
         // A page restored from the back/forward cache could still show a signed-out user's data; reload it instead.
         const pageshow = (event) => { if (event.persisted) window.location.reload(); };

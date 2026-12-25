@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FiExternalLink, FiMap } from 'react-icons/fi';
 import { mapBox, mapLink } from '../../../admin/company/locationHooks';
+import { tr, useLanguage } from '../../../../i18n';
 
 /**
  * One marker for one captured position. The street map is loaded from openstreetmap.org only after "View on Map" is pressed,
@@ -10,6 +11,7 @@ import { mapBox, mapLink } from '../../../admin/company/locationHooks';
 const offsets = (lat, lon, other) => ({ x: (other.longitude - lon) * 111320 * Math.cos((lat * Math.PI) / 180), y: (other.latitude - lat) * 110540 });
 
 const Plan = ({ lat, lon, accuracy, expected, radius }) => {
+    useLanguage();
     const o = offsets(lat, lon, expected);
     const span = Math.max(Math.hypot(o.x, o.y) + radius, radius * 2, accuracy ?? 0, 50);
     const scale = 56 / span;
@@ -26,6 +28,7 @@ const Plan = ({ lat, lon, accuracy, expected, radius }) => {
 };
 
 const AttendanceMap = ({ title, latitude, longitude, accuracy, expected, radius }) => {
+    useLanguage();
     const [open, setOpen] = useState(false);
     const lat = Number(latitude); const lon = Number(longitude);
     const acc = Number.isFinite(Number(accuracy)) ? Number(accuracy) : null;
@@ -33,10 +36,10 @@ const AttendanceMap = ({ title, latitude, longitude, accuracy, expected, radius 
         <div className="flex flex-col gap-2">
             <div className="overflow-hidden rounded-lg border border-(--cms-line) bg-(--cms-subtle)">
                 {open ? (
-                    <iframe title={`${title} on OpenStreetMap`} className="block h-52 w-full border-0" loading="lazy" referrerPolicy="no-referrer"
+                    <iframe title={tr('attendance:AttendanceMap.onOpenstreetmap', { title })} className="block h-52 w-full border-0" loading="lazy" referrerPolicy="no-referrer"
                         src={`https://www.openstreetmap.org/export/embed.html?bbox=${mapBox(lat, lon, Math.max(acc ?? 50, 50))}&layer=mapnik&marker=${lat},${lon}`} />
                 ) : (
-                    <svg viewBox="0 0 320 130" role="img" className="block h-auto max-h-40 w-full" aria-label={`${title}: marker at ${lat.toFixed(6)}, ${lon.toFixed(6)}`}>
+                    <svg viewBox="0 0 320 130" role="img" className="block h-auto max-h-40 w-full" aria-label={tr('attendance:AttendanceMap.markerAt', { title, value: lat.toFixed(6), value2: lon.toFixed(6) })}>
                         <defs><pattern id={`att-grid-${title.replace(/\W/g, '')}`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--cms-line)" strokeWidth="0.6" /></pattern></defs>
                         <rect width="320" height="130" fill={`url(#att-grid-${title.replace(/\W/g, '')})`} />
                         {expected && radius ? <Plan lat={lat} lon={lon} accuracy={acc} expected={expected} radius={radius} /> : (
@@ -48,12 +51,12 @@ const AttendanceMap = ({ title, latitude, longitude, accuracy, expected, radius 
                     </svg>
                 )}
             </div>
-            {expected && radius && !open && <p className="text-xs text-(--cms-muted)">● Recorded point (dashed: GPS accuracy) · ■ {expected.name}, {radius} m radius. Drawn to scale, north up.</p>}
+            {expected && radius && !open && <p className="text-xs text-(--cms-muted)">{tr('attendance:AttendanceMap.recordedPointDashedGpsAccuracy', { name: expected.name, radius })}</p>}
             <div className="flex flex-wrap gap-2">
-                <button type="button" className="cms-button" data-variant="secondary" onClick={() => setOpen((v) => !v)} aria-expanded={open}><FiMap size={14} aria-hidden="true" />{open ? 'Hide map' : 'View on Map'}</button>
-                <a className="cms-button" data-variant="secondary" href={mapLink(lat, lon)} target="_blank" rel="noopener noreferrer"><FiExternalLink size={14} aria-hidden="true" />Open in OpenStreetMap</a>
+                <button type="button" className="cms-button" data-variant="secondary" onClick={() => setOpen((v) => !v)} aria-expanded={open}><FiMap size={14} aria-hidden="true" />{open ? tr('attendance:AttendanceMap.hideMap') : tr('attendance:AttendanceMap.viewOnMap')}</button>
+                <a className="cms-button" data-variant="secondary" href={mapLink(lat, lon)} target="_blank" rel="noopener noreferrer"><FiExternalLink size={14} aria-hidden="true" />{tr('attendance:AttendanceMap.openInOpenstreetmap')}</a>
             </div>
-            {open && <p className="text-xs text-(--cms-muted)">The street map is loaded from openstreetmap.org, which receives these coordinates.</p>}
+            {open && <p className="text-xs text-(--cms-muted)">{tr('attendance:AttendanceMap.theStreetMapIsLoaded')}</p>}
         </div>
     );
 };

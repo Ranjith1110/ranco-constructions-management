@@ -1,0 +1,61 @@
+{
+  "AccessLegend": {
+    "succeedsButReturnsNoEligible": "सफल होता है पर कोई पात्र रिकॉर्ड नहीं लौटाता।",
+    "accessLegend": "पहुँच संकेत-सूची"
+  },
+  "JourneyCanvas": {
+    "dragToPanCtrlScroll": "खिसकाने के लिए खींचें · ज़ूम के लिए Ctrl + स्क्रॉल या +/− · चरणों के बीच तीर कुंजियाँ",
+    "canvasControls": "कैनवास नियंत्रण",
+    "zoomIn": "ज़ूम इन",
+    "zoomOut": "ज़ूम आउट",
+    "fitToView": "दृश्य में फ़िट करें",
+    "resetView": "दृश्य रीसेट करें",
+    "roleJourneyCanvas": "भूमिका यात्रा कैनवास"
+  },
+  "JourneyNode": {
+    "allowed": "अनुमत",
+    "limited": "सीमित",
+    "refused": "अस्वीकृत",
+    "unverified": "असत्यापित",
+    "empty": "खाली"
+  },
+  "RoleJourney": {
+    "journeyFor": "{{label}} की यात्रा",
+    "scope": "दायरा:"
+  },
+  "RoleMatrix": {
+    "searchActions": "कार्रवाइयाँ खोजें",
+    "searchActions2": "कार्रवाइयाँ खोजें…",
+    "module": "मॉड्यूल",
+    "accessStatus": "पहुँच स्थिति",
+    "quickFilters": "त्वरित फ़िल्टर",
+    "loadingMatrix": "तालिका लोड हो रही है…",
+    "noActionsMatchTheseFilters": "इन फ़िल्टर से कोई कार्रवाई मेल नहीं खाती।",
+    "actions": "{{action_count}} कार्रवाइयाँ · {{value}}",
+    "roleAccessMatrix": "भूमिका पहुँच तालिका",
+    "noServerApi": "कोई सर्वर API नहीं"
+  },
+  "StepDetailPanel": {
+    "selectAStepOnThe": "कार्रवाइयाँ और पहुँच देखने के लिए यात्रा का कोई चरण चुनें।",
+    "stepDetails": "चरण विवरण",
+    "step": "चरण {{number}}",
+    "screen": "स्क्रीन:",
+    "noIndividualActionsAreDefined": "इस चरण की कोई अलग कार्रवाई परिभाषित नहीं।",
+    "scope": "दायरा:",
+    "noServerApi": "कोई सर्वर API नहीं",
+    "implemented": "लागू"
+  },
+  "WorkflowCom": {
+    "workflow": "कार्य-प्रवाह",
+    "whatEachRoleCanDo": "आज हर भूमिका क्या कर सकती है, सर्वर के व्यवहार के अनुसार। यह पृष्ठ केवल पहुँच दिखाता है; बदल नहीं सकता।",
+    "roleSummary": "भूमिका सारांश",
+    "loadingJourney": "यात्रा लोड हो रही है…"
+  },
+  "workflowFormat": {
+    "allowed": "अनुमत",
+    "limited": "सीमित",
+    "emptyResult": "खाली परिणाम",
+    "refused": "अस्वीकृत",
+    "unverified": "असत्यापित"
+  }
+}

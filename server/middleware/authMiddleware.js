@@ -13,10 +13,10 @@ import { refusedFor } from '../services/permissionService.js';
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 // The Super Admin administers the platform, not the business: the only API areas its session can reach. Anything else,
 // including a route added later that merely requires sign-in, is refused.
-export const SUPER_ADMIN_PATHS = /^\/api\/(auth|permissions|workflow|super-admin|theme)(\/|$)/i;
+export const SUPER_ADMIN_PATHS = /^\/api\/(auth|permissions|workflow|super-admin|theme|language)(\/|$)/i;
 // Business data is not partitioned by company. A company without access to it gets sign-in, its branding and its own
 // users, and nothing else (deny by default).
-export const BRANDING_ONLY_PATHS = /^\/api\/(auth|theme|users|roles|permissions\/me)(\/|$)/i;
+export const BRANDING_ONLY_PATHS = /^\/api\/(auth|theme|language|users|roles|permissions\/me)(\/|$)/i;
 
 export const cookieOptions = () => ({
     httpOnly: true,

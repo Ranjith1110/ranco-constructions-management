@@ -5,10 +5,13 @@ import { useRolePath } from '../roleContext';
 import { STAGES } from './leadConstants';
 import { followUpInfo, formatINRCompact } from './leadFormat';
 import { usePermissions } from '../permissions/permissionContext';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 const FOLLOW_UP_TONE = { overdue: 'text-(--cms-danger)', due_today: 'text-(--cms-warning)' };
 
 const LeadCard = ({ lead, busy, onMove, onDragStart }) => {
+    useLanguage();
     const { can } = usePermissions();
     const navigate = useNavigate();
     const rolePath = useRolePath();
@@ -32,27 +35,27 @@ const LeadCard = ({ lead, busy, onMove, onDragStart }) => {
                     </h3>
                     {detail && <p className="mt-0.5 truncate text-xs font-medium text-(--cms-muted)">{detail}</p>}
                 </div>
-                {lead.priority === 'High' && <span className="shrink-0 rounded bg-(--cms-danger-bg) px-1.5 py-0.5 text-[11px] font-semibold text-(--cms-danger)">High</span>}
+                {lead.priority === 'High' && <span className="shrink-0 rounded bg-(--cms-danger-bg) px-1.5 py-0.5 text-[11px] font-semibold text-(--cms-danger)">{tr('leads:LeadBoard.high')}</span>}
             </div>
             <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="text-[13px] font-bold tracking-tight text-(--cms-ink-2)">{formatINRCompact(lead.budget)}</span>
                 {info.status !== 'none' && info.status !== 'inactive' && (
-                    <span className={`flex items-center gap-1 text-xs font-bold ${FOLLOW_UP_TONE[info.status] ?? 'text-(--cms-muted)'}`}><FiClock size={10} /> {info.label}</span>
+                    <span className={`flex items-center gap-1 text-xs font-bold ${FOLLOW_UP_TONE[info.status] ?? 'text-(--cms-muted)'}`}><FiClock size={10} /> {tv(info.label)}</span>
                 )}
             </div>
             <div className="flex items-center justify-between gap-2 border-t border-(--cms-line) pt-2">
-                <span className="truncate text-xs font-medium text-(--cms-muted)">{lead.source}</span>
-                <span className="truncate text-xs font-medium text-(--cms-muted)">{lead.owner_name ? `${lead.owner_name}${lead.owner_deleted ? ' (deleted)' : ''}` : 'Unassigned'}</span>
+                <span className="truncate text-xs font-medium text-(--cms-muted)">{tv(lead.source)}</span>
+                <span className="truncate text-xs font-medium text-(--cms-muted)">{lead.owner_name ? `${lead.owner_name}${lead.owner_deleted ? ' (deleted)' : ''}` : tr('common:shared.unassigned')}</span>
             </div>
             <label className="mt-2 block" onClick={(e) => e.stopPropagation()}>
-                <span className="sr-only">Move {lead.name} to stage</span>
+                <span className="sr-only">{tr('leads:LeadBoard.moveToStage', { name: lead.name })}</span>
                 <select
                     value={lead.stage}
                     disabled={busy || !can('leads.edit')}
                     onChange={(e) => onMove(lead, e.target.value)}
                     className="w-full cursor-pointer rounded-md border border-(--cms-line) bg-(--cms-subtle) px-2 py-1 text-[11px] font-semibold text-(--cms-ink-2) outline-none focus:border-primary"
                 >
-                    {STAGES.map((stage) => <option key={stage.id} value={stage.id}>{stage.label}</option>)}
+                    {STAGES.map((stage) => <option key={stage.id} value={stage.id}>{tv(stage.label)}</option>)}
                 </select>
             </label>
         </div>
@@ -62,6 +65,7 @@ const LeadCard = ({ lead, busy, onMove, onDragStart }) => {
 // Kanban board over the same records as the list and overview. Drag and drop, or the "Move to" select on each card
 // (touch screens), both end up in onMove(), which saves through the shared stage flow.
 const LeadBoard = ({ leads, stageTotals, busyId, onMove, loading }) => {
+    useLanguage();
     const [dragOver, setDragOver] = useState(null);
 
     const handleDragStart = (e, lead) => {
@@ -87,7 +91,7 @@ const LeadBoard = ({ leads, stageTotals, busyId, onMove, loading }) => {
                     return (
                         <section
                             key={stage.id}
-                            aria-label={`${stage.label} column`}
+                            aria-label={tr('leads:LeadBoard.column', { label: stage.label })}
                             onDragOver={(e) => { e.preventDefault(); setDragOver(stage.id); }}
                             onDragLeave={() => setDragOver((current) => (current === stage.id ? null : current))}
                             onDrop={(e) => handleDrop(e, stage.id)}
@@ -96,7 +100,7 @@ const LeadBoard = ({ leads, stageTotals, busyId, onMove, loading }) => {
                             <div className="flex items-center justify-between pb-1">
                                 <h3 className="flex items-center gap-2 text-(--cms-ink-2)">
                                     <span className={`h-2 w-2 rounded-full ${stage.dot}`} />
-                                    {stage.label} <span className="cms-board-count ml-1 text-(--cms-muted)">{totals.count}</span>
+                                    {tv(stage.label)} <span className="cms-board-count ms-1 text-(--cms-muted)">{totals.count}</span>
                                 </h3>
                                 {totals.budget > 0 && <span className="text-[11px] font-semibold text-(--cms-muted)">{formatINRCompact(totals.budget)}</span>}
                             </div>
@@ -104,7 +108,7 @@ const LeadBoard = ({ leads, stageTotals, busyId, onMove, loading }) => {
                                 {cards.length > 0 ? cards.map((lead) => (
                                     <LeadCard key={lead.id} lead={lead} busy={busyId === lead.id} onMove={onMove} onDragStart={handleDragStart} />
                                 )) : (
-                                    <div className="flex h-24 items-center justify-center rounded-lg border-2 border-dashed border-(--cms-line) bg-(--cms-subtle) text-xs font-semibold text-(--cms-muted)">Drop here</div>
+                                    <div className="flex h-24 items-center justify-center rounded-lg border-2 border-dashed border-(--cms-line) bg-(--cms-subtle) text-xs font-semibold text-(--cms-muted)">{tr('leads:LeadBoard.dropHere')}</div>
                                 )}
                             </div>
                         </section>

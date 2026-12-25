@@ -6,21 +6,24 @@ import { useTheme } from './themeContext';
 import { toLabel } from './formatLabel';
 import NotificationBell from './NotificationBell';
 import SearchPalette from './search/SearchPalette';
+import { tr, useLanguage } from '../../i18n';
+import { formatDate, formatTime } from '../../i18n/format';
+import LanguageMenu, { LanguageOptions } from './LanguageMenu';
+import { navLabel } from './roleConfig';
 
-const dateFormat = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-const timeFormat = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit' });
 
 const SEGMENT_LABELS = {
-    'field-operations': 'Field Operations',
-    'company-settings': 'Company Settings',
-    'roles-matrix': 'All Roles Matrix',
-    palette: 'Company Branding',
-    admins: 'Admins',
-    'my-attendance': 'My Attendance',
-    'bid-invitations': 'Bid Invitations',
-    '3d-viewer': '3D drawings',
-    'add-income': 'Add income',
-    'add-expense': 'Add expense',
+    get 'field-operations'() { return tr('common:WorkspaceNavbar.fieldOperations'); },
+    get 'company-settings'() { return tr('common:WorkspaceNavbar.companySettings'); },
+    get 'roles-matrix'() { return tr('common:WorkspaceNavbar.allRolesMatrix'); },
+    get palette() { return tr('common:WorkspaceNavbar.companyBranding'); },
+    get admins() { return tr('common:WorkspaceNavbar.admins'); },
+    get 'my-attendance'() { return tr('common:WorkspaceNavbar.myAttendance'); },
+    get 'bid-invitations'() { return tr('common:WorkspaceNavbar.bidInvitations'); },
+    get '3d-viewer'() { return tr('common:WorkspaceNavbar.3dDrawings'); },
+    get 'add-income'() { return tr('common:shared.addIncome'); },
+    get 'add-expense'() { return tr('common:shared.addExpense'); },
+    get languages() { return navLabel('Language Management'); },
 };
 
 const SEARCH_ROLES = ['admin', 'project_manager', 'site_engineer', 'accountant', 'procurement_officer'];
@@ -29,42 +32,20 @@ const SHORTCUT = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navi
 const labelFor = (segment) => {
     if (SEGMENT_LABELS[segment]) return SEGMENT_LABELS[segment];
     if (/^\d+$/.test(segment)) return `#${segment}`;
-    return segment.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    return navLabel(segment.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
 };
 
-const SINGULAR = {
-    projects: 'Project',
-    leads: 'Lead',
-    clients: 'Client',
-    vendors: 'Vendor',
-    users: 'User',
-    admins: 'Admin',
-    estimates: 'Estimate',
-    products: 'Products',
-    income: 'Income',
-    expense: 'Expense',
-};
+const SINGULAR = { projects: 'project', leads: 'lead', clients: 'client', vendors: 'vendor', users: 'user', admins: 'admin', estimates: 'estimate', products: 'products', income: 'income', expense: 'expense' };
+const NESTED_TITLES = { finance: 'projectFinance', procurement: 'procurement', '3d-viewer': 'drawings3d', payroll: 'payroll', 'add-income': 'addIncome', 'add-expense': 'addExpense' };
 
-const NESTED_TITLES = {
-    edit: (s) => `Edit ${(SINGULAR[s[0]] ?? labelFor(s[0])).toLowerCase()}`,
-    finance: () => 'Project finance',
-    procurement: () => 'Procurement',
-    '3d-viewer': () => '3D drawings',
-    payroll: () => 'Payroll',
-    'add-income': () => 'Add income',
-    'add-expense': () => 'Add expense',
-};
-
-// Title for a nested (detail, add or edit) screen, taken from the URL.
+// Title for a nested (detail, add or edit) screen, taken from the URL. Each form is a whole message: word order differs by language.
 const nestedTitle = (s) => {
     const last = s[s.length - 1];
-    if (last === 'add' || last === 'create') {
-        const subject = s[s.length - 2];
-        const verb = last === 'add' ? 'Add' : 'Create';
-        return `${verb} ${(SINGULAR[subject] ?? labelFor(subject)).toLowerCase()}`;
-    }
-    if (/^\d+$/.test(last)) return `${SINGULAR[s[s.length - 2]] ?? labelFor(s[s.length - 2])} details`;
-    return NESTED_TITLES[last]?.(s) ?? labelFor(last);
+    const titled = (kind, segment) => (SINGULAR[segment] ? tr(`common:screens.${kind}_${SINGULAR[segment]}`) : labelFor(segment));
+    if (last === 'add' || last === 'create') return titled(last, s[s.length - 2]);
+    if (/^\d+$/.test(last)) return titled('details', s[s.length - 2]);
+    if (last === 'edit') return titled('edit', s[0]);
+    return NESTED_TITLES[last] ? tr(`common:screens.${NESTED_TITLES[last]}`) : labelFor(last);
 };
 
 // Safe parent for the back button when there is no in-app history.
@@ -76,6 +57,7 @@ const parentPath = (rolePath, s) => {
 
 // Profile button with a small menu: who is signed in, change password, sign out.
 const ProfileMenu = ({ name, role, email, initials, showDetails }) => {
+    useLanguage();
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
     const navigate = useNavigate();
@@ -92,7 +74,7 @@ const ProfileMenu = ({ name, role, email, initials, showDetails }) => {
 
     return (
         <div className="relative" ref={ref}>
-            <button className="cms-profile-button" type="button" aria-label={`Profile: ${name}, ${role}`} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            <button className="cms-profile-button" type="button" aria-label={tr('common:WorkspaceNavbar.profile', { name, role })} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
                 <span className="cms-topbar-avatar" aria-hidden="true">{initials}</span>
                 {showDetails && (
                     <span className="hidden min-w-0 leading-tight lg:block" aria-hidden="true">
@@ -109,10 +91,11 @@ const ProfileMenu = ({ name, role, email, initials, showDetails }) => {
                         <p className="mt-0.5 text-xs text-(--cms-muted)">{role}</p>
                     </div>
                     <button type="button" role="menuitem" className="cms-menu-item" onClick={() => { setOpen(false); navigate('/change-password'); }}>
-                        <FiKey size={15} aria-hidden="true" />Change password
+                        <FiKey size={15} aria-hidden="true" />{tr('common:WorkspaceNavbar.changePassword')}
                     </button>
+                    <LanguageOptions onPick={() => setOpen(false)} />
                     <button type="button" role="menuitem" className="cms-menu-item" onClick={signOut}>
-                        <FiLogOut size={15} aria-hidden="true" />Sign out
+                        <FiLogOut size={15} aria-hidden="true" />{tr('common:shared.signOut')}
                     </button>
                 </div>
             )}
@@ -121,6 +104,7 @@ const ProfileMenu = ({ name, role, email, initials, showDetails }) => {
 };
 
 const WorkspaceNavbar = ({ name, role, email }) => {
+    useLanguage();
     const { pathname } = useLocation();
     const { isDarkMode, toggleTheme, brandLogo } = useTheme();
     const navigate = useNavigate();
@@ -132,7 +116,7 @@ const WorkspaceNavbar = ({ name, role, email }) => {
 
     const segments = pathname.split('/').filter(Boolean).slice(1);
     // The platform administrator has no dashboard: its home screen is Admin Management.
-    const crumbs = segments.length ? segments.map(labelFor) : [pathname.startsWith('/super-admin') ? 'Admin Management' : 'Dashboard'];
+    const crumbs = segments.length ? segments.map(labelFor) : [navLabel(pathname.startsWith('/super-admin') ? 'Admin Management' : 'Dashboard')];
     const section = crumbs[0];
     const trail = crumbs.slice(1);
     const rolePath = '/' + pathname.split('/').filter(Boolean)[0];
@@ -206,8 +190,8 @@ const WorkspaceNavbar = ({ name, role, email }) => {
             className="cms-icon-button"
             type="button"
             onClick={handleTheme}
-            aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={isDarkMode ? 'Light theme' : 'Dark theme'}
+            aria-label={isDarkMode ? tr('common:WorkspaceNavbar.switchToLightTheme') : tr('common:WorkspaceNavbar.switchToDarkTheme')}
+            title={isDarkMode ? tr('common:WorkspaceNavbar.lightTheme') : tr('common:WorkspaceNavbar.darkTheme')}
         >
             {isDarkMode ? <FiSun size={18} aria-hidden="true" /> : <FiMoon size={18} aria-hidden="true" />}
         </button>
@@ -222,8 +206,8 @@ const WorkspaceNavbar = ({ name, role, email }) => {
             <div className="cms-appbar lg:hidden">
                 <>
                         {isNested ? (
-                            <button type="button" className="cms-icon-button cms-appbar-back" onClick={goBack} aria-label="Go back">
-                                <FiArrowLeft size={20} aria-hidden="true" />
+                            <button type="button" className="cms-icon-button cms-appbar-back" onClick={goBack} aria-label={tr('common:WorkspaceNavbar.goBack')}>
+                                <FiArrowLeft size={20} aria-hidden="true" className="rtl:-scale-x-100" />
                             </button>
                         ) : (
                             <img src={brandLogo ?? '/logo.png'} alt="" className="cms-appbar-logo" data-custom={brandLogo ? 'true' : undefined} />
@@ -236,14 +220,14 @@ const WorkspaceNavbar = ({ name, role, email }) => {
                                 </>
                             ) : (
                                 <>
-                                    <p className="cms-appbar-title">Ranco</p>
+                                    <p className="cms-appbar-title">{tr('common:shared.ranco')}</p>
                                     <p className="cms-appbar-subtitle">{role}</p>
                                 </>
                             )}
                         </div>
                         <div className="cms-appbar-actions">
                             {searchable && (
-                                <button type="button" className="cms-icon-button" onClick={() => setSearchOpen(true)} aria-label="Search">
+                                <button type="button" className="cms-icon-button" onClick={() => setSearchOpen(true)} aria-label={tr('common:shared.search')}>
                                     <FiSearch size={18} aria-hidden="true" />
                                 </button>
                             )}
@@ -256,14 +240,14 @@ const WorkspaceNavbar = ({ name, role, email }) => {
 
             {/* Desktop header (1024px and above) */}
             <div className="flex min-w-0 items-center gap-1.5 max-lg:hidden lg:gap-3">
-                <nav aria-label="Breadcrumb" className="min-w-0">
+                <nav aria-label={tr('common:WorkspaceNavbar.breadcrumb')} className="min-w-0">
                     <ol className="cms-topbar-context">
                         <li className="hidden shrink-0 sm:block">{role}</li>
-                        <li className="hidden shrink-0 sm:block" aria-hidden="true"><FiChevronRight size={13} /></li>
+                        <li className="hidden shrink-0 sm:block" aria-hidden="true"><FiChevronRight size={13} className="rtl:-scale-x-100" /></li>
                         <li className="min-w-0"><strong aria-current={trail.length ? undefined : 'page'}>{section}</strong></li>
                         {trail.map((crumb, i) => (
                             <li key={`${crumb}-${i}`} className="hidden min-w-0 items-center gap-1.5 md:flex">
-                                <FiChevronRight size={13} className="shrink-0" aria-hidden="true" />
+                                <FiChevronRight size={13} className="shrink-0 rtl:-scale-x-100" aria-hidden="true" />
                                 <span className={`truncate ${i === trail.length - 1 ? 'text-(--cms-nav-text)' : ''}`} aria-current={i === trail.length - 1 ? 'page' : undefined}>{crumb}</span>
                             </li>
                         ))}
@@ -273,17 +257,18 @@ const WorkspaceNavbar = ({ name, role, email }) => {
 
             <div className="flex shrink-0 items-center gap-1 max-lg:hidden sm:gap-1.5">
                 {searchable && (
-                    <button type="button" className="cms-topbar-search hidden w-56 cursor-pointer text-left md:flex xl:w-72" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+                    <button type="button" className="cms-topbar-search hidden w-56 cursor-pointer text-start md:flex xl:w-72" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
                         <FiSearch size={15} className="shrink-0" aria-hidden="true" />
-                        <span className="min-w-0 flex-1 truncate">Search…</span>
+                        <span className="min-w-0 flex-1 truncate">{tr('common:WorkspaceNavbar.search')}</span>
                         <kbd className="shrink-0 rounded border border-(--cms-nav-line) px-1.5 text-[11px]">{SHORTCUT}</kbd>
                     </button>
                 )}
-                {searchable && <button type="button" className="cms-icon-button md:hidden" onClick={() => setSearchOpen(true)} aria-label="Search"><FiSearch size={18} aria-hidden="true" /></button>}
+                {searchable && <button type="button" className="cms-icon-button md:hidden" onClick={() => setSearchOpen(true)} aria-label={tr('common:shared.search')}><FiSearch size={18} aria-hidden="true" /></button>}
                 <time dateTime={date.toISOString()} className="hidden whitespace-nowrap px-2 text-[13px] tabular-nums text-(--cms-nav-muted) xl:block">
-                    {dateFormat.format(date)} · {timeFormat.format(date)}
+                    {formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' })} · {formatTime(date)}
                 </time>
                 <span className="cms-topbar-divider mx-1 hidden xl:block" aria-hidden="true" />
+                <LanguageMenu />
                 {themeButton}
                 {notificationsButton}
                 <ProfileMenu name={name} role={role} email={email} initials={initials} showDetails />

@@ -53,6 +53,7 @@ import VendorBidInvitationsCom from '../components/vendor/vendor_bid_invitations
 import AdminFormCom from '../components/superAdmin/AdminFormCom';
 import AdminManagementCom from '../components/superAdmin/AdminManagementCom';
 import ColorPaletteCom from '../components/superAdmin/ColorPaletteCom';
+import LanguageManagementCom from '../components/superAdmin/LanguageManagementCom';
 import RolesMatrixCom from '../components/superAdmin/RolesMatrixCom';
 
 const AppRoutes = () => {
@@ -72,6 +73,7 @@ const AppRoutes = () => {
         <Route path="admins/:id/edit" element={<AdminFormCom />} />
         <Route path="roles-matrix" element={<RolesMatrixCom />} />
         <Route path="palette" element={<ColorPaletteCom />} />
+        <Route path="languages" element={<LanguageManagementCom />} />
       </Route>
 
       {/* Admin Routes */}

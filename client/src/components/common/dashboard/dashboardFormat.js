@@ -1,3 +1,5 @@
+import { tr } from '../../../i18n';
+import { activeLocale } from '../../../i18n/format';
 // Pure helpers for the Command Center (no React, so the component files only export components).
 export const day = (value) => (value ? String(value).slice(0, 10) : '');
 const MS = 86400000;
@@ -7,9 +9,9 @@ export const dayNumber = (value) => {
 };
 export const shortDate = (value) => {
     const n = dayNumber(value);
-    return Number.isNaN(n) ? '—' : new Date(n * MS).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    return Number.isNaN(n) ? '—' : new Date(n * MS).toLocaleDateString(activeLocale('en-IN'), { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
-export const monthLabel = (n) => new Date(n * MS).toLocaleDateString('en-IN', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+export const monthLabel = (n) => new Date(n * MS).toLocaleDateString(activeLocale('en-IN'), { month: 'short', year: '2-digit', timeZone: 'UTC' });
 
 /** Lays the timeline rows out on one shared axis. Returns percentages, so it scales to any width. */
 export function timelineLayout(items, today) {
@@ -39,6 +41,6 @@ export function timelineLayout(items, today) {
     return { rows, ticks, today: Number.isFinite(t) ? pos(t) : null };
 }
 
-export const VARIANCE_LABEL = { behind: 'Behind', on_track: 'On track', ahead: 'Ahead' };
+export const VARIANCE_LABEL = { get behind() { return tr('dashboard:dashboardFormat.behind'); }, get on_track() { return tr('dashboard:dashboardFormat.onTrack'); }, get ahead() { return tr('dashboard:dashboardFormat.ahead'); } };
 export const signed = (n) => `${n > 0 ? '+' : ''}${Number(n).toFixed(Number.isInteger(n) ? 0 : 1)} pts`;
 export const pct = (n) => (Number.isFinite(Number(n)) ? `${Number(n).toFixed(Number.isInteger(Number(n)) ? 0 : 1)}%` : '—');

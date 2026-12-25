@@ -7,8 +7,10 @@ import ProjectForm from './ProjectForm';
 import { projectApi } from './projectApi';
 import { messageOf } from './projectHooks';
 import { ErrorNotice } from './projectUi';
+import { tr, useLanguage } from '../../../i18n';
 
 const AddNewProjectCom = () => {
+    useLanguage();
     const navigate = useNavigate();
     const rolePath = useRolePath();
     const exit = useExit();
@@ -40,14 +42,14 @@ const AddNewProjectCom = () => {
         <div className="cms-page flex w-full flex-col">
             <div className="cms-feature-header flex flex-col gap-2">
                 <button onClick={() => exit('/projects')} className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text) transition-colors">
-                    <FiArrowLeft size={12} /> Back to projects
+                    <FiArrowLeft size={12} className="rtl:-scale-x-100" /> {tr('projects:AddNewProjectCom.backToProjects')}
                 </button>
-                <h1 className="text-(--cms-ink)">New project</h1>
-                <p className="mt-1 text-[12px] font-medium text-(--cms-muted)">Create a construction project for an existing client and assign a site engineer. The default phases are added automatically.</p>
+                <h1 className="text-(--cms-ink)">{tr('projects:AddNewProjectCom.newProject')}</h1>
+                <p className="mt-1 text-[12px] font-medium text-(--cms-muted)">{tr('projects:AddNewProjectCom.createAConstructionProjectFor')}</p>
             </div>
             {loadError && <ErrorNotice message={loadError} />}
-            {!options && !loadError && <p className="text-[13px] font-medium text-(--cms-muted)" role="status">Loading…</p>}
-            {options && <ProjectForm options={options} submitText="Create Project" busy={busy} error={error} onSubmit={submit} onCancel={() => exit('/projects')} />}
+            {!options && !loadError && <p className="text-[13px] font-medium text-(--cms-muted)" role="status">{tr('common:shared.loading')}</p>}
+            {options && <ProjectForm options={options} submitText={tr('common:more.t1cab4431')} busy={busy} error={error} onSubmit={submit} onCancel={() => exit('/projects')} />}
         </div>
     );
 };

@@ -9,6 +9,8 @@ import { leadApi } from './leadApi';
 import { PRIORITIES, SOURCES } from './leadConstants';
 import { fromInputParts } from './leadFormat';
 import { newRequestKey } from './leadHooks';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 // Reusable styling for <select> elements to perfectly match the design system
 const selectClasses = "w-full appearance-none bg-transparent text-[13px] font-medium text-(--cms-ink-2) outline-none cursor-pointer";
@@ -22,14 +24,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Same rules the server applies; the server stays the authority.
 function validate(form, editing) {
     const errors = {};
-    if (!form.name.trim()) errors.name = 'Name is required';
+    if (!form.name.trim()) errors.name = tr('common:shared.nameIsRequired');
     const phone = form.phone.trim();
     const digits = phone.replace(/\D/g, '');
-    if (phone && (!PHONE.test(phone) || digits.length < 7 || digits.length > 15)) errors.phone = 'Enter 7 to 15 digits';
-    if (form.email.trim() && !EMAIL.test(form.email.trim())) errors.email = 'Enter a valid email address';
-    if (!phone && !form.email.trim()) errors.phone = errors.phone ?? 'Phone or email is required';
-    if (form.budget !== '' && (!Number.isFinite(Number(form.budget)) || Number(form.budget) < 0)) errors.budget = 'Enter an amount of 0 or more';
-    if (!editing && form.follow_time && !form.follow_date) errors.follow_date = 'Choose a date for the follow-up time';
+    if (phone && (!PHONE.test(phone) || digits.length < 7 || digits.length > 15)) errors.phone = tr('common:shared.enter7To15Digits');
+    if (form.email.trim() && !EMAIL.test(form.email.trim())) errors.email = tr('common:shared.enterAValidEmailAddress');
+    if (!phone && !form.email.trim()) errors.phone = errors.phone ?? tr('leads:AddLeadsCom.phoneOrEmailIsRequired');
+    if (form.budget !== '' && (!Number.isFinite(Number(form.budget)) || Number(form.budget) < 0)) errors.budget = tr('leads:AddLeadsCom.enterAnAmountOf0');
+    if (!editing && form.follow_time && !form.follow_date) errors.follow_date = tr('leads:AddLeadsCom.chooseADateForThe');
     return errors;
 }
 
@@ -40,6 +42,7 @@ const toForm = (lead) => ({
 });
 
 const AddLeadsCom = () => {
+    useLanguage();
     const { id } = useParams();
     const editing = Boolean(id);
     const exit = useExit();
@@ -75,7 +78,7 @@ const AddLeadsCom = () => {
                 setVersion(lead.version);
                 setLoadError('');
             } catch (failure) {
-                if (failure.name !== 'AbortError') setLoadError(failure.status === 404 ? 'This lead no longer exists.' : failure.message);
+                if (failure.name !== 'AbortError') setLoadError(failure.status === 404 ? tr('leads:AddLeadsCom.thisLeadNoLongerExists') : failure.message);
             } finally {
                 if (!controller.signal.aborted) setLoading(false);
             }
@@ -122,8 +125,8 @@ const AddLeadsCom = () => {
         return (
             <div className="cms-page flex w-full flex-col">
                 <div className="cms-panel flex flex-col items-center gap-3 py-10 text-center" role={loadError ? 'alert' : undefined}>
-                    <p className={`text-[13px] font-medium ${loadError ? 'text-(--cms-danger)' : 'text-(--cms-muted)'}`}>{loadError || 'Loading lead…'}</p>
-                    {loadError && <Button text="Back to leads" variant="secondary" onClick={() => exit('/leads')} />}
+                    <p className={`text-[13px] font-medium ${loadError ? 'text-(--cms-danger)' : 'text-(--cms-muted)'}`}>{loadError || tr('leads:AddLeadsCom.loadingLead')}</p>
+                    {loadError && <Button text={tr('leads:AddLeadsCom.backToLeads')} variant="secondary" onClick={() => exit('/leads')} />}
                 </div>
             </div>
         );
@@ -138,18 +141,18 @@ const AddLeadsCom = () => {
                     onClick={() => exit('/leads')}
                     className="mb-2 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) hover:text-(--cms-accent-text) transition-colors"
                 >
-                    <FiArrowLeft size={12} /> Back to leads
+                    <FiArrowLeft size={12} className="rtl:-scale-x-100" /> {tr('leads:AddLeadsCom.backToLeads')}
                 </button>
                 {persona && (
                     <p className="text-xs font-semibold text-(--cms-muted)">
-                        Sales pipeline<PersonaSuffix />
+                        {tr('leads:AddLeadsCom.salesPipeline')}<PersonaSuffix />
                     </p>
                 )}
                 <h1 className="text-(--cms-ink)">
-                    {editing ? 'Edit Lead' : 'New Lead'}
+                    {editing ? tr('leads:AddLeadsCom.editLead') : tr('leads:AddLeadsCom.newLead')}
                 </h1>
                 <p className="mt-1 text-[12px] font-medium text-(--cms-muted)">
-                    {editing ? 'Update the lead details. Its stage, follow-up and history are not changed here.' : 'Capture a new enquiry. Phone or email is required.'}<PersonaInline />
+                    {editing ? tr('leads:AddLeadsCom.updateTheLeadDetailsIts') : tr('leads:AddLeadsCom.captureANewEnquiryPhone')}<PersonaInline />
                 </p>
             </div>
 
@@ -159,82 +162,82 @@ const AddLeadsCom = () => {
                 {submitError && (
                     <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--cms-line) bg-(--cms-danger-bg) px-3 py-2 text-[13px] font-medium text-(--cms-danger)">
                         <span>{submitError}</span>
-                        {editing && /changed by someone else/i.test(submitError) && <button type="button" className="font-semibold underline" onClick={() => { setLoading(true); setSubmitError(''); setReloadTick((t) => t + 1); }}>Reload lead</button>}
+                        {editing && /changed by someone else/i.test(submitError) && <button type="button" className="font-semibold underline" onClick={() => { setLoading(true); setSubmitError(''); setReloadTick((t) => t + 1); }}>{tr('leads:AddLeadsCom.reloadLead')}</button>}
                     </div>
                 )}
 
                 <div className="flex flex-col gap-4">
 
-                    <Input label="Name" required placeholder="Enter name" value={form.name} onChange={set('name')} error={errors.name} maxLength={150} />
+                    <Input label={tr('common:shared.name')} required placeholder={tr('leads:AddLeadsCom.enterName')} value={form.name} onChange={set('name')} error={errors.name} maxLength={150} />
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <Input label="Phone" type="tel" placeholder="Enter phone number" value={form.phone} onChange={set('phone')} error={errors.phone} />
-                        <Input label="Email" type="email" placeholder="Enter email address" value={form.email} onChange={set('email')} error={errors.email} />
+                        <Input label={tr('common:shared.phone')} type="tel" placeholder={tr('leads:AddLeadsCom.enterPhoneNumber')} value={form.phone} onChange={set('phone')} error={errors.phone} />
+                        <Input label={tr('common:shared.email')} type="email" placeholder={tr('leads:AddLeadsCom.enterEmailAddress')} value={form.email} onChange={set('email')} error={errors.email} />
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <Input label="Company" placeholder="Enter company name" value={form.company} onChange={set('company')} />
-                        <Input label="Location / site" placeholder="Enter location" value={form.location} onChange={set('location')} />
+                        <Input label={tr('common:shared.company')} placeholder={tr('leads:AddLeadsCom.enterCompanyName')} value={form.company} onChange={set('company')} />
+                        <Input label={tr('leads:AddLeadsCom.locationSite')} placeholder={tr('leads:AddLeadsCom.enterLocation')} value={form.location} onChange={set('location')} />
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <Input label="Project type" placeholder="e.g. Villa, Commercial" value={form.project_type} onChange={set('project_type')} />
-                        <Input label="Budget (₹)" type="number" min="0" step="any" placeholder="0" value={form.budget} onChange={set('budget')} error={errors.budget} />
+                        <Input label={tr('common:shared.projectType')} placeholder={tr('leads:AddLeadsCom.eGVillaCommercial')} value={form.project_type} onChange={set('project_type')} />
+                        <Input label={tr('leads:AddLeadsCom.budget')} type="number" min="0" step="any" placeholder="0" value={form.budget} onChange={set('budget')} error={errors.budget} />
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         {/* Source Dropdown */}
                         <div className="flex flex-col gap-1.5">
-                            <label htmlFor="lead-source" className="text-xs font-semibold text-(--cms-ink-2)">Source</label>
+                            <label htmlFor="lead-source" className="text-xs font-semibold text-(--cms-ink-2)">{tr('common:shared.source')}</label>
                             <div className={selectContainerClasses}>
                                 <select id="lead-source" className={selectClasses} value={form.source} onChange={set('source')}>
-                                    {sources.map((item) => <option key={item} value={item}>{item}</option>)}
+                                    {sources.map((item) => <option key={item} value={item}>{tv(item)}</option>)}
                                 </select>
-                                <FiChevronDown size={16} className="pointer-events-none absolute right-3 text-(--cms-muted)" />
+                                <FiChevronDown size={16} className="pointer-events-none absolute end-3 text-(--cms-muted)" />
                             </div>
                         </div>
 
                         {/* Priority Dropdown */}
                         <div className="flex flex-col gap-1.5">
-                            <label htmlFor="lead-priority" className="text-xs font-semibold text-(--cms-ink-2)">Priority</label>
+                            <label htmlFor="lead-priority" className="text-xs font-semibold text-(--cms-ink-2)">{tr('leads:AddLeadsCom.priority')}</label>
                             <div className={selectContainerClasses}>
                                 <select id="lead-priority" className={selectClasses} value={form.priority} onChange={set('priority')}>
-                                    {PRIORITIES.map((item) => <option key={item} value={item}>{item}</option>)}
+                                    {PRIORITIES.map((item) => <option key={item} value={item}>{tv(item)}</option>)}
                                 </select>
-                                <FiChevronDown size={16} className="pointer-events-none absolute right-3 text-(--cms-muted)" />
+                                <FiChevronDown size={16} className="pointer-events-none absolute end-3 text-(--cms-muted)" />
                             </div>
                         </div>
 
                         {/* Assigned To Dropdown */}
                         <div className="flex flex-col gap-1.5">
-                            <label htmlFor="lead-owner" className="text-xs font-semibold text-(--cms-ink-2)">Assigned to</label>
+                            <label htmlFor="lead-owner" className="text-xs font-semibold text-(--cms-ink-2)">{tr('leads:AddLeadsCom.assignedTo')}</label>
                             <div className={selectContainerClasses}>
                                 <select id="lead-owner" className={selectClasses} value={ownerValue} onChange={set('owner_id')}>
-                                    <option value="">Unassigned</option>
+                                    <option value="">{tr('common:shared.unassigned')}</option>
                                     {owners.filter((owner) => owner.active !== false || String(owner.id) === form.owner_id).map((owner) => <option key={owner.id} value={owner.id}>{owner.deleted ? `${owner.name} (deleted)` : owner.active === false ? `${owner.name} (inactive)` : owner.name}</option>)}
                                 </select>
-                                <FiChevronDown size={16} className="pointer-events-none absolute right-3 text-(--cms-muted)" />
+                                <FiChevronDown size={16} className="pointer-events-none absolute end-3 text-(--cms-muted)" />
                             </div>
                         </div>
                     </div>
 
                     {!editing && (
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Input label="Next Follow-Up" type="date" value={form.follow_date} onChange={set('follow_date')} error={errors.follow_date} />
-                            <Input label="Follow-Up Time" type="time" value={form.follow_time} onChange={set('follow_time')} helperText="Defaults to 9:00 am when a date is chosen without a time." />
+                            <Input label={tr('leads:AddLeadsCom.nextFollowUp')} type="date" value={form.follow_date} onChange={set('follow_date')} error={errors.follow_date} />
+                            <Input label={tr('leads:AddLeadsCom.followUpTime')} type="time" value={form.follow_time} onChange={set('follow_time')} helperText={tr('common:more.t179dae13')} />
                         </div>
                     )}
 
                     {/* Requirement Textarea */}
                     <div className="flex flex-col gap-1.5 mt-2">
-                        <label htmlFor="lead-requirement" className="text-xs font-semibold text-(--cms-ink-2)">Requirement</label>
+                        <label htmlFor="lead-requirement" className="text-xs font-semibold text-(--cms-ink-2)">{tr('leads:AddLeadsCom.requirement')}</label>
                         <textarea
                             id="lead-requirement"
                             rows="4"
                             maxLength={5000}
                             value={form.requirement}
                             onChange={set('requirement')}
-                            placeholder="Add specific requirements or notes..."
+                            placeholder={tr('leads:AddLeadsCom.addSpecificRequirementsOrNotes')}
                             className="cms-panel w-full resize-none px-3 py-3 text-[13px] font-medium text-(--cms-ink-2) transition-all duration-200 hover:border-(--cms-line-strong) focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:placeholder:text-(--cms-muted) dark:focus:border-primary"
                         ></textarea>
                     </div>
@@ -242,8 +245,8 @@ const AddLeadsCom = () => {
 
                 {/* Footer Buttons */}
                 <div className="mt-4 flex justify-end gap-3 border-t border-(--cms-line) pt-6">
-                    <Button text="Cancel" variant="secondary" onClick={() => exit('/leads')} disabled={busy} />
-                    <Button text={busy ? 'Saving…' : editing ? 'Save changes' : 'Save lead'} type="submit" variant="primary" disabled={busy} />
+                    <Button text={tr('common:shared.cancel')} variant="secondary" onClick={() => exit('/leads')} disabled={busy} />
+                    <Button text={busy ? tr('common:shared.saving') : editing ? tr('common:shared.saveChanges') : tr('leads:AddLeadsCom.saveLead')} type="submit" variant="primary" disabled={busy} />
                 </div>
 
             </form>

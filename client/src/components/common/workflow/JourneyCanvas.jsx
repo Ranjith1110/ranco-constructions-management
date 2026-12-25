@@ -2,12 +2,14 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { FiMaximize, FiMinus, FiPlus, FiRotateCcw } from 'react-icons/fi';
 import JourneyNode from './JourneyNode';
 import { clamp, connector, fitView, fitWidth, layoutNodes, MAX_ZOOM, MIN_ZOOM, moveSelection, NODE } from './journeyLayout';
+import { tr, useLanguage } from '../../../i18n';
 
 const columnsFor = (w) => clamp(Math.floor(w / 0.85 / (NODE.w + NODE.gapX)), 2, 6);
 const tool = 'inline-flex h-8 w-8 items-center justify-center rounded-md border border-(--cms-line) bg-(--cms-surface) text-(--cms-ink-2) hover:bg-(--cms-subtle) focus-visible:ring-2 focus-visible:ring-primary';
 
 /** Pannable, zoomable connected canvas. Nodes and counts come from the server; this component only lays them out. */
 const JourneyCanvas = ({ steps, selectedKey, onSelect }) => {
+    useLanguage();
     const viewRef = useRef(null);
     const [width, setWidth] = useState(720);
     const columns = columnsFor(width);
@@ -85,19 +87,19 @@ const JourneyCanvas = ({ steps, selectedKey, onSelect }) => {
     return (
         <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-                <p className="text-[11px] text-(--cms-muted)">Drag to pan · Ctrl + scroll or +/− to zoom · arrow keys to move between steps</p>
-                <div className="flex gap-1" role="toolbar" aria-label="Canvas controls">
-                    <button type="button" className={tool} aria-label="Zoom in" onClick={() => zoom(1.2)}><FiPlus size={14} /></button>
-                    <button type="button" className={tool} aria-label="Zoom out" onClick={() => zoom(1 / 1.2)}><FiMinus size={14} /></button>
-                    <button type="button" className={tool} aria-label="Fit to view" onClick={fit}><FiMaximize size={14} /></button>
-                    <button type="button" className={tool} aria-label="Reset view" onClick={initial}><FiRotateCcw size={14} /></button>
+                <p className="text-[11px] text-(--cms-muted)">{tr('workflow:JourneyCanvas.dragToPanCtrlScroll')}</p>
+                <div className="flex gap-1" role="toolbar" aria-label={tr('workflow:JourneyCanvas.canvasControls')}>
+                    <button type="button" className={tool} aria-label={tr('workflow:JourneyCanvas.zoomIn')} onClick={() => zoom(1.2)}><FiPlus size={14} /></button>
+                    <button type="button" className={tool} aria-label={tr('workflow:JourneyCanvas.zoomOut')} onClick={() => zoom(1 / 1.2)}><FiMinus size={14} /></button>
+                    <button type="button" className={tool} aria-label={tr('workflow:JourneyCanvas.fitToView')} onClick={fit}><FiMaximize size={14} /></button>
+                    <button type="button" className={tool} aria-label={tr('workflow:JourneyCanvas.resetView')} onClick={initial}><FiRotateCcw size={14} /></button>
                 </div>
             </div>
-            <div ref={viewRef} tabIndex={0} role="group" aria-label="Role journey canvas" data-testid="journey-canvas" data-scale={view.scale.toFixed(2)}
+            <div ref={viewRef} tabIndex={0} role="group" aria-label={tr('workflow:JourneyCanvas.roleJourneyCanvas')} data-testid="journey-canvas" data-scale={view.scale.toFixed(2)}
                 className="relative cursor-grab active:cursor-grabbing h-[min(72vh,720px)] min-h-[320px] w-full touch-none overflow-hidden rounded-lg border border-(--cms-line) bg-(--cms-subtle) outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 style={{ backgroundImage: 'radial-gradient(var(--cms-line) 1px, transparent 1px)', backgroundSize: '20px 20px' }}
                 onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onKeyDown={onKeyDown}>
-                <div className="absolute left-0 top-0 origin-top-left" style={{ width: layout.width, height: layout.height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}>
+                <div className="absolute start-0 top-0 origin-top-left" style={{ width: layout.width, height: layout.height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}>
                     <svg className="pointer-events-none absolute inset-0" width={layout.width} height={layout.height} aria-hidden="true">
                         <defs><marker id="journey-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--cms-ink-2)" /></marker></defs>
                         {layout.nodes.slice(1).map((n, i) => <path key={n.index} data-testid="journey-connector" d={connector(layout.nodes[i], n)} fill="none" stroke="var(--cms-ink-2)" strokeWidth="2" markerEnd="url(#journey-arrow)" />)}

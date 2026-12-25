@@ -5,12 +5,15 @@ import Button from '../common/Button';
 import { StatusDialog } from '../admin/user/UserDialogs';
 import { AdminResetDialog, DetailsDialog } from './AdminDialogs';
 import { adminApi } from './superAdminApi';
+import { tr, useLanguage } from '../../i18n';
+import { activeLocale } from '../../i18n/format';
 
 const PAGE_SIZE = 10;
-const dateFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const dateFormat = { format: (value) => new Intl.DateTimeFormat(activeLocale('en-IN'), { day: 'numeric', month: 'short', year: 'numeric' }).format(value) };
 const selectClasses = 'w-full appearance-none bg-transparent text-[12px] font-semibold text-(--cms-ink-2) outline-none cursor-pointer';
 
 const AdminManagementCom = () => {
+    useLanguage();
     const navigate = useNavigate();
     const [search, setSearch] = useState('');
     const [debounced, setDebounced] = useState('');
@@ -64,24 +67,24 @@ const AdminManagementCom = () => {
         <div className="cms-page flex w-full flex-col gap-4">
             <div className="cms-feature-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div className="min-w-0">
-                    <h1 className="text-(--cms-ink)">Admin Management</h1>
-                    <p className="mt-1 text-[13px] text-(--cms-muted)">Administrator accounts are created and managed only here.</p>
+                    <h1 className="text-(--cms-ink)">{tr('superAdmin:AdminManagementCom.adminManagement')}</h1>
+                    <p className="mt-1 text-[13px] text-(--cms-muted)">{tr('superAdmin:AdminManagementCom.administratorAccountsAreCreatedAnd')}</p>
                 </div>
-                <Button text="Add admin" variant="primary" onClick={() => navigate('/super-admin/admins/add')} />
+                <Button text={tr('superAdmin:AdminManagementCom.addAdmin')} variant="primary" onClick={() => navigate('/super-admin/admins/add')} />
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
                 <label className="cms-field-control min-w-52 flex-1 sm:max-w-xs">
                     <FiSearch size={15} className="shrink-0 cms-muted" aria-hidden="true" />
-                    <span className="sr-only">Search administrators</span>
-                    <input type="search" placeholder="Search name, email, phone…" value={search} maxLength={100} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+                    <span className="sr-only">{tr('superAdmin:AdminManagementCom.searchAdministrators')}</span>
+                    <input type="search" placeholder={tr('superAdmin:AdminManagementCom.searchNameEmailPhone')} value={search} maxLength={100} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
                 </label>
                 <label className="cms-field-control w-40">
-                    <span className="sr-only">Filter by status</span>
+                    <span className="sr-only">{tr('superAdmin:AdminManagementCom.filterByStatus')}</span>
                     <select className={selectClasses} value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
-                        <option value="">All statuses</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
+                        <option value="">{tr('common:shared.allStatuses')}</option>
+                        <option value="active">{tr('common:shared.active')}</option>
+                        <option value="inactive">{tr('common:shared.inactive')}</option>
                     </select>
                 </label>
             </div>
@@ -89,21 +92,21 @@ const AdminManagementCom = () => {
             {toast && <p role="status" className="rounded-lg border border-(--cms-success-line) bg-(--cms-success-bg) px-3 py-2 text-[13px] font-medium text-(--cms-success)">{toast}</p>}
             {error && (
                 <div role="alert" className="flex items-center justify-between gap-3 rounded-lg border border-(--cms-line) bg-(--cms-danger-bg) px-3 py-2 text-[13px] font-medium text-(--cms-danger)">
-                    <span>{error}</span><Button text="Retry" variant="secondary" onClick={() => setReload((n) => n + 1)} />
+                    <span>{error}</span><Button text={tr('common:shared.retry')} variant="secondary" onClick={() => setReload((n) => n + 1)} />
                 </div>
             )}
 
             <div className="cms-panel overflow-hidden">
                 <div className="overflow-x-auto">
-                    <table className="cms-table-cards w-full min-w-[760px] text-left text-sm" aria-busy={loading}>
+                    <table className="cms-table-cards w-full min-w-[760px] text-start text-sm" aria-busy={loading}>
                         <thead>
                             <tr className="border-b border-(--cms-line) text-xs font-semibold text-(--cms-muted)">
-                                <th className="px-4 py-4">Administrator</th>
-                                <th className="px-4 py-4">Company</th>
-                                <th className="px-4 py-4">Mobile</th>
-                                <th className="px-4 py-4">Status</th>
-                                <th className="px-4 py-4">Last sign-in</th>
-                                <th className="px-4 py-4 text-right">Actions</th>
+                                <th className="px-4 py-4">{tr('superAdmin:AdminManagementCom.administrator')}</th>
+                                <th className="px-4 py-4">{tr('common:shared.company')}</th>
+                                <th className="px-4 py-4">{tr('superAdmin:AdminManagementCom.mobile')}</th>
+                                <th className="px-4 py-4">{tr('common:shared.status')}</th>
+                                <th className="px-4 py-4">{tr('superAdmin:AdminManagementCom.lastSignIn')}</th>
+                                <th className="px-4 py-4 text-end">{tr('common:shared.actions')}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-(--cms-line)">
@@ -111,39 +114,39 @@ const AdminManagementCom = () => {
                                 const active = row.status === 'active';
                                 return (
                                     <tr key={row.id} className="transition-colors hover:bg-(--cms-subtle)">
-                                        <td data-label="Administrator" className="px-4 py-4">
+                                        <td data-label={tr('common:more.t1eda2375')} className="px-4 py-4">
                                             <div className="flex flex-col">
                                                 <span className="font-bold text-(--cms-ink)">{row.name}</span>
                                                 <span className="text-xs font-medium text-(--cms-muted)">{row.email}</span>
                                             </div>
                                         </td>
-                                        <td data-label="Company" className="px-4 py-4 text-[12px] font-medium text-(--cms-ink)">{row.company_name ?? '—'}</td>
-                                        <td data-label="Mobile" className="px-4 py-4 text-[12px] text-(--cms-muted)">{row.phone || '—'}</td>
-                                        <td data-label="Status" className="px-4 py-4"><span className="cms-badge" data-tone={active ? 'success' : 'danger'}>{active ? 'Active' : 'Inactive'}</span></td>
-                                        <td data-label="Last sign-in" className="px-4 py-4 text-[12px] font-medium text-(--cms-muted)">{row.last_login_at ? dateFormat.format(new Date(row.last_login_at)) : 'Never'}</td>
-                                        <td data-label="Actions" className="px-4 py-4 text-right">
+                                        <td data-label={tr('common:more.t7a199499')} className="px-4 py-4 text-[12px] font-medium text-(--cms-ink)">{row.company_name ?? '—'}</td>
+                                        <td data-label={tr('common:more.tb1d70245')} className="px-4 py-4 text-[12px] text-(--cms-muted)">{row.phone || '—'}</td>
+                                        <td data-label={tr('common:more.tbae7d5be')} className="px-4 py-4"><span className="cms-badge" data-tone={active ? 'success' : 'danger'}>{active ? tr('common:shared.active') : tr('common:shared.inactive')}</span></td>
+                                        <td data-label={tr('common:more.t2637334f')} className="px-4 py-4 text-[12px] font-medium text-(--cms-muted)">{row.last_login_at ? dateFormat.format(new Date(row.last_login_at)) : tr('superAdmin:AdminManagementCom.never')}</td>
+                                        <td data-label={tr('common:more.tc3cd636a')} className="px-4 py-4 text-end">
                                             <div className="flex items-center justify-end gap-1 text-(--cms-muted)">
-                                                <button type="button" className="cms-icon-button" title="Details" aria-label={`Details of ${row.name}`} onClick={() => setDialog({ kind: 'details', admin: row })}><FiEye size={16} /></button>
-                                                <button type="button" className="cms-icon-button" title="Edit" aria-label={`Edit ${row.name}`} onClick={() => navigate(`/super-admin/admins/${row.id}/edit`)}><FiEdit2 size={16} /></button>
-                                                <button type="button" className="cms-icon-button" title="Reset password" aria-label={`Reset password of ${row.name}`} onClick={() => setDialog({ kind: 'reset', admin: row })}><FiKey size={16} /></button>
-                                                <button type="button" className="cms-icon-button" title={active ? 'Deactivate' : 'Reactivate'} aria-label={`${active ? 'Deactivate' : 'Reactivate'} ${row.name}`} onClick={() => setDialog({ kind: 'status', admin: row })}><FiPower size={16} /></button>
+                                                <button type="button" className="cms-icon-button" title={tr('superAdmin:AdminManagementCom.details')} aria-label={tr('superAdmin:AdminManagementCom.detailsOf', { name: row.name })} onClick={() => setDialog({ kind: 'details', admin: row })}><FiEye size={16} /></button>
+                                                <button type="button" className="cms-icon-button" title={tr('common:shared.edit')} aria-label={tr('common:shared.edit2', { name: row.name })} onClick={() => navigate(`/super-admin/admins/${row.id}/edit`)}><FiEdit2 size={16} /></button>
+                                                <button type="button" className="cms-icon-button" title={tr('common:shared.resetPassword')} aria-label={tr('superAdmin:AdminManagementCom.resetPasswordOf', { name: row.name })} onClick={() => setDialog({ kind: 'reset', admin: row })}><FiKey size={16} /></button>
+                                                <button type="button" className="cms-icon-button" title={active ? tr('common:shared.deactivate') : tr('superAdmin:AdminManagementCom.reactivate')} aria-label={`${active ? tr('common:more.td65ded94') : tr('common:more.tcd28a172')} ${row.name}`} onClick={() => setDialog({ kind: 'status', admin: row })}><FiPower size={16} /></button>
                                             </div>
                                         </td>
                                     </tr>
                                 );
                             })}
                             {admins.length === 0 && !error && (
-                                <tr><td colSpan={6} className="px-4 py-10 text-center text-[13px] text-(--cms-muted)">{loading ? 'Loading administrators…' : debounced || status ? 'No administrators match these filters.' : 'No administrators yet. Add the first one.'}</td></tr>
+                                <tr><td colSpan={6} className="px-4 py-10 text-center text-[13px] text-(--cms-muted)">{loading ? tr('superAdmin:AdminManagementCom.loadingAdministrators') : debounced || status ? tr('superAdmin:AdminManagementCom.noAdministratorsMatchTheseFilters') : tr('superAdmin:AdminManagementCom.noAdministratorsYetAddThe')}</td></tr>
                             )}
                         </tbody>
                     </table>
                 </div>
                 {pages > 1 && (
                     <div className="flex items-center justify-between border-t border-(--cms-line) px-4 py-3 text-[12px] text-(--cms-muted)">
-                        <span>Page {page} of {pages} · {data.pagination.total} administrators</span>
+                        <span>{tr('superAdmin:AdminManagementCom.pageOfAdministrators', { page, pages, total: data.pagination.total })}</span>
                         <div className="flex gap-2">
-                            <Button text="Previous" variant="secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} />
-                            <Button text="Next" variant="secondary" disabled={page >= pages} onClick={() => setPage((p) => p + 1)} />
+                            <Button text={tr('common:shared.previous')} variant="secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} />
+                            <Button text={tr('common:shared.next')} variant="secondary" disabled={page >= pages} onClick={() => setPage((p) => p + 1)} />
                         </div>
                     </div>
                 )}
@@ -152,11 +155,11 @@ const AdminManagementCom = () => {
             {dialog?.kind === 'details' && <DetailsDialog admin={dialog.admin} onCancel={close} />}
             {dialog?.kind === 'status' && (
                 <StatusDialog user={dialog.admin} busy={busy} error={dialogError} onCancel={close}
-                    onConfirm={() => run(() => adminApi.setStatus(dialog.admin.id, dialog.admin.status === 'active' ? 'inactive' : 'active'), dialog.admin.status === 'active' ? 'Account deactivated.' : 'Account reactivated.')} />
+                    onConfirm={() => run(() => adminApi.setStatus(dialog.admin.id, dialog.admin.status === 'active' ? 'inactive' : 'active'), dialog.admin.status === 'active' ? tr('common:more.t9cbcea84') : tr('common:more.tfbda0250'))} />
             )}
             {dialog?.kind === 'reset' && (
                 <AdminResetDialog admin={dialog.admin} busy={busy} error={dialogError} onCancel={close}
-                    onConfirm={(password) => run(() => adminApi.resetPassword(dialog.admin.id, password), 'Password reset.')} />
+                    onConfirm={(password) => run(() => adminApi.resetPassword(dialog.admin.id, password), tr('common:more.tcd036d4d'))} />
             )}
         </div>
     );

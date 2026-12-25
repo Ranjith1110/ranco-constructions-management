@@ -1,4 +1,5 @@
 import { BUSINESS_TIME_ZONE, BUSINESS_UTC_OFFSET, DEFAULT_FOLLOW_UP_TIME } from './leadConstants';
+import { tr } from '../../../i18n';
 
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
 
@@ -75,9 +76,9 @@ export function quickFollowUp(daysAhead, currentValue, now = new Date()) {
 /** Relative wording for a follow-up: due today, overdue, upcoming. */
 export function followUpInfo(lead, now = new Date()) {
     const status = lead.follow_up_status ?? 'none';
-    if (!lead.next_follow_up_at || status === 'none') return { status: 'none', label: 'No follow-up' };
+    if (!lead.next_follow_up_at || status === 'none') return { status: 'none', label: tr('leads:leadFormat.noFollowUp') };
     const days = dayNumber(businessDate(lead.next_follow_up_at)) - dayNumber(businessDate(now));
-    if (status === 'inactive') return { status, label: 'Lead is closed' };
+    if (status === 'inactive') return { status, label: tr('leads:leadFormat.leadIsClosed') };
     if (status === 'due_today') return { status, label: 'today' };
     if (status === 'overdue') return { status, label: days === 0 ? 'earlier today' : `${-days}d ago` };
     return { status, label: days === 1 ? 'tomorrow' : `in ${days}d` };

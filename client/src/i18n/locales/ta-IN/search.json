@@ -1,0 +1,18 @@
+{
+  "SearchPalette": {
+    "recent": "சமீபத்தியவை",
+    "goTo": "செல்",
+    "screensAndActions": "திரைகளும் செயல்களும்",
+    "searchRecordsAndScreens": "பதிவுகளையும் திரைகளையும் தேடு…",
+    "searchRecordsAndScreens2": "பதிவுகளையும் திரைகளையும் தேடு",
+    "closeSearch": "தேடலை மூடு",
+    "filterByCategory": "வகை வாரியாக வடிகட்டு",
+    "results": "முடிவுகள்",
+    "clearAll": "அனைத்தையும் அழி",
+    "seeMore": "மேலும் பார்",
+    "removeFromRecentSearches": "{{title}} – சமீபத்திய தேடல்களிலிருந்து நீக்கு",
+    "searching": "தேடுகிறது…",
+    "typeAtLeast2Characters": "பதிவுகளைத் தேடக் குறைந்தது 2 எழுத்துகளைத் தட்டச்சு செய்யவும்.",
+    "noResultsFor": "“{{typed}}” – முடிவுகள் இல்லை."
+  }
+}

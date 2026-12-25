@@ -1,3 +1,5 @@
+import i18n from '../../i18n';
+import { tr } from '../../i18n';
 // The one place the web app talks to the server. Used by every module (leads, users, authentication).
 // Sessions live in an HttpOnly cookie that scripts can not read; the browser sends it automatically
 // (credentials: 'include'). The CSRF token below is the only session-related value held in memory.
@@ -6,9 +8,15 @@
 const API_ORIGIN = (import.meta.env.VITE_API_URL ?? 'http://localhost:5000').replace(/\/+$/, '');
 const API_URL = API_ORIGIN.endsWith('/api') ? API_ORIGIN : `${API_ORIGIN}/api`;
 
+// Fixed server messages have translations; anything else (messages with figures or names in them) is shown as sent.
+const serverText = (message) => {
+    const key = String(message).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    return key ? i18n.t(`errors:${key}`, { defaultValue: message }) : message;
+};
+
 export class ApiError extends Error {
     constructor(message, status, code) {
-        super(message);
+        super(serverText(message));
         this.name = 'ApiError';
         this.status = status;
         this.code = code;
@@ -39,7 +47,7 @@ export async function request(path, { method = 'GET', body, headers = {}, signal
         response = await fetch(`${API_URL}${path}`, { method, headers: finalHeaders, body: body === undefined ? undefined : (isForm ? body : JSON.stringify(body)), credentials: 'include', signal });
     } catch (error) {
         if (error.name === 'AbortError') throw error;
-        throw new ApiError('Cannot reach the server. Check that it is running and try again.', 0);
+        throw new ApiError(tr('common:more.teb377de3'), 0);
     }
 
     let data = null;
@@ -74,7 +82,7 @@ export async function requestBlob(path, { signal } = {}) {
         response = await fetch(`${API_URL}${path}`, { credentials: 'include', signal });
     } catch (error) {
         if (error.name === 'AbortError') throw error;
-        throw new ApiError('Cannot reach the server. Check that it is running and try again.', 0);
+        throw new ApiError(tr('common:more.teb377de3'), 0);
     }
     if (!response.ok) {
         let data = null;
@@ -98,7 +106,7 @@ export async function requestFile(path, { method = 'POST', body, signal } = {}) 
         response = await fetch(`${API_URL}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'include', signal });
     } catch (error) {
         if (error.name === 'AbortError') throw error;
-        throw new ApiError('Cannot reach the server. Check that it is running and try again.', 0);
+        throw new ApiError(tr('common:more.teb377de3'), 0);
     }
     if (!response.ok) {
         let data = null;

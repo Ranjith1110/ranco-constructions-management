@@ -8,29 +8,31 @@ import { formatINR } from '../projectFormat';
 import { projectApi } from '../projectApi';
 import { useSubmit } from '../projectHooks';
 import { Dialog, FormError, SelectField } from '../projectUi';
+import { tr, useLanguage } from '../../../../i18n';
 
 const isAmount = (text) => String(text).trim() !== '' && Number.isFinite(Number(text)) && Math.round(Number(text) * 100) / 100 === Number(text);
 
 export const CategoryDialog = ({ onClose, onCreated }) => {
+    useLanguage();
     const [name, setName] = useState('');
     const [fieldError, setFieldError] = useState('');
     const { busy, error, run } = useSubmit(() => {});
     const submit = (event) => {
         event?.preventDefault();
-        if (!name.trim()) { setFieldError('Enter a category name'); return; }
+        if (!name.trim()) { setFieldError(tr('projects:LabourDialogs.enterACategoryName')); return; }
         setFieldError('');
         run(async () => { const { category } = await projectApi.createLabourCategory({ name }); onCreated(category); });
     };
     return (
-        <Dialog id="labour-cat-title" title="Add labour category" onClose={busy ? () => {} : onClose} footer={(
+        <Dialog id="labour-cat-title" title={tr('projects:LabourDialogs.addLabourCategory')} onClose={busy ? () => {} : onClose} footer={(
             <>
-                <Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} />
-                <Button text={busy ? 'Saving…' : 'Save category'} variant="primary" onClick={submit} disabled={busy} />
+                <Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} />
+                <Button text={busy ? tr('common:shared.saving') : tr('projects:LabourDialogs.saveCategory')} variant="primary" onClick={submit} disabled={busy} />
             </>
         )}>
             <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-                <Input label="Category name" required value={name} onChange={(e) => setName(e.target.value)} maxLength={80} error={fieldError} />
-                <p className="text-xs text-(--cms-muted)">Categories are shared by all projects, for example Mason or Electrician.</p>
+                <Input label={tr('common:shared.categoryName')} required value={name} onChange={(e) => setName(e.target.value)} maxLength={80} error={fieldError} />
+                <p className="text-xs text-(--cms-muted)">{tr('projects:LabourDialogs.categoriesAreSharedByAll')}</p>
                 <FormError message={error} />
             </form>
         </Dialog>
@@ -39,6 +41,7 @@ export const CategoryDialog = ({ onClose, onCreated }) => {
 
 /** Add (editing === null) or edit a labour record. Wage changes are effective-dated; they never rewrite past attendance. */
 export const LabourFormDialog = ({ projectId, editing, categories, onCategoryAdded, onClose, onSaved, notify }) => {
+    useLanguage();
     const [v, setV] = useState(() => ({
         name: editing?.name ?? '', phone: editing?.phone ?? '', category_id: editing?.category_id ? String(editing.category_id) : '',
         joining_date: editing?.joining_date ?? businessDate(), daily_wage: editing?.daily_wage != null ? String(editing.daily_wage) : '',
@@ -53,13 +56,13 @@ export const LabourFormDialog = ({ projectId, editing, categories, onCategoryAdd
     const submit = (event) => {
         event?.preventDefault();
         const next = {};
-        if (!v.name.trim()) next.name = 'Enter the full name';
-        if (v.phone && !/^\+?[\d\s\-()]{7,20}$/.test(v.phone.trim())) next.phone = 'Enter a valid phone number';
-        if (!v.category_id) next.category_id = 'Choose a category';
+        if (!v.name.trim()) next.name = tr('projects:LabourDialogs.enterTheFullName');
+        if (v.phone && !/^\+?[\d\s\-()]{7,20}$/.test(v.phone.trim())) next.phone = tr('projects:LabourDialogs.enterAValidPhoneNumber');
+        if (!v.category_id) next.category_id = tr('projects:LabourDialogs.chooseACategory');
         if (!editing || editing.daily_wage != null) {
-            if (!isAmount(v.daily_wage) || Number(v.daily_wage) <= 0) next.daily_wage = 'Enter a daily wage greater than zero';
+            if (!isAmount(v.daily_wage) || Number(v.daily_wage) <= 0) next.daily_wage = tr('projects:LabourDialogs.enterADailyWageGreater');
         }
-        if (!editing && !v.joining_date) next.joining_date = 'Choose the joining date';
+        if (!editing && !v.joining_date) next.joining_date = tr('projects:LabourDialogs.chooseTheJoiningDate');
         setErrors(next);
         if (Object.keys(next).length) return;
         run(async () => {
@@ -67,40 +70,40 @@ export const LabourFormDialog = ({ projectId, editing, categories, onCategoryAdd
                 const body = { name: v.name, phone: v.phone, category_id: Number(v.category_id), worker_status: v.worker_status, version: editing.version };
                 if (wageChanged) { body.daily_wage = v.daily_wage; body.wage_effective_from = v.wage_effective_from; }
                 await projectApi.updateLabour(projectId, editing.id, body);
-                notify('Labour updated');
+                notify(tr('projects:LabourDialogs.labourUpdated'));
             } else {
                 await projectApi.createLabour(projectId, { name: v.name, phone: v.phone, category_id: Number(v.category_id), joining_date: v.joining_date, daily_wage: v.daily_wage, wage_type: 'daily' }, key);
-                notify('Labour added');
+                notify(tr('projects:LabourDialogs.labourAdded'));
             }
             onSaved();
         });
     };
     return (
         <>
-            <Dialog id="labour-form-title" title={editing ? 'Edit labour' : 'Add labour'} onClose={busy ? () => {} : onClose} footer={(
+            <Dialog id="labour-form-title" title={editing ? tr('projects:LabourDialogs.editLabour') : tr('common:shared.addLabour')} onClose={busy ? () => {} : onClose} footer={(
                 <>
-                    <Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} />
-                    <Button text={busy ? 'Saving…' : editing ? 'Save changes' : 'Add labour'} variant="primary" onClick={submit} disabled={busy} />
+                    <Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} />
+                    <Button text={busy ? tr('common:shared.saving') : editing ? tr('common:shared.saveChanges') : tr('common:shared.addLabour')} variant="primary" onClick={submit} disabled={busy} />
                 </>
             )}>
                 <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-                    <Input label="Full name" required value={v.name} onChange={(e) => set({ name: e.target.value })} maxLength={150} error={errors.name} />
-                    <Input label="Phone number" type="tel" value={v.phone} onChange={(e) => set({ phone: e.target.value })} maxLength={30} error={errors.phone} />
+                    <Input label={tr('common:shared.fullName')} required value={v.name} onChange={(e) => set({ name: e.target.value })} maxLength={150} error={errors.name} />
+                    <Input label={tr('common:shared.phoneNumber')} type="tel" value={v.phone} onChange={(e) => set({ phone: e.target.value })} maxLength={30} error={errors.phone} />
                     <div className="flex items-end gap-2">
-                        <SelectField className="min-w-0 flex-1" label="Category" required value={v.category_id} onChange={(category_id) => set({ category_id })} placeholder="Select category" options={categories.map((c) => ({ value: String(c.id), label: c.name }))} error={errors.category_id} />
-                        <Button text="Add category" variant="secondary" onClick={() => setAddingCategory(true)} />
+                        <SelectField className="min-w-0 flex-1" label={tr('common:shared.category')} required value={v.category_id} onChange={(category_id) => set({ category_id })} placeholder={tr('projects:LabourDialogs.selectCategory')} options={categories.map((c) => ({ value: String(c.id), label: c.name }))} error={errors.category_id} />
+                        <Button text={tr('common:shared.addCategory')} variant="secondary" onClick={() => setAddingCategory(true)} />
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <Input label="Joining date" required type="date" value={v.joining_date} onChange={(e) => set({ joining_date: e.target.value })} disabled={Boolean(editing)} error={errors.joining_date} />
-                        {(!editing || editing.daily_wage != null) && <Input label="Daily wage (₹)" required type="number" step="0.01" min="0" value={v.daily_wage} onChange={(e) => set({ daily_wage: e.target.value })} error={errors.daily_wage} />}
+                        <Input label={tr('common:shared.joiningDate')} required type="date" value={v.joining_date} onChange={(e) => set({ joining_date: e.target.value })} disabled={Boolean(editing)} error={errors.joining_date} />
+                        {(!editing || editing.daily_wage != null) && <Input label={tr('projects:LabourDialogs.dailyWage')} required type="number" step="0.01" min="0" value={v.daily_wage} onChange={(e) => set({ daily_wage: e.target.value })} error={errors.daily_wage} />}
                     </div>
                     {wageChanged && (
                         <div className="flex flex-col gap-1">
-                            <Input label="New wage applies from" type="date" max={businessDate()} min={editing.joining_date} value={v.wage_effective_from} onChange={(e) => set({ wage_effective_from: e.target.value })} />
-                            <p className="text-xs text-(--cms-muted)">Attendance already recorded keeps the wage it was recorded with.</p>
+                            <Input label={tr('projects:LabourDialogs.newWageAppliesFrom')} type="date" max={businessDate()} min={editing.joining_date} value={v.wage_effective_from} onChange={(e) => set({ wage_effective_from: e.target.value })} />
+                            <p className="text-xs text-(--cms-muted)">{tr('projects:LabourDialogs.attendanceAlreadyRecordedKeepsThe')}</p>
                         </div>
                     )}
-                    {editing && <SelectField label="Worker status" value={v.worker_status} onChange={(worker_status) => set({ worker_status })} options={[{ value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }]} />}
+                    {editing && <SelectField label={tr('projects:LabourDialogs.workerStatus')} value={v.worker_status} onChange={(worker_status) => set({ worker_status })} options={[{ value: 'active', label: tr('common:shared.active') }, { value: 'inactive', label: tr('common:shared.inactive') }]} />}
                     <FormError message={error} />
                 </form>
             </Dialog>
@@ -109,10 +112,11 @@ export const LabourFormDialog = ({ projectId, editing, categories, onCategoryAdd
     );
 };
 
-const TYPE_LABEL = { advance: 'Advance', partial: 'Partial Payment', full: 'Full Payment' };
+const TYPE_LABEL = { get advance() { return tr('common:shared.advance'); }, get partial() { return tr('projects:LabourDialogs.partialPayment'); }, get full() { return tr('projects:LabourDialogs.fullPayment'); } };
 
 /** Pay one worker. Types offered depend on the current balance; the server re-validates under a row lock. */
 export const PayDialog = ({ projectId, worker, onClose, onSaved, notify }) => {
+    useLanguage();
     const due = worker.due;
     const types = due > 0 ? ['partial', 'full'] : ['advance'];
     const [v, setV] = useState({ type: due > 0 ? 'full' : 'advance', amount: '', paid_on: businessDate(), mode: 'Cash', reference: '', notes: '' });
@@ -124,49 +128,49 @@ export const PayDialog = ({ projectId, worker, onClose, onSaved, notify }) => {
         event?.preventDefault();
         const next = {};
         if (v.type !== 'full') {
-            if (!isAmount(v.amount) || Number(v.amount) <= 0) next.amount = 'Enter an amount greater than zero';
-            else if (v.type === 'partial' && Number(v.amount) > due) next.amount = `At most ${formatINR(due)} is due`;
+            if (!isAmount(v.amount) || Number(v.amount) <= 0) next.amount = tr('projects:LabourDialogs.enterAnAmountGreaterThan');
+            else if (v.type === 'partial' && Number(v.amount) > due) next.amount = tr('projects:LabourDialogs.atMostIsDue', { due: formatINR(due) });
         }
-        if (!v.paid_on) next.paid_on = 'Choose the payment date';
-        else if (v.paid_on > businessDate()) next.paid_on = 'The date cannot be in the future';
+        if (!v.paid_on) next.paid_on = tr('common:shared.chooseThePaymentDate');
+        else if (v.paid_on > businessDate()) next.paid_on = tr('projects:LabourDialogs.theDateCannotBeIn');
         setErrors(next);
         if (Object.keys(next).length) return;
         run(async () => {
             await projectApi.payLabour(projectId, worker.id, { payment_type: v.type, amount: v.type === 'full' ? undefined : v.amount, paid_on: v.paid_on, payment_mode: v.mode, reference: v.reference, notes: v.notes }, key);
-            notify('Payment recorded');
+            notify(tr('common:shared.paymentRecorded'));
             onSaved();
         });
     };
     return (
-        <Dialog id="labour-pay-title" title={`Pay Labour · ${worker.name}`} onClose={busy ? () => {} : onClose} footer={(
+        <Dialog id="labour-pay-title" title={tr('projects:LabourDialogs.payLabour', { name: worker.name })} onClose={busy ? () => {} : onClose} footer={(
             <>
-                <Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} />
-                <Button text={busy ? 'Recording…' : 'Record payment'} variant="primary" onClick={submit} disabled={busy} />
+                <Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} />
+                <Button text={busy ? tr('common:shared.recording') : tr('common:shared.recordPayment')} variant="primary" onClick={submit} disabled={busy} />
             </>
         )}>
             <form onSubmit={submit} noValidate className="flex flex-col gap-3">
                 <dl className="grid grid-cols-3 gap-2 rounded-lg border border-(--cms-line) bg-(--cms-subtle) p-3 text-[12px]">
-                    <div><dt className="text-(--cms-muted)">Earned</dt><dd className="font-semibold tabular-nums text-(--cms-ink)">{formatINR(worker.earned_total)}</dd></div>
-                    <div><dt className="text-(--cms-muted)">Paid</dt><dd className="font-semibold tabular-nums text-(--cms-ink)">{formatINR(worker.paid_total)}</dd></div>
-                    <div><dt className="text-(--cms-muted)">{due > 0 ? 'Due' : 'Advance'}</dt><dd className="font-semibold tabular-nums text-(--cms-ink)">{formatINR(due > 0 ? due : worker.advance)}</dd></div>
+                    <div><dt className="text-(--cms-muted)">{tr('common:shared.earned')}</dt><dd className="font-semibold tabular-nums text-(--cms-ink)">{formatINR(worker.earned_total)}</dd></div>
+                    <div><dt className="text-(--cms-muted)">{tr('common:shared.paid')}</dt><dd className="font-semibold tabular-nums text-(--cms-ink)">{formatINR(worker.paid_total)}</dd></div>
+                    <div><dt className="text-(--cms-muted)">{due > 0 ? tr('common:shared.due') : tr('common:shared.advance')}</dt><dd className="font-semibold tabular-nums text-(--cms-ink)">{formatINR(due > 0 ? due : worker.advance)}</dd></div>
                 </dl>
-                <fieldset className="flex flex-wrap gap-4" aria-label="Payment type">
+                <fieldset className="flex flex-wrap gap-4" aria-label={tr('common:shared.paymentType')}>
                     {types.map((t) => (
                         <label key={t} className="flex items-center gap-2 text-[13px] font-medium text-(--cms-ink-2)">
                             <input type="radio" name="labour-pay-type" checked={v.type === t} onChange={() => set({ type: t, amount: '' })} /> {TYPE_LABEL[t]}
                         </label>
                     ))}
                 </fieldset>
-                {due <= 0 && <p className="text-xs text-(--cms-muted)">Nothing is due. A payment now is recorded as an advance and adjusts against future wages.</p>}
+                {due <= 0 && <p className="text-xs text-(--cms-muted)">{tr('projects:LabourDialogs.nothingIsDueAPayment')}</p>}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {v.type === 'full'
-                        ? <Input label="Amount (₹)" value={String(due)} readOnly disabled />
-                        : <Input label="Amount (₹)" required type="number" step="0.01" min="0" value={v.amount} onChange={(e) => set({ amount: e.target.value })} error={errors.amount} />}
-                    <Input label="Payment date" required type="date" max={businessDate()} value={v.paid_on} onChange={(e) => set({ paid_on: e.target.value })} error={errors.paid_on} />
+                        ? <Input label={tr('common:shared.amount2')} value={String(due)} readOnly disabled />
+                        : <Input label={tr('common:shared.amount2')} required type="number" step="0.01" min="0" value={v.amount} onChange={(e) => set({ amount: e.target.value })} error={errors.amount} />}
+                    <Input label={tr('common:shared.paymentDate')} required type="date" max={businessDate()} value={v.paid_on} onChange={(e) => set({ paid_on: e.target.value })} error={errors.paid_on} />
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <SelectField label="Payment mode" value={v.mode} onChange={(mode) => set({ mode })} options={PAYMENT_MODES.map((m) => ({ value: m, label: m }))} />
-                    <Input label="Reference no." value={v.reference} onChange={(e) => set({ reference: e.target.value })} maxLength={100} />
+                    <SelectField label={tr('common:shared.paymentMode')} value={v.mode} onChange={(mode) => set({ mode })} options={PAYMENT_MODES.map((m) => ({ value: m, label: m }))} />
+                    <Input label={tr('common:shared.referenceNo')} value={v.reference} onChange={(e) => set({ reference: e.target.value })} maxLength={100} />
                 </div>
                 <FormError message={error} />
             </form>
@@ -175,6 +179,7 @@ export const PayDialog = ({ projectId, worker, onClose, onSaved, notify }) => {
 };
 
 export const BulkPayDialog = ({ projectId, workers, onClose, onSaved, notify }) => {
+    useLanguage();
     const owing = workers.filter((w) => w.due > 0);
     const [picked, setPicked] = useState(() => new Set(owing.map((w) => w.id)));
     const [v, setV] = useState({ paid_on: businessDate(), mode: 'Cash' });
@@ -188,10 +193,10 @@ export const BulkPayDialog = ({ projectId, workers, onClose, onSaved, notify }) 
         run(async () => { const res = await projectApi.bulkPayLabour(projectId, { assignment_ids: [...picked], paid_on: v.paid_on, payment_mode: v.mode }, key); notify(`${res.paid.length} payment${res.paid.length === 1 ? '' : 's'} recorded`); onSaved(); });
     };
     return (
-        <Dialog id="labour-bulk-title" title="Settle dues" onClose={busy ? () => {} : onClose} footer={(
+        <Dialog id="labour-bulk-title" title={tr('projects:LabourDialogs.settleDues')} onClose={busy ? () => {} : onClose} footer={(
             <>
-                <Button text="Cancel" variant="secondary" onClick={onClose} disabled={busy} />
-                <Button text={busy ? 'Recording…' : `Pay ${formatINR(total)}`} variant="primary" onClick={submit} disabled={busy || !picked.size} />
+                <Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} disabled={busy} />
+                <Button text={busy ? tr('common:shared.recording') : tr('projects:LabourDialogs.pay', { total: formatINR(total) })} variant="primary" onClick={submit} disabled={busy || !picked.size} />
             </>
         )}>
             <form onSubmit={submit} className="flex flex-col gap-3">
@@ -206,8 +211,8 @@ export const BulkPayDialog = ({ projectId, workers, onClose, onSaved, notify }) 
                     ))}
                 </ul>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <Input label="Payment date" type="date" max={businessDate()} value={v.paid_on} onChange={(e) => setV((c) => ({ ...c, paid_on: e.target.value }))} />
-                    <SelectField label="Payment mode" value={v.mode} onChange={(mode) => setV((c) => ({ ...c, mode }))} options={PAYMENT_MODES.map((m) => ({ value: m, label: m }))} />
+                    <Input label={tr('common:shared.paymentDate')} type="date" max={businessDate()} value={v.paid_on} onChange={(e) => setV((c) => ({ ...c, paid_on: e.target.value }))} />
+                    <SelectField label={tr('common:shared.paymentMode')} value={v.mode} onChange={(mode) => setV((c) => ({ ...c, mode }))} options={PAYMENT_MODES.map((m) => ({ value: m, label: m }))} />
                 </div>
                 <FormError message={error} />
             </form>

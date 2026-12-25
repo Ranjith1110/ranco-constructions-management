@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 // Geometry and export for the logo cropper. Crop rectangles are in the source image's own pixels.
 export const MIN_SIDE = 32; // the server's smallest accepted logo side
 const MAX_SIDE = 4000;
@@ -28,7 +29,7 @@ export const drawCrop = (canvas, image, crop, width, height) => {
     canvas.getContext('2d').drawImage(image, crop.x, crop.y, crop.width, crop.height, 0, 0, width, height);
 };
 
-const toBlob = (canvas, type) => new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The image could not be processed.'))), type, 0.95));
+const toBlob = (canvas, type) => new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error(tr('superAdmin:logoCrop.theImageCouldNotBe')))), type, 0.95));
 const EXTENSIONS = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 
 /**
@@ -48,7 +49,7 @@ export async function croppedFile(file, image, crop, size) {
             const name = `${file.name.replace(/\.[^.]*$/, '') || 'logo'}.${EXTENSIONS[blob.type]}`;
             return new File([blob], name, { type: blob.type });
         }
-        if (Math.min(width, height) <= MIN_SIDE) throw new Error('The cropped image is still larger than 2 MB.');
+        if (Math.min(width, height) <= MIN_SIDE) throw new Error(tr('superAdmin:logoCrop.theCroppedImageIsStill'));
         scale *= 0.85;
     }
 }

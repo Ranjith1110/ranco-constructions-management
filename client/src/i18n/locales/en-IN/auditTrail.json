@@ -1,0 +1,57 @@
+{
+  "AuditEventCard": {
+    "project": "Project: {{project_name}}",
+    "field": "field",
+    "changed": "changed:",
+    "whereThisEventCameFrom": "Where this event came from",
+    "showDetails": "Show details",
+    "eventId": "Event ID:",
+    "source": "Source:",
+    "recorded": "Recorded:",
+    "request": "Request:",
+    "networkAddress": "Network address:",
+    "noFieldLevelChangesWere": "No field-level changes were recorded for this event.",
+    "whatChanged": "What changed",
+    "before": "Before",
+    "after": "After",
+    "seeEveryChangeToThis": "See every change to this record"
+  },
+  "AuditFeed": {
+    "pagination": "Pagination",
+    "event": "event"
+  },
+  "AuditFilters": {
+    "auditFilters": "Audit filters",
+    "searchTheAuditTrail": "Search the audit trail",
+    "searchSummariesRecordsAndUsers": "Search summaries, records and users…",
+    "user": "User",
+    "allUsers": "All users",
+    "allActions": "All actions",
+    "recordType": "Record type",
+    "allRecordTypes": "All record types",
+    "module": "Module",
+    "clearFilters": "Clear filters"
+  },
+  "AuditTrailCom": {
+    "exportedTheFirst5000": "Exported the first 5,000 matching events. Narrow the filters to export the rest.",
+    "exportDownloadedThisExportHas": "Export downloaded. This export has been recorded in the audit trail.",
+    "auditTrail": "Audit Trail",
+    "aReadOnlyRecordOf": "A read-only record of who did what, and when. Events are written by the server and can not be edited or deleted.",
+    "exporting": "Exporting…",
+    "exportForAuditor": "Export for auditor",
+    "loadingAuditEvents": "Loading audit events…",
+    "noAuditEventsMatchThese": "No audit events match these filters."
+  },
+  "RecordHistoryDialog": {
+    "recordHistory": "Record history",
+    "everyRecordedChangeNewestFirst": "· every recorded change, newest first",
+    "loadingHistory": "Loading history…",
+    "noHistoryHasBeenRecorded": "No history has been recorded for this record."
+  },
+  "msg": {
+    "fieldsChanged_one": "{{count}} field changed:",
+    "fieldsChanged_other": "{{count}} fields changed:",
+    "events_one": "{{count}} event",
+    "events_other": "{{count}} events"
+  }
+}

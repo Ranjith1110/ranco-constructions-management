@@ -14,10 +14,12 @@ import { AddLabourDialog, CategoriesDialog, EditLabourDialog } from './FieldDial
 import LabourRegister from './LabourRegister';
 import { addDays, fieldApi } from './fieldApi';
 import { usePermissions } from '../permissions/permissionContext';
+import { tr, useLanguage } from '../../../i18n';
 
 // Field Operations — Daily Attendance. Everything here is read from and written to the same labour records as the project
 // Employees tab. The selected project and date live in the URL, so they survive a refresh and a visit to the project.
 const FieldOperationsCom = () => {
+    useLanguage();
     const { can } = usePermissions();
     const { capabilities } = useRole();
     const navigate = useNavigate();
@@ -44,34 +46,34 @@ const FieldOperationsCom = () => {
             <LeadToast toast={toast} />
             <div className="cms-feature-header flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
                 <div>
-                    <p className="mb-1 text-xs font-medium text-(--cms-muted)">Field Operations<PersonaSuffix /></p>
-                    <h1 className="text-(--cms-ink)">Daily attendance</h1>
+                    <p className="mb-1 text-xs font-medium text-(--cms-muted)">{tr('fieldOperations:FieldOperationsCom.fieldOperations')}<PersonaSuffix /></p>
+                    <h1 className="text-(--cms-ink)">{tr('fieldOperations:FieldOperationsCom.dailyAttendance')}</h1>
                     <PersonaLine className="mt-1 text-xs font-medium text-(--cms-muted)" />
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                    {capabilities.fieldCategories && <Button text="Categories" variant="secondary" icon={FiTag} onClick={() => setDialog({ type: 'categories' })} />}
-                    {(meta.data?.can_manage && can('labour.manage')) && <Button text="Add labour" icon={FiPlus} onClick={() => setDialog({ type: 'add' })} />}
+                    {capabilities.fieldCategories && <Button text={tr('common:shared.categories')} variant="secondary" icon={FiTag} onClick={() => setDialog({ type: 'categories' })} />}
+                    {(meta.data?.can_manage && can('labour.manage')) && <Button text={tr('common:shared.addLabour')} icon={FiPlus} onClick={() => setDialog({ type: 'add' })} />}
                 </div>
             </div>
 
             {meta.error ? <ErrorNotice message={meta.error} onRetry={meta.reload} /> : meta.loading && !meta.data ? <div className="cms-panel h-24 animate-pulse" aria-busy="true" /> : projects.length === 0 ? (
-                <EmptyPanel title="No projects available">There are no projects you can record attendance for. Projects assigned to you appear here.</EmptyPanel>
+                <EmptyPanel title={tr('fieldOperations:FieldOperationsCom.noProjectsAvailable')}>{tr('fieldOperations:FieldOperationsCom.thereAreNoProjectsYou')}</EmptyPanel>
             ) : (
                 <>
                     <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                         <div className="grid gap-3 sm:grid-cols-[minmax(0,18rem)_auto]">
-                            <SelectField label="Project" value={String(projectId)} onChange={(v) => update({ project: v })} options={projects.map((p) => ({ value: String(p.id), label: p.name }))} />
+                            <SelectField label={tr('common:shared.project')} value={String(projectId)} onChange={(v) => update({ project: v })} options={projects.map((p) => ({ value: String(p.id), label: p.name }))} />
                             <div className="flex flex-col gap-1.5">
-                                <span className="text-xs font-semibold text-(--cms-ink-2)">Attendance date</span>
+                                <span className="text-xs font-semibold text-(--cms-ink-2)">{tr('fieldOperations:FieldOperationsCom.attendanceDate')}</span>
                                 <div className="flex items-center gap-2">
-                                    <button type="button" aria-label="Previous day" className="cms-panel grid size-11 place-items-center" onClick={() => update({ date: addDays(date, -1) })}><FiChevronLeft size={16} /></button>
-                                    <input type="date" aria-label="Attendance date" value={date} max={today} onChange={(e) => e.target.value && update({ date: e.target.value })} className="cms-field-control h-11 min-w-0 bg-transparent px-3 text-[13px]" />
-                                    <button type="button" aria-label="Next day" disabled={date >= today} className="cms-panel grid size-11 place-items-center disabled:opacity-40" onClick={() => update({ date: addDays(date, 1) })}><FiChevronRight size={16} /></button>
-                                    <Button text="Today" variant="secondary" onClick={() => update({ date: '' })} disabled={date === today} />
+                                    <button type="button" aria-label={tr('fieldOperations:FieldOperationsCom.previousDay')} className="cms-panel grid size-11 place-items-center" onClick={() => update({ date: addDays(date, -1) })}><FiChevronLeft size={16} className="rtl:-scale-x-100" /></button>
+                                    <input type="date" aria-label={tr('fieldOperations:FieldOperationsCom.attendanceDate')} value={date} max={today} onChange={(e) => e.target.value && update({ date: e.target.value })} className="cms-field-control h-11 min-w-0 bg-transparent px-3 text-[13px]" />
+                                    <button type="button" aria-label={tr('fieldOperations:FieldOperationsCom.nextDay')} disabled={date >= today} className="cms-panel grid size-11 place-items-center disabled:opacity-40" onClick={() => update({ date: addDays(date, 1) })}><FiChevronRight size={16} className="rtl:-scale-x-100" /></button>
+                                    <Button text={tr('common:shared.today')} variant="secondary" onClick={() => update({ date: '' })} disabled={date === today} />
                                 </div>
                             </div>
                         </div>
-                        <button type="button" className="self-start text-xs font-semibold text-(--cms-muted) hover:text-primary lg:self-end" onClick={() => navigate(rolePath(`/projects/${projectId}`))}>Full project view →</button>
+                        <button type="button" className="self-start text-xs font-semibold text-(--cms-muted) hover:text-primary lg:self-end" onClick={() => navigate(rolePath(`/projects/${projectId}`))}>{tr('fieldOperations:FieldOperationsCom.fullProjectView')}</button>
                     </div>
 
                     <DailyAttendance key={`${projectId}|${date}|${dailyV}`} projectId={projectId} date={date} version={dailyV} notify={notify} onChanged={() => setRecordsV((n) => n + 1)} />

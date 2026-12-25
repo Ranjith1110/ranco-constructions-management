@@ -22,10 +22,13 @@ import { messageOf } from './projectHooks';
 import { ErrorNotice, ProgressBar } from './projectUi';
 import { toLabel } from '../formatLabel';
 import { usePermissions } from '../permissions/permissionContext';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 const TABS = ['OVERVIEW', 'PHASES', 'TRACKING', 'CHANGE ORDERS', 'EMPLOYEES', 'SUBCONTRACTORS', 'EQUIPMENT', 'BALANCE SHEET'];
 
 const ProjectDetailsCom = () => {
+    useLanguage();
     const navigate = useNavigate();
     const rolePath = useRolePath();
     const { id } = useParams();
@@ -50,12 +53,12 @@ const ProjectDetailsCom = () => {
 
     const back = (
         <button onClick={() => navigate(rolePath('/projects'))} className="mb-4 flex w-max items-center gap-2 text-xs font-semibold text-(--cms-muted) transition-colors hover:text-(--cms-accent-text)">
-            <FiArrowLeft size={12} /> All projects
+            <FiArrowLeft size={12} className="rtl:-scale-x-100" /> {tr('common:shared.allProjects')}
         </button>
     );
 
     if (error) return <div className="cms-page flex w-full flex-col">{back}<ErrorNotice message={error} onRetry={refresh} /></div>;
-    if (!detail) return <div className="cms-page flex w-full flex-col">{back}<p className="text-[13px] font-medium text-(--cms-muted)" role="status">Loading project…</p></div>;
+    if (!detail) return <div className="cms-page flex w-full flex-col">{back}<p className="text-[13px] font-medium text-(--cms-muted)" role="status">{tr('projects:ProjectDetailsCom.loadingProject')}</p></div>;
 
     const { project, can_manage: canManage, can_track: canTrack } = detail;
     const caps = { can_manage: canManage, can_track: canTrack, can_view_finance: Boolean(detail.can_view_finance), can_pay: Boolean(detail.can_pay), can_approve: Boolean(detail.can_approve) };
@@ -75,26 +78,26 @@ const ProjectDetailsCom = () => {
                     {back}
                     <div className="flex flex-wrap items-center gap-3">
                         <h1 className="min-w-0 break-words text-(--cms-ink)">{project.name}</h1>
-                        <span className={projectStatusClass(project.status)}>{project.status}</span>
+                        <span className={projectStatusClass(project.status)}>{tv(project.status)}</span>
                     </div>
                     <p className={`mt-2 flex ${projectPersona ? 'flex-wrap ' : ''}items-center gap-1.5 text-xs font-medium text-(--cms-muted)`}>
-                        <FiMapPin size={12} /> {project.location || 'Location not set'} · Client: {project.client_name || '—'}<PersonaInline scope="project" />
+                        <FiMapPin size={12} /> {project.location || tr('projects:ProjectDetailsCom.locationNotSet')} {tr('projects:ProjectDetailsCom.client')} {project.client_name || '—'}<PersonaInline scope="project" />
                     </p>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-3 xl:mt-0">
-                    {can('finance.view') && <Button text="Finance" variant="secondary" onClick={() => navigate(rolePath(`/projects/${id}/finance`))} />}
-                    {can('procurement.view') && <Button text="Procurement" variant="secondary" onClick={() => navigate(rolePath(`/projects/${id}/procurement`))} />}
-                    <Button text="3D Drawings" variant="secondary" onClick={() => navigate(rolePath(`/projects/${id}/3d-viewer`))} />
-                    {canManage && <Button text="Edit project" variant="secondary" icon="FiEdit2" onClick={() => navigate(rolePath(`/projects/${id}/edit`))} />}
+                    {can('finance.view') && <Button text={tr('common:shared.finance')} variant="secondary" onClick={() => navigate(rolePath(`/projects/${id}/finance`))} />}
+                    {can('procurement.view') && <Button text={tr('common:shared.procurement')} variant="secondary" onClick={() => navigate(rolePath(`/projects/${id}/procurement`))} />}
+                    <Button text={tr('projects:ProjectDetailsCom.3dDrawings')} variant="secondary" onClick={() => navigate(rolePath(`/projects/${id}/3d-viewer`))} />
+                    {canManage && <Button text={tr('projects:ProjectDetailsCom.editProject')} variant="secondary" icon="FiEdit2" onClick={() => navigate(rolePath(`/projects/${id}/edit`))} />}
                 </div>
             </div>
 
             <div className="cms-panel flex flex-col gap-2 p-3">
                 <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-(--cms-muted)">Overall completion</span>
+                    <span className="text-xs font-semibold text-(--cms-muted)">{tr('projects:ProjectDetailsCom.overallCompletion')}</span>
                     <span className="cms-stat-value text-2xl font-bold tabular-nums text-(--cms-ink)">{formatPercent(project.overall_progress)}</span>
                 </div>
-                <ProgressBar value={project.overall_progress} className="h-2" label="Overall completion" />
+                <ProgressBar value={project.overall_progress} className="h-2" label={tr('projects:ProjectDetailsCom.overallCompletion')} />
             </div>
 
             <div className="custom-scrollbar flex overflow-x-auto border-b border-(--cms-line)" role="tablist">
@@ -108,11 +111,11 @@ const ProjectDetailsCom = () => {
             {activeTab === 'OVERVIEW' && <ProjectOverviewCom project={project} />}
             {activeTab === 'PHASES' && <ProjectPhasesCom {...shared} />}
             {activeTab === 'TRACKING' && <ProjectTrackingCom {...shared} />}
-            {activeTab === 'CHANGE ORDERS' && (caps.can_view_finance ? <ProjectChangeOrdersCom {...changeOrderProps} /> : <ProjectDeferredCom title="Change orders" restricted />)}
+            {activeTab === 'CHANGE ORDERS' && (caps.can_view_finance ? <ProjectChangeOrdersCom {...changeOrderProps} /> : <ProjectDeferredCom title={tr('projects:ProjectDetailsCom.changeOrders')} restricted />)}
             {activeTab === 'EMPLOYEES' && <ProjectEmployeesCom {...crewProps} />}
             {activeTab === 'EQUIPMENT' && <ProjectEquipmentCom {...shared} />}
-            {activeTab === 'SUBCONTRACTORS' && (caps.can_view_finance ? <ProjectSubcontractorsCom {...subcontractorProps} /> : <ProjectDeferredCom title="Subcontractors" restricted />)}
-            {activeTab === 'BALANCE SHEET' && (caps.can_view_finance ? <ProjectBalanceSheetCom {...shared} onOpenTab={setActiveTab} /> : <ProjectDeferredCom title="Balance sheet" restricted />)}
+            {activeTab === 'SUBCONTRACTORS' && (caps.can_view_finance ? <ProjectSubcontractorsCom {...subcontractorProps} /> : <ProjectDeferredCom title={tr('common:shared.subcontractors')} restricted />)}
+            {activeTab === 'BALANCE SHEET' && (caps.can_view_finance ? <ProjectBalanceSheetCom {...shared} onOpenTab={setActiveTab} /> : <ProjectDeferredCom title={tr('projects:ProjectDetailsCom.balanceSheet')} restricted />)}
         </div>
     );
 };

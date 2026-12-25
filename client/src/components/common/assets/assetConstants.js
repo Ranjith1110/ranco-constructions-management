@@ -1,15 +1,16 @@
+import { tr } from '../../../i18n';
 export const ASSET_STATUS = {
-    available: { label: 'Available', tone: 'success' },
-    deployed: { label: 'Deployed', tone: 'info' },
-    maintenance: { label: 'Under Maintenance', tone: 'warning' },
-    inactive: { label: 'Inactive', tone: 'neutral' },
-    retired: { label: 'Retired', tone: 'neutral' },
+    available: { get label() { return tr('assets:assetConstants.available'); }, tone: 'success' },
+    deployed: { get label() { return tr('assets:assetConstants.deployed'); }, tone: 'info' },
+    maintenance: { get label() { return tr('assets:assetConstants.underMaintenance'); }, tone: 'warning' },
+    inactive: { get label() { return tr('common:shared.inactive'); }, tone: 'neutral' },
+    retired: { get label() { return tr('assets:assetConstants.retired'); }, tone: 'neutral' },
 };
 export const OWNERSHIP = { owned: 'Owned', rented: 'Rented', leased: 'Leased' };
 export const RENTAL_UNIT = { hour: 'per hour', day: 'per day', fixed: 'fixed period' };
-export const USAGE_STATUS = { pending: { label: 'Pending', tone: 'warning' }, approved: { label: 'Approved', tone: 'success' }, rejected: { label: 'Rejected', tone: 'danger' } };
+export const USAGE_STATUS = { pending: { get label() { return tr('assets:assetConstants.pending'); }, tone: 'warning' }, approved: { get label() { return tr('common:shared.approved'); }, tone: 'success' }, rejected: { get label() { return tr('common:shared.rejected'); }, tone: 'danger' } };
 export const MAINTENANCE_TYPE = { scheduled: 'Scheduled', preventive: 'Preventive', breakdown: 'Breakdown', repair: 'Repair', service: 'Service' };
-export const MAINTENANCE_STATUS = { scheduled: { label: 'Scheduled', tone: 'neutral' }, in_progress: { label: 'In Progress', tone: 'warning' }, completed: { label: 'Completed', tone: 'success' }, cancelled: { label: 'Cancelled', tone: 'neutral' } };
+export const MAINTENANCE_STATUS = { scheduled: { get label() { return tr('assets:assetConstants.scheduled'); }, tone: 'neutral' }, in_progress: { get label() { return tr('assets:assetConstants.inProgress'); }, tone: 'warning' }, completed: { get label() { return tr('common:shared.completed'); }, tone: 'success' }, cancelled: { get label() { return tr('common:shared.cancelled'); }, tone: 'neutral' } };
 export const MAINTENANCE_NEXT = { scheduled: ['in_progress', 'completed', 'cancelled'], in_progress: ['completed', 'cancelled'] };
 
 /** UI hints only; the server decides. */

@@ -2,17 +2,19 @@ import { FiArchive, FiAward, FiCalendar, FiEdit2, FiPlus, FiRepeat, FiRotateCcw,
 import Button from '../Button';
 import { ACTIVITY_TYPES, stageLabel } from './leadConstants';
 import { formatDateTime } from './leadFormat';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 const isInstant = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value);
 
 // Body text for a system event; follow-up entries show the actual dates instead of repeating the title.
 const describe = (event) => {
-    if (event.event_type === 'stage_changed') return `Status: ${stageLabel(event.previous_value)} → ${stageLabel(event.new_value)}`;
+    if (event.event_type === 'stage_changed') return tr('leads:LeadTimeline.status', { previous_value: stageLabel(event.previous_value), new_value: stageLabel(event.new_value) });
     const before = isInstant(event.previous_value) ? formatDateTime(event.previous_value) : null;
     const after = isInstant(event.new_value) ? formatDateTime(event.new_value) : null;
-    if (event.event_type === 'follow_up_set' && after) return `Follow-up set for ${after}`;
-    if (event.event_type === 'follow_up_rescheduled' && before && after) return `Follow-up moved from ${before} to ${after}`;
-    if (event.event_type === 'follow_up_cleared' && before) return `Follow-up for ${before} removed`;
+    if (event.event_type === 'follow_up_set' && after) return tr('leads:LeadTimeline.followUpSetFor', { after });
+    if (event.event_type === 'follow_up_rescheduled' && before && after) return tr('leads:LeadTimeline.followUpMovedFromTo', { before, after });
+    if (event.event_type === 'follow_up_cleared' && before) return tr('leads:LeadTimeline.followUpForRemoved', { before });
     return event.notes;
 };
 
@@ -37,13 +39,15 @@ const TONES = {
 };
 
 // Shows the saved history exactly as the server returned it (newest first). Nothing is derived from the current stage.
-const LeadTimeline = ({ events, loading, hasMore, onLoadMore, loadingMore }) => (
+const LeadTimeline = ({ events, loading, hasMore, onLoadMore, loadingMore }) => {
+    useLanguage();
+    return (
     <div className="cms-panel flex flex-col p-4">
-        <h2 className="mb-4 text-xs font-semibold text-(--cms-muted)">Timeline</h2>
+        <h2 className="mb-4 text-xs font-semibold text-(--cms-muted)">{tr('leads:LeadTimeline.timeline')}</h2>
 
-        {loading && <p className="py-6 text-center text-[13px] text-(--cms-muted)">Loading timeline…</p>}
+        {loading && <p className="py-6 text-center text-[13px] text-(--cms-muted)">{tr('leads:LeadTimeline.loadingTimeline')}</p>}
 
-        {!loading && events.length === 0 && <p className="py-6 text-center text-[13px] text-(--cms-muted)">No activity recorded yet.</p>}
+        {!loading && events.length === 0 && <p className="py-6 text-center text-[13px] text-(--cms-muted)">{tr('leads:LeadTimeline.noActivityRecordedYet')}</p>}
 
         {!loading && events.length > 0 && (
             <ol className="relative flex flex-col">
@@ -61,7 +65,7 @@ const LeadTimeline = ({ events, loading, hasMore, onLoadMore, loadingMore }) => 
                             </span>
                             <div className="min-w-0">
                                 <p className="flex flex-wrap items-center gap-x-2 text-xs font-bold text-(--cms-ink-2)">
-                                    {heading}
+                                    {tv(heading)}
                                     <span className="font-medium text-(--cms-muted)">
                                         {formatDateTime(event.created_at)}{event.performed_by_name ? ` · ${event.performed_by_name}` : ''}
                                     </span>
@@ -78,10 +82,11 @@ const LeadTimeline = ({ events, loading, hasMore, onLoadMore, loadingMore }) => 
 
         {hasMore && (
             <div className="mt-4 flex justify-center">
-                <Button text={loadingMore ? 'Loading…' : 'Load more'} variant="secondary" disabled={loadingMore} onClick={onLoadMore} />
+                <Button text={loadingMore ? tr('common:shared.loading') : tr('common:shared.loadMore')} variant="secondary" disabled={loadingMore} onClick={onLoadMore} />
             </div>
         )}
     </div>
 );
+};
 
 export default LeadTimeline;

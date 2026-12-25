@@ -1,4 +1,5 @@
 import { FiArrowDownRight, FiArrowUpRight } from 'react-icons/fi';
+import { tv } from '../../i18n/values';
 
 const trendColors = {
     positive: 'text-(--cms-success)',
@@ -11,7 +12,7 @@ const DashboardStatCard = ({ label, value, icon: Icon, trend, tone }) => {
     return (
         <dl className="cms-panel cms-kpi">
             <div className="cms-kpi-head">
-                <dt className="cms-kpi-label">{label}</dt>
+                <dt className="cms-kpi-label">{tv(label)}</dt>
                 {Icon && <span className="cms-stat-icon" aria-hidden="true"><Icon size={14} /></span>}
             </div>
             <dd className="cms-stat-value m-0 break-words">{value}</dd>

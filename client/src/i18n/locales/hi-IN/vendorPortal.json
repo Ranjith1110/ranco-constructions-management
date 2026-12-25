@@ -1,0 +1,15 @@
+{
+  "VendorBidInvitationsCom": {
+    "cementAndSteelSupply": "सीमेंट और स्टील आपूर्ति",
+    "brickAndAggregateSupply": "ईंट और गिट्टी आपूर्ति",
+    "equipmentRental": "उपकरण किराया",
+    "bidInvitations": "बोली आमंत्रण",
+    "bidInvitations2": "बोली आमंत्रण",
+    "searchBidInvitations": "बोली आमंत्रण खोजें",
+    "searchInvitations": "आमंत्रण खोजें…",
+    "open": "खोलें",
+    "closed": "बंद",
+    "invitation": "आमंत्रण",
+    "noInvitationsMatchYourFilters": "आपके फ़िल्टर से कोई आमंत्रण मेल नहीं खाता।"
+  }
+}

@@ -4,16 +4,18 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FiChevronsLeft, FiChevronsRight, FiLogOut, FiMoreHorizontal, FiX } from 'react-icons/fi';
 import { useSignOut } from './auth/useAuth';
 import { useWorkspaceShell } from './workspaceShellContext';
+import { tr, useLanguage } from '../../i18n';
+import { navLabel } from './roleConfig';
 
 const COLLAPSE_KEY = 'cms-sidebar-collapsed';
 const PERSONAL_PATH = /\/my-attendance$/;
 
 // Shorter labels for the mobile bottom navigation only.
 const SHORT_LABELS = {
-    'Field Operations': 'Field Ops',
-    'My Attendance': 'Attendance',
-    'Bid Invitations': 'Bids',
-    'Company Settings': 'Settings',
+    get 'Field Operations'() { return tr('common:WorkspaceSidebar.fieldOps'); },
+    get 'My Attendance'() { return tr('common:shared.attendance'); },
+    get 'Bid Invitations'() { return tr('common:WorkspaceSidebar.bids'); },
+    get 'Company Settings'() { return tr('common:WorkspaceSidebar.settings'); },
 };
 
 // Sidebar groups (presentation only): each module's last URL segment decides its heading. Order, destinations and
@@ -48,14 +50,15 @@ const readCollapsed = () => {
 };
 
 const Brand = ({ compact = false }) => {
+    useLanguage();
     const { brandLogo } = useTheme();
     return (
         <>
             <img src={brandLogo ?? '/logo.png'} alt="" className="cms-sidebar-logo" data-custom={brandLogo ? 'true' : undefined} />
             {!compact && (
                 <div className="min-w-0">
-                    <p className="cms-sidebar-title">Ranco</p>
-                    <p className="cms-sidebar-subtitle">Construction Management</p>
+                    <p className="cms-sidebar-title">{tr('common:shared.ranco')}</p>
+                    <p className="cms-sidebar-subtitle">{tr('common:WorkspaceSidebar.constructionManagement')}</p>
                 </div>
             )}
         </>
@@ -69,6 +72,7 @@ const placeTip = (event) => {
 };
 
 const WorkspaceSidebar = ({ items, primary = [] }) => {
+    useLanguage();
     const [collapsed, setCollapsed] = useState(readCollapsed);
     const { pathname } = useLocation();
     const navigate = useNavigate();
@@ -147,14 +151,14 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                 type="button"
                 className="cms-nav-item"
                 aria-current={active ? 'page' : undefined}
-                aria-label={iconOnly ? name : undefined}
+                aria-label={iconOnly ? navLabel(name) : undefined}
                 onClick={() => navigate(path)}
                 onPointerEnter={iconOnly ? placeTip : undefined}
                 onFocus={iconOnly ? placeTip : undefined}
             >
                 <Icon size={17} aria-hidden="true" />
-                <span className={iconOnly ? 'sr-only' : 'cms-nav-label'}>{name}</span>
-                {iconOnly && <span className="cms-nav-tooltip" aria-hidden="true">{name}</span>}
+                <span className={iconOnly ? 'sr-only' : 'cms-nav-label'}>{navLabel(name)}</span>
+                {iconOnly && <span className="cms-nav-tooltip" aria-hidden="true">{navLabel(name)}</span>}
             </button>
         );
     });
@@ -166,7 +170,7 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                     {renderItems(workItems, iconOnly)}
                     {personalItems.length > 0 && (
                         <>
-                            <p className="cms-sidebar-section" aria-hidden={iconOnly || undefined}>Personal</p>
+                            <p className="cms-sidebar-section" aria-hidden={iconOnly || undefined}>{tr('common:WorkspaceSidebar.personal')}</p>
                             {renderItems(personalItems, iconOnly, workItems.length)}
                         </>
                     )}
@@ -175,27 +179,27 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
         }
         return groupItems(items).map((group, i) => (
             <div key={group.title} className="cms-sidebar-group" role="group" aria-labelledby={`nav-group-${i}`}>
-                <p id={`nav-group-${i}`} className="cms-sidebar-section" aria-hidden={iconOnly || undefined}>{group.title}</p>
+                <p id={`nav-group-${i}`} className="cms-sidebar-section" aria-hidden={iconOnly || undefined}>{navLabel(group.title)}</p>
                 {renderItems(group.items, iconOnly)}
             </div>
         ));
     };
 
     const renderSignOut = (iconOnly) => (
-        <button className="cms-nav-item" type="button" onClick={signOut} aria-label={iconOnly ? 'Sign out' : undefined} onPointerEnter={iconOnly ? placeTip : undefined} onFocus={iconOnly ? placeTip : undefined}>
+        <button className="cms-nav-item" type="button" onClick={signOut} aria-label={iconOnly ? tr('common:shared.signOut') : undefined} onPointerEnter={iconOnly ? placeTip : undefined} onFocus={iconOnly ? placeTip : undefined}>
             <FiLogOut size={17} aria-hidden="true" />
-            <span className={iconOnly ? 'sr-only' : 'cms-nav-label'}>Sign out</span>
-            {iconOnly && <span className="cms-nav-tooltip" aria-hidden="true">Sign out</span>}
+            <span className={iconOnly ? 'sr-only' : 'cms-nav-label'}>{tr('common:shared.signOut')}</span>
+            {iconOnly && <span className="cms-nav-tooltip" aria-hidden="true">{tr('common:shared.signOut')}</span>}
         </button>
     );
 
     return (
         <>
-            <aside className="cms-sidebar" data-collapsed={collapsed} aria-label="Primary">
+            <aside className="cms-sidebar" data-collapsed={collapsed} aria-label={tr('common:WorkspaceSidebar.primary')}>
                 <div className="cms-sidebar-brand">
                     <Brand compact={collapsed} />
                 </div>
-                <nav id="workspace-navigation" className="cms-sidebar-scroll" aria-label="Workspace">
+                <nav id="workspace-navigation" className="cms-sidebar-scroll" aria-label={tr('common:WorkspaceSidebar.workspace')}>
                     {renderNav(collapsed)}
                 </nav>
                 <div className="cms-sidebar-footer">
@@ -208,11 +212,11 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                         onFocus={collapsed ? placeTip : undefined}
                         aria-controls="workspace-navigation"
                         aria-expanded={!collapsed}
-                        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                        aria-label={collapsed ? tr('common:WorkspaceSidebar.expandSidebar') : tr('common:WorkspaceSidebar.collapseSidebar')}
                     >
-                        {collapsed ? <FiChevronsRight size={17} aria-hidden="true" /> : <FiChevronsLeft size={17} aria-hidden="true" />}
-                        {!collapsed && <span className="cms-nav-label">Collapse</span>}
-                        {collapsed && <span className="cms-nav-tooltip" aria-hidden="true">Expand sidebar</span>}
+                        {collapsed ? <FiChevronsRight size={17} aria-hidden="true" className="rtl:-scale-x-100" /> : <FiChevronsLeft size={17} aria-hidden="true" className="rtl:-scale-x-100" />}
+                        {!collapsed && <span className="cms-nav-label">{tr('common:WorkspaceSidebar.collapse')}</span>}
+                        {collapsed && <span className="cms-nav-tooltip" aria-hidden="true">{tr('common:WorkspaceSidebar.expandSidebar')}</span>}
                     </button>
                 </div>
             </aside>
@@ -233,12 +237,12 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                     >
                         <div className="cms-sheet-handle" aria-hidden="true" />
                         <div className="cms-sheet-header">
-                            <h2 id="workspace-drawer-title" className="cms-sheet-title">More</h2>
-                            <button type="button" className="cms-icon-button" onClick={closeDrawer} aria-label="Close menu" data-autofocus>
+                            <h2 id="workspace-drawer-title" className="cms-sheet-title">{tr('common:WorkspaceSidebar.more')}</h2>
+                            <button type="button" className="cms-icon-button" onClick={closeDrawer} aria-label={tr('common:WorkspaceSidebar.closeMenu')} data-autofocus>
                                 <FiX size={18} aria-hidden="true" />
                             </button>
                         </div>
-                        <nav className="cms-sheet-scroll" aria-label="More modules">
+                        <nav className="cms-sheet-scroll" aria-label={tr('common:WorkspaceSidebar.moreModules')}>
                             <div className="cms-sheet-grid">
                                 {moreWork.map(({ name, icon: Icon, path }) => (
                                     <button
@@ -249,13 +253,13 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                                         onClick={() => navigate(path)}
                                     >
                                         <span className="cms-sheet-icon" aria-hidden="true"><Icon size={18} /></span>
-                                        <span className="cms-nav-label">{name}</span>
+                                        <span className="cms-nav-label">{navLabel(name)}</span>
                                     </button>
                                 ))}
                             </div>
                             {morePersonal.length > 0 && (
                                 <>
-                                    <p className="cms-sheet-section">Personal</p>
+                                    <p className="cms-sheet-section">{tr('common:WorkspaceSidebar.personal')}</p>
                                     <div className="cms-sheet-grid">
                                         {morePersonal.map(({ name, icon: Icon, path }) => (
                                             <button
@@ -266,7 +270,7 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                                                 onClick={() => navigate(path)}
                                             >
                                                 <span className="cms-sheet-icon" aria-hidden="true"><Icon size={18} /></span>
-                                                <span className="cms-nav-label">{name}</span>
+                                                <span className="cms-nav-label">{navLabel(name)}</span>
                                             </button>
                                         ))}
                                     </div>
@@ -276,14 +280,14 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                         <div className="cms-sheet-footer">
                             <button className="cms-sheet-item" type="button" onClick={signOut}>
                                 <span className="cms-sheet-icon" aria-hidden="true"><FiLogOut size={18} /></span>
-                                <span className="cms-nav-label">Sign out</span>
+                                <span className="cms-nav-label">{tr('common:shared.signOut')}</span>
                             </button>
                         </div>
                     </aside>
                 </>
             )}
 
-            <nav className="cms-bottom-nav" aria-label="Primary" data-count={tabItems.length + (hasMore ? 1 : 0)}>
+            <nav className="cms-bottom-nav" aria-label={tr('common:WorkspaceSidebar.primary')} data-count={tabItems.length + (hasMore ? 1 : 0)}>
                 {tabItems.map(({ name, icon: Icon, path }) => (
                     <button
                         key={path}
@@ -293,7 +297,7 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                         onClick={() => navigate(path)}
                     >
                         <span className="cms-bottom-icon" aria-hidden="true"><Icon size={20} /></span>
-                        <span className="cms-bottom-label">{SHORT_LABELS[name] ?? name}</span>
+                        <span className="cms-bottom-label">{SHORT_LABELS[name] ?? navLabel(name)}</span>
                     </button>
                 ))}
                 {hasMore && (
@@ -307,7 +311,7 @@ const WorkspaceSidebar = ({ items, primary = [] }) => {
                         aria-expanded={drawerOpen}
                     >
                         <span className="cms-bottom-icon" aria-hidden="true"><FiMoreHorizontal size={20} /></span>
-                        <span className="cms-bottom-label">More</span>
+                        <span className="cms-bottom-label">{tr('common:WorkspaceSidebar.more')}</span>
                     </button>
                 )}
             </nav>

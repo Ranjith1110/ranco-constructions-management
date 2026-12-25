@@ -1,0 +1,15 @@
+{
+  "VendorBidInvitationsCom": {
+    "cementAndSteelSupply": "Cement and steel supply",
+    "brickAndAggregateSupply": "Brick and aggregate supply",
+    "equipmentRental": "Equipment rental",
+    "bidInvitations": "Bid Invitations",
+    "bidInvitations2": "Bid invitations",
+    "searchBidInvitations": "Search bid invitations",
+    "searchInvitations": "Search invitations…",
+    "open": "Open",
+    "closed": "Closed",
+    "invitation": "Invitation",
+    "noInvitationsMatchYourFilters": "No invitations match your filters."
+  }
+}

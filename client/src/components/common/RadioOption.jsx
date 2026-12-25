@@ -1,3 +1,4 @@
+import { tv } from '../../i18n/values';
 const RadioOption = ({ name, label, value, selectedValue, onChange }) => {
     const isSelected = selectedValue === value;
     return (
@@ -22,7 +23,7 @@ const RadioOption = ({ name, label, value, selectedValue, onChange }) => {
             >
                 {isSelected && <span className="h-2 w-2 rounded-full bg-(--cms-accent)" />}
             </span>
-            {label}
+            {tv(label)}
         </label>
     );
 };

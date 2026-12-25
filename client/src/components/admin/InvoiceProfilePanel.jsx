@@ -5,6 +5,7 @@ import { messageOf } from '../common/projects/projectHooks';
 import { FormError } from '../common/projects/projectUi';
 import { companyApi } from './company/companyApi';
 import { useUnsavedWarning } from './company/locationHooks';
+import { tr, useLanguage } from '../../i18n';
 
 // The company identity and contact fields live in "Company details"; this panel keeps only the financial and invoice fields,
 // so no value is stored or edited twice.
@@ -13,6 +14,7 @@ const toForm = (company) => Object.fromEntries(FIELDS.map(([key]) => [key, compa
 
 /** Financial and invoice profile: GSTIN, signatory, payment instructions and footer notes. Invoices already issued keep the details they were issued with. */
 const InvoiceProfilePanel = ({ company, canEdit, onSaved }) => {
+    useLanguage();
     const [base, setBase] = useState(company);
     const [values, setValues] = useState(() => toForm(company));
     const [busy, setBusy] = useState(false);
@@ -40,21 +42,21 @@ const InvoiceProfilePanel = ({ company, canEdit, onSaved }) => {
     return (
         <form className="cms-panel flex flex-col gap-4 p-4" onSubmit={save} noValidate aria-labelledby="financial-profile-title">
             <div>
-                <h2 id="financial-profile-title" className="text-[16px] font-bold text-(--cms-ink)">Financial profile</h2>
-                <p className="mt-1 text-xs font-medium text-(--cms-muted)">Tax and payment details printed on invoices. Legal name, address and contact come from Company details.</p>
+                <h2 id="financial-profile-title" className="text-[16px] font-bold text-(--cms-ink)">{tr('common:InvoiceProfilePanel.financialProfile')}</h2>
+                <p className="mt-1 text-xs font-medium text-(--cms-muted)">{tr('common:InvoiceProfilePanel.taxAndPaymentDetailsPrinted')}</p>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {FIELDS.map(([key, label, span]) => <div key={key} className={span}><Input label={label} value={values[key]} disabled={!canEdit} onChange={(e) => { setValues({ ...values, [key]: e.target.value }); setSaved(false); }} /></div>)}
             </div>
-            <p className="text-xs text-(--cms-muted)">The GSTIN format is checked but it is not verified with the GST portal. A GST invoice cannot be issued without a GSTIN. Invoices already issued keep the details they were issued with.</p>
+            <p className="text-xs text-(--cms-muted)">{tr('common:InvoiceProfilePanel.theGstinFormatIsChecked')}</p>
             <FormError message={error} />
-            {stale && <div><Button text="Load the latest values" variant="secondary" onClick={() => { setBase(company); setValues(toForm(company)); setError(''); setStale(false); }} /></div>}
-            {saved && <p role="status" className="text-[13px] font-medium text-(--cms-success)">Financial profile saved.</p>}
+            {stale && <div><Button text={tr('common:InvoiceProfilePanel.loadTheLatestValues')} variant="secondary" onClick={() => { setBase(company); setValues(toForm(company)); setError(''); setStale(false); }} /></div>}
+            {saved && <p role="status" className="text-[13px] font-medium text-(--cms-success)">{tr('common:InvoiceProfilePanel.financialProfileSaved')}</p>}
             {canEdit && (
                 <div className="flex flex-wrap items-center gap-3">
-                    <Button text={busy ? 'Saving…' : 'Save financial profile'} variant="primary" type="submit" disabled={busy || !dirty} />
-                    {dirty && <Button text="Discard changes" variant="secondary" onClick={() => { setValues(toForm(base)); setError(''); }} disabled={busy} />}
-                    {dirty && <span className="text-xs font-medium text-(--cms-warning)">Unsaved changes</span>}
+                    <Button text={busy ? tr('common:shared.saving') : tr('common:InvoiceProfilePanel.saveFinancialProfile')} variant="primary" type="submit" disabled={busy || !dirty} />
+                    {dirty && <Button text={tr('common:shared.discardChanges')} variant="secondary" onClick={() => { setValues(toForm(base)); setError(''); }} disabled={busy} />}
+                    {dirty && <span className="text-xs font-medium text-(--cms-warning)">{tr('common:shared.unsavedChanges')}</span>}
                 </div>
             )}
         </form>

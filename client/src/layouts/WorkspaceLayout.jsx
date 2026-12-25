@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { WorkspaceShellContext } from '../components/common/workspaceShellContext';
+import { tr, useLanguage } from '../i18n';
 
 // Pages that should keep a readable measure instead of stretching with the workspace.
 const FORM_PAGE = /\/(?:(?:clients|leads|projects|users)\/(?:add|[^/]+\/edit)|vendors\/(?:add|products\/add)|finance\/(?:add-(?:income|expense)|(?:income|expense)\/add))\/?$/;
@@ -13,6 +14,7 @@ const widthVariant = (pathname) => {
 };
 
 const WorkspaceLayout = ({ sidebar, navbar, blocked }) => {
+    useLanguage();
     const { pathname } = useLocation();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const openDrawer = useCallback(() => setDrawerOpen(true), []);
@@ -26,8 +28,8 @@ const WorkspaceLayout = ({ sidebar, navbar, blocked }) => {
     return (
         <WorkspaceShellContext.Provider value={shell}>
             <div className="cms-shell" data-sheet-open={drawerOpen || undefined}>
-                <a href="#workspace-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-(--cms-surface) focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg">
-                    Skip to content
+                <a href="#workspace-main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-(--cms-surface) focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg">
+                    {tr('common:WorkspaceLayout.skipToContent')}
                 </a>
                 {sidebar}
                 <div className="cms-workspace">

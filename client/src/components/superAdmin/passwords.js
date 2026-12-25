@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const DIGITS = '23456789';
 
@@ -12,7 +13,7 @@ const pick = (alphabet) => {
 export const temporaryPassword = () => `${Array.from({ length: 11 }, () => pick(LETTERS)).join('')}${pick(DIGITS)}${pick(DIGITS)}-${pick(DIGITS)}${pick(LETTERS)}`;
 
 export const passwordIssue = (value) => {
-    if (value.length < 10) return 'Use at least 10 characters';
-    if (!/[A-Za-z]/.test(value) || !/[0-9]/.test(value)) return 'Include a letter and a number';
+    if (value.length < 10) return tr('common:shared.useAtLeast10Characters');
+    if (!/[A-Za-z]/.test(value) || !/[0-9]/.test(value)) return tr('superAdmin:passwords.includeALetterAndA');
     return '';
 };

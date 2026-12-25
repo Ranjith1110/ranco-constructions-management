@@ -1,10 +1,11 @@
+import { tr } from '../../../i18n';
 export { INR, cap, today } from '../procurement/procurementFormat';
 export const STATUS_TONE = { draft: 'neutral', submitted: 'info', sent_to_client: 'indigo', approved: 'success', revision_requested: 'warning', rejected: 'danger', converted: 'purple', cancelled: 'neutral', proposed: 'warning' };
 export const statusTone = (s) => STATUS_TONE[s] ?? 'neutral';
 export const STATUS_OPTIONS = ['draft', 'submitted', 'sent_to_client', 'approved', 'revision_requested', 'rejected', 'converted', 'cancelled'].map((s) => ({ value: s, label: s.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) }));
-export const ACTION_LABELS = { submit: 'Submit for review', send: 'Mark sent to client', approve: 'Approve', request_revision: 'Request revision', reject: 'Reject', reopen: 'Reopen as draft', cancel: 'Cancel estimate' };
+export const ACTION_LABELS = { get submit() { return tr('common:shared.submitForReview'); }, get send() { return tr('estimates:estimateFormat.markSentToClient'); }, get approve() { return tr('common:shared.approve'); }, get request_revision() { return tr('estimates:estimateFormat.requestRevision'); }, get reject() { return tr('common:shared.reject'); }, get reopen() { return tr('estimates:estimateFormat.reopenAsDraft'); }, get cancel() { return tr('estimates:estimateFormat.cancelEstimate'); } };
 export const NEEDS_NOTE = new Set(['request_revision', 'reject', 'cancel']);
-export const UNIT_LABEL = { Sqft: 'Sq.ft', Sqm: 'Sq.m', Rft: 'R.ft', Rmt: 'Metre', Cft: 'Cu.ft', Cum: 'Cu.m', Ton: 'MT', Ltr: 'Litre', LS: 'Lump sum' };
+export const UNIT_LABEL = { get Sqft() { return tr('estimates:estimateFormat.sqFt'); }, get Sqm() { return tr('estimates:estimateFormat.sqM'); }, get Rft() { return tr('estimates:estimateFormat.rFt'); }, get Rmt() { return tr('estimates:estimateFormat.metre'); }, get Cft() { return tr('estimates:estimateFormat.cuFt'); }, get Cum() { return tr('estimates:estimateFormat.cuM'); }, Ton: 'MT', get Ltr() { return tr('estimates:estimateFormat.litre'); }, get LS() { return tr('estimates:estimateFormat.lumpSum'); } };
 export const unitLabel = (u) => UNIT_LABEL[u] ?? u;
-export const WORK_TYPES = [{ value: 'supply', label: 'Material supply' }, { value: 'install', label: 'Installation / labour' }, { value: 'supply_install', label: 'Supply & install (all-inclusive)' }, { value: 'service', label: 'Service' }];
+export const WORK_TYPES = [{ value: 'supply', get label() { return tr('estimates:estimateFormat.materialSupply'); } }, { value: 'install', get label() { return tr('estimates:estimateFormat.installationLabour'); } }, { value: 'supply_install', get label() { return tr('estimates:estimateFormat.supplyInstallAllInclusive'); } }, { value: 'service', get label() { return tr('estimates:estimateFormat.service'); } }];
 export const workTypeLabel = (w) => WORK_TYPES.find((x) => x.value === w)?.label ?? null;

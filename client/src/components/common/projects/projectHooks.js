@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { tr } from '../../../i18n';
 
 /** Loads an authorised file as a blob and exposes an object URL (photos are behind the session cookie). */
 export function useBlobUrl(load, deps) {
@@ -25,7 +26,7 @@ export function useBlobUrl(load, deps) {
 }
 
 /** Common request-error text for toasts and dialogs. */
-export const messageOf = (error) => (error?.status === 409 && error.code === 'STALE_VERSION' ? 'This was changed by someone else. Reload and try again.' : (error?.message ?? 'Something went wrong. Please try again.'));
+export const messageOf = (error) => (error?.status === 409 && error.code === 'STALE_VERSION' ? tr('common:more.t1f24dae2') : (error?.message ?? tr('projects:projectHooks.somethingWentWrongPleaseTry')));
 
 /** Object URL for a local File (photo preview). Created and revoked inside the effect so React StrictMode's mount-cleanup-mount cycle never leaves a revoked URL on screen. */
 export function useObjectUrl(file) {

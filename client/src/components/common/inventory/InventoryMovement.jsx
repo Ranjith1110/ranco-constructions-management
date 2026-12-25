@@ -6,11 +6,13 @@ import { useResource, useSubmit } from '../projects/projectHooks';
 import { inventoryApi } from './inventoryApi';
 import { opts, qtyText, today } from './inventoryFormat';
 import { Input, Select, Skeleton, TextArea } from './inventoryUi';
+import { tr, useLanguage } from '../../../i18n';
 
 const blank = () => ({ material_id: '', qty: '' });
 
 // Issue (consumption, creates project cost) and Transfer (relocation only) are separate actions.
 const InventoryMovement = ({ notify, onChanged, isAdmin }) => {
+    useLanguage();
     const [mode, setMode] = useState('issue');
     const [v, setV] = useState({ location_id: '', project_id: '', phase_id: '', boq_scope_id: '', to_kind: 'project', to_location_id: '', to_project_id: '', issue_date: today(), reference: '', notes: '' });
     const [lines, setLines] = useState([blank()]);
@@ -34,72 +36,72 @@ const InventoryMovement = ({ notify, onChanged, isAdmin }) => {
     const submit = () => run(async () => {
         if (mode === 'issue') {
             const r = await inventoryApi.createIssue({ location_id: v.location_id, project_id: issueProject, phase_id: v.phase_id || undefined, boq_scope_id: v.boq_scope_id || undefined, issue_date: v.issue_date, notes: v.notes, items }, key);
-            notify(r.issue.status === 'posted' ? `Issue ${r.issue.issue_no} posted` : `Issue ${r.issue.issue_no} sent for approval`);
+            notify(r.issue.status === 'posted' ? tr('inventory:InventoryMovement.issuePosted', { issue_no: r.issue.issue_no }) : tr('inventory:InventoryMovement.issueSentForApproval', { issue_no: r.issue.issue_no }));
         } else {
             const r = await inventoryApi.createTransfer({
                 from_location_id: v.location_id, transfer_date: v.issue_date, reference: v.reference, notes: v.notes, items,
                 ...(v.to_kind === 'project' ? { to_project_id: v.to_project_id } : { to_location_id: v.to_location_id }),
             }, key);
-            notify(r.transfer.status === 'awaiting_approval' ? `Transfer ${r.transfer.transfer_no} sent for approval` : `Transfer ${r.transfer.transfer_no} approved`);
+            notify(r.transfer.status === 'awaiting_approval' ? tr('inventory:InventoryMovement.transferSentForApproval', { transfer_no: r.transfer.transfer_no }) : tr('inventory:InventoryMovement.transferApproved', { transfer_no: r.transfer.transfer_no }));
         }
         setLines([blank()]); setKey(newRequestKey()); setV((c) => ({ ...c, notes: '', reference: '' })); stock.reload(); onChanged();
     });
     const ready = v.location_id && items.length > 0 && (mode === 'issue' ? issueProject : (v.to_kind === 'project' ? v.to_project_id : v.to_location_id));
 
     return (
-        <section className="cms-panel flex min-w-0 flex-col gap-3 p-4" aria-label="Movement form">
+        <section className="cms-panel flex min-w-0 flex-col gap-3 p-4" aria-label={tr('inventory:InventoryMovement.movementForm')}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex gap-2" role="group" aria-label="Movement type">
-                    <button type="button" className="cms-tab shrink-0 border-b-2 border-transparent" aria-pressed={mode === 'issue'} onClick={() => { setMode('issue'); setError(''); }}>Issue to project (consumption)</button>
-                    <button type="button" className="cms-tab shrink-0 border-b-2 border-transparent" aria-pressed={mode === 'transfer'} onClick={() => { setMode('transfer'); setError(''); }}>Transfer (relocation)</button>
+                <div className="flex gap-2" role="group" aria-label={tr('inventory:InventoryMovement.movementType')}>
+                    <button type="button" className="cms-tab shrink-0 border-b-2 border-transparent" aria-pressed={mode === 'issue'} onClick={() => { setMode('issue'); setError(''); }}>{tr('inventory:InventoryMovement.issueToProjectConsumption')}</button>
+                    <button type="button" className="cms-tab shrink-0 border-b-2 border-transparent" aria-pressed={mode === 'transfer'} onClick={() => { setMode('transfer'); setError(''); }}>{tr('inventory:InventoryMovement.transferRelocation')}</button>
                 </div>
             </div>
             <p className="text-[13px] text-(--cms-muted)">
-                {mode === 'issue' ? 'An issue consumes stock and records a material cost against the project. It is not a cash payment.' : 'A transfer only moves stock between locations. It creates no project cost and no cash entry.'}
-                {' '}{isAdmin ? 'Your requests are applied immediately.' : 'Your request goes to the administrator for approval; the stock is reserved meanwhile.'}
+                {mode === 'issue' ? tr('inventory:InventoryMovement.anIssueConsumesStockAnd') : tr('inventory:InventoryMovement.aTransferOnlyMovesStock')}
+                {' '}{isAdmin ? tr('inventory:InventoryMovement.yourRequestsAreAppliedImmediately') : tr('inventory:InventoryMovement.yourRequestGoesToThe')}
             </p>
             {(locations.error || projects.error || materials.error) && <ErrorNotice message={locations.error || projects.error || materials.error} onRetry={() => { locations.reload(); projects.reload(); materials.reload(); }} />}
             {locations.loading ? <Skeleton /> : (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <Select label={mode === 'issue' ? 'Issue from' : 'Transfer from'} value={v.location_id} onChange={(x) => { set({ location_id: x }); setLines([blank()]); }} options={opts(locs)} placeholder="Select location" />
+                    <Select label={mode === 'issue' ? tr('inventory:InventoryMovement.issueFrom') : tr('inventory:InventoryMovement.transferFrom')} value={v.location_id} onChange={(x) => { set({ location_id: x }); setLines([blank()]); }} options={opts(locs)} placeholder={tr('inventory:InventoryMovement.selectLocation')} />
                     {mode === 'issue' ? (
                         <>
-                            {sourceLoc?.kind === 'site_store' ? <Input label="Project" value={sourceLoc.project_name} disabled onChange={() => {}} /> : <Select label="Project" value={v.project_id} onChange={(x) => set({ project_id: x, phase_id: '', boq_scope_id: '' })} options={opts(projects.data?.projects)} placeholder="Select project" />}
-                            <Select label="Phase (optional)" value={v.phase_id} onChange={(x) => set({ phase_id: x })} options={opts((projects.data?.projects ?? []).find((p) => String(p.id) === issueProject)?.phases)} placeholder="No phase" />
-                            <Select label="BOQ scope (optional)" value={v.boq_scope_id} onChange={(x) => set({ boq_scope_id: x })} options={opts((projects.data?.projects ?? []).find((p) => String(p.id) === issueProject)?.scopes, 'title')} placeholder="No scope" />
+                            {sourceLoc?.kind === 'site_store' ? <Input label={tr('common:shared.project')} value={sourceLoc.project_name} disabled onChange={() => {}} /> : <Select label={tr('common:shared.project')} value={v.project_id} onChange={(x) => set({ project_id: x, phase_id: '', boq_scope_id: '' })} options={opts(projects.data?.projects)} placeholder={tr('inventory:InventoryMovement.selectProject')} />}
+                            <Select label={tr('common:shared.phaseOptional')} value={v.phase_id} onChange={(x) => set({ phase_id: x })} options={opts((projects.data?.projects ?? []).find((p) => String(p.id) === issueProject)?.phases)} placeholder={tr('common:shared.noPhase')} />
+                            <Select label={tr('inventory:InventoryMovement.boqScopeOptional')} value={v.boq_scope_id} onChange={(x) => set({ boq_scope_id: x })} options={opts((projects.data?.projects ?? []).find((p) => String(p.id) === issueProject)?.scopes, 'title')} placeholder={tr('inventory:InventoryMovement.noScope')} />
                         </>
                     ) : (
                         <>
-                            <Select label="Destination type" value={v.to_kind} onChange={(x) => set({ to_kind: x })} options={[{ value: 'project', label: 'Project site store' }, { value: 'location', label: 'Warehouse or existing store' }]} placeholder="Type" />
+                            <Select label={tr('inventory:InventoryMovement.destinationType')} value={v.to_kind} onChange={(x) => set({ to_kind: x })} options={[{ value: 'project', label: tr('inventory:InventoryMovement.projectSiteStore') }, { value: 'location', label: tr('inventory:InventoryMovement.warehouseOrExistingStore') }]} placeholder={tr('common:shared.type')} />
                             {v.to_kind === 'project'
-                                ? <Select label="Destination project" value={v.to_project_id} onChange={(x) => set({ to_project_id: x })} options={opts(projects.data?.projects)} placeholder="Select project" />
-                                : <Select label="Destination" value={v.to_location_id} onChange={(x) => set({ to_location_id: x })} options={opts(locs.filter((l) => String(l.id) !== String(v.location_id)))} placeholder="Select destination" />}
-                            <Input label="Reference (optional)" value={v.reference} onChange={(x) => set({ reference: x })} />
+                                ? <Select label={tr('inventory:InventoryMovement.destinationProject')} value={v.to_project_id} onChange={(x) => set({ to_project_id: x })} options={opts(projects.data?.projects)} placeholder={tr('inventory:InventoryMovement.selectProject')} />
+                                : <Select label={tr('inventory:InventoryMovement.destination')} value={v.to_location_id} onChange={(x) => set({ to_location_id: x })} options={opts(locs.filter((l) => String(l.id) !== String(v.location_id)))} placeholder={tr('inventory:InventoryMovement.selectDestination')} />}
+                            <Input label={tr('inventory:InventoryMovement.referenceOptional')} value={v.reference} onChange={(x) => set({ reference: x })} />
                         </>
                     )}
-                    <Input label="Date" type="date" value={v.issue_date} max={today()} onChange={(x) => set({ issue_date: x })} />
+                    <Input label={tr('common:shared.date')} type="date" value={v.issue_date} max={today()} onChange={(x) => set({ issue_date: x })} />
                 </div>
             )}
-            {project && mode === 'issue' && !project.phases?.length && <p className="text-xs text-(--cms-muted)">This project has no phases, so consumption is recorded against the project only.</p>}
+            {project && mode === 'issue' && !project.phases?.length && <p className="text-xs text-(--cms-muted)">{tr('inventory:InventoryMovement.thisProjectHasNoPhases')}</p>}
             <div className="flex flex-col gap-3">
                 {lines.map((l, i) => {
                     const a = available(l.material_id);
                     return (
                         <div key={i} className="grid gap-3 rounded-lg border border-(--cms-line) p-3 sm:grid-cols-2 lg:grid-cols-4">
-                            <Select label="Material" value={l.material_id} onChange={(x) => setLine(i, { material_id: x })} options={opts(materials.data?.materials, (m) => `${m.code} · ${m.name}`)} className="lg:col-span-2" />
-                            <Input label={`Quantity${a ? ` (${a.unit})` : ''}`} type="number" min="0" step="any" inputMode="decimal" value={l.qty} onChange={(x) => setLine(i, { qty: x })} />
+                            <Select label={tr('common:shared.material')} value={l.material_id} onChange={(x) => setLine(i, { material_id: x })} options={opts(materials.data?.materials, (m) => `${m.code} · ${m.name}`)} className="lg:col-span-2" />
+                            <Input label={`${tr('common:shared.quantity')}${a ? ` (${a.unit})` : ''}`} type="number" min="0" step="any" inputMode="decimal" value={l.qty} onChange={(x) => setLine(i, { qty: x })} />
                             <div className="flex items-end justify-between gap-2 text-xs text-(--cms-muted)">
-                                <span>{v.location_id && l.material_id ? `Available: ${qtyText(a?.available ?? 0)}` : ''}</span>
-                                {lines.length > 1 && <Button text="Remove" variant="secondary" onClick={() => setLines((c) => c.filter((_, n) => n !== i))} />}
+                                <span>{v.location_id && l.material_id ? tr('inventory:InventoryMovement.available', { value: qtyText(a?.available ?? 0) }) : ''}</span>
+                                {lines.length > 1 && <Button text={tr('common:shared.remove')} variant="secondary" onClick={() => setLines((c) => c.filter((_, n) => n !== i))} />}
                             </div>
                         </div>
                     );
                 })}
-                <div><Button text="Add material" variant="secondary" onClick={() => setLines((c) => [...c, blank()])} /></div>
+                <div><Button text={tr('inventory:InventoryMovement.addMaterial')} variant="secondary" onClick={() => setLines((c) => [...c, blank()])} /></div>
             </div>
-            <TextArea label="Notes" value={v.notes} onChange={(x) => set({ notes: x })} />
+            <TextArea label={tr('common:shared.notes')} value={v.notes} onChange={(x) => set({ notes: x })} />
             <FormError message={error} />
-            <div><Button text={busy ? 'Submitting…' : mode === 'issue' ? 'Issue material' : 'Create transfer'} onClick={submit} disabled={busy || !ready} /></div>
+            <div><Button text={busy ? tr('common:shared.submitting') : mode === 'issue' ? tr('inventory:InventoryMovement.issueMaterial') : tr('inventory:InventoryMovement.createTransfer')} onClick={submit} disabled={busy || !ready} /></div>
         </section>
     );
 };

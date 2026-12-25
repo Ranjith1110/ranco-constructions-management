@@ -1,14 +1,15 @@
+import { tr } from '../../../../i18n';
 // Display helpers for Project Finance. The SERVER is authoritative for every amount; the tax preview below only shows
 // the user what to expect and uses the same integer-paise rounding as server/utils/tax.js.
 export const PAYMENT_MODES = ['Cash', 'Bank Transfer', 'UPI', 'Cheque', 'Card', 'Other'];
-export const TYPE_LABEL = { advance: 'Advance Payment', partial: 'Partial Payment', full: 'Full Payment' };
+export const TYPE_LABEL = { get advance() { return tr('projects:financeFormat.advancePayment'); }, get partial() { return tr('projects:financeFormat.partialPayment'); }, get full() { return tr('projects:financeFormat.fullPayment'); } };
 
 export const INVOICE_STATUS = {
-    draft: { label: 'Draft', tone: 'neutral' },
-    unpaid: { label: 'Unpaid', tone: 'warning' },
-    partially_paid: { label: 'Partially Paid', tone: 'info' },
-    paid: { label: 'Paid', tone: 'success' },
-    cancelled: { label: 'Cancelled', tone: 'danger' },
+    draft: { get label() { return tr('common:shared.draft'); }, tone: 'neutral' },
+    unpaid: { get label() { return tr('common:shared.unpaid'); }, tone: 'warning' },
+    partially_paid: { get label() { return tr('projects:financeFormat.partiallyPaid'); }, tone: 'info' },
+    paid: { get label() { return tr('common:shared.paid'); }, tone: 'success' },
+    cancelled: { get label() { return tr('common:shared.cancelled'); }, tone: 'danger' },
 };
 export const statusOf = (invoice) => INVOICE_STATUS[invoice.display_status] ?? INVOICE_STATUS.draft;
 

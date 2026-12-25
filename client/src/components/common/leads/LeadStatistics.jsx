@@ -1,15 +1,18 @@
 import { FiAlertTriangle, FiAward, FiCalendar, FiStar, FiTarget } from 'react-icons/fi';
 import { formatINRCompact } from './leadFormat';
+import { tr, useLanguage } from '../../../i18n';
+import { tv } from '../../../i18n/values';
 
 // The five pipeline KPIs. Every number comes from /leads/statistics (all non-archived leads, independent of the filters).
 const LeadStatistics = ({ statistics }) => {
+    useLanguage();
     const s = statistics;
     const cards = [
-        { label: 'Open leads', value: s ? s.open_count : '—', subtext: s ? `${formatINRCompact(s.open_value)} pipeline` : '', icon: FiTarget, tone: 'neutral' },
-        { label: 'Due today', value: s ? s.due_today : '—', subtext: '', icon: FiCalendar, tone: 'neutral' },
-        { label: 'Overdue', value: s ? s.overdue : '—', subtext: '', icon: FiAlertTriangle, tone: 'negative', hasDot: true },
-        { label: 'New this month', value: s ? s.new_this_month : '—', subtext: '', icon: FiStar, tone: 'neutral' },
-        { label: 'Win rate', value: s ? (s.win_rate === null ? '—' : `${s.win_rate}%`) : '—', subtext: s ? (s.win_rate === null ? 'No closed leads yet' : `${formatINRCompact(s.won_value)} won`) : '', icon: FiAward, tone: 'positive', hasDot: true },
+        { label: tr('leads:LeadStatistics.openLeads'), value: s ? s.open_count : '—', subtext: s ? `${formatINRCompact(s.open_value)} pipeline` : '', icon: FiTarget, tone: 'neutral' },
+        { label: tr('leads:LeadStatistics.dueToday'), value: s ? s.due_today : '—', subtext: '', icon: FiCalendar, tone: 'neutral' },
+        { label: tr('common:shared.overdue'), value: s ? s.overdue : '—', subtext: '', icon: FiAlertTriangle, tone: 'negative', hasDot: true },
+        { label: tr('leads:LeadStatistics.newThisMonth'), value: s ? s.new_this_month : '—', subtext: '', icon: FiStar, tone: 'neutral' },
+        { label: tr('leads:LeadStatistics.winRate'), value: s ? (s.win_rate === null ? '—' : `${s.win_rate}%`) : '—', subtext: s ? (s.win_rate === null ? tr('common:more.tc5ca2d93') : `${formatINRCompact(s.won_value)} won`) : '', icon: FiAward, tone: 'positive', hasDot: true },
     ];
 
     return (
@@ -23,7 +26,7 @@ const LeadStatistics = ({ statistics }) => {
                         <div className="flex items-start justify-between">
                             <p className="flex items-center gap-1.5 text-xs font-semibold text-(--cms-muted)">
                                 {kpi.hasDot && <span className={`h-1.5 w-1.5 rounded-full ${positive ? 'bg-emerald-500' : 'bg-rose-500'}`} />}
-                                <span className={negative ? 'text-(--cms-danger)' : positive ? 'text-(--cms-success)' : ''}>{kpi.label}</span>
+                                <span className={negative ? 'text-(--cms-danger)' : positive ? 'text-(--cms-success)' : ''}>{tv(kpi.label)}</span>
                             </p>
                             <div className={`flex h-8 w-8 items-center justify-center rounded-lg bg-(--cms-subtle) text-(--cms-muted) ${positive ? 'bg-(--cms-success-bg) text-emerald-500' : ''} ${negative ? 'bg-(--cms-danger-bg) text-(--cms-danger)' : ''}`}>
                                 <Icon size={16} />

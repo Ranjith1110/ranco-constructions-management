@@ -8,8 +8,10 @@ import { PROJECT_STATUSES } from './projectConstants';
 import { toFormValues, validateProject } from './projectFormModel';
 import { textareaClasses } from './projectStyles';
 import { SelectField } from './projectUi';
+import { tr, useLanguage } from '../../../i18n';
 
 const ProjectForm = ({ initial, options, submitText, busy, error, onSubmit, onCancel }) => {
+    useLanguage();
     const navigate = useNavigate();
     const rolePath = useRolePath();
     const { capabilities } = useRole();
@@ -21,16 +23,16 @@ const ProjectForm = ({ initial, options, submitText, busy, error, onSubmit, onCa
     const detect = () => {
         setGeoMessage('');
         if (!navigator.geolocation) {
-            setGeoMessage('This browser cannot detect your location. Type the location instead.');
+            setGeoMessage(tr('projects:ProjectForm.thisBrowserCannotDetectYour'));
             return;
         }
         setGeoMessage('Detecting…');
         navigator.geolocation.getCurrentPosition(
             ({ coords }) => {
                 set({ latitude: Math.round(coords.latitude * 1e6) / 1e6, longitude: Math.round(coords.longitude * 1e6) / 1e6 });
-                setGeoMessage('Location detected.');
+                setGeoMessage(tr('projects:ProjectForm.locationDetected'));
             },
-            () => setGeoMessage('Could not detect your location. Allow location access or type the location instead.'),
+            () => setGeoMessage(tr('projects:ProjectForm.couldNotDetectYourLocation')),
             { enableHighAccuracy: false, timeout: 10000 },
         );
     };
@@ -51,29 +53,29 @@ const ProjectForm = ({ initial, options, submitText, busy, error, onSubmit, onCa
     return (
         <form onSubmit={submit} noValidate className="cms-form-panel cms-panel flex flex-col gap-4 p-4 sm:p-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Input label="Project name" required name="name" placeholder="e.g. Villa Construction" value={values.name} maxLength={200} onChange={(e) => set({ name: e.target.value })} error={errors.name} />
+                <Input label={tr('common:shared.projectName')} required name="name" placeholder={tr('projects:ProjectForm.eGVillaConstruction')} value={values.name} maxLength={200} onChange={(e) => set({ name: e.target.value })} error={errors.name} />
                 <div className="flex flex-col gap-1.5">
-                    <SelectField label="Client" required name="client_id" value={values.client_id} onChange={(client_id) => set({ client_id })} options={clients} placeholder="Select client" error={errors.client_id} />
+                    <SelectField label={tr('common:shared.client')} required name="client_id" value={values.client_id} onChange={(client_id) => set({ client_id })} options={clients} placeholder={tr('projects:ProjectForm.selectClient')} error={errors.client_id} />
                     {clients.length === 0 && (
                         <p className="text-[12.5px] font-medium text-(--cms-muted)" role="status">
-                            No clients available. Add a client before creating a project.
-                            {capabilities.addClient && <button type="button" onClick={() => navigate(rolePath('/clients/add'))} className="ms-2 font-semibold text-(--cms-accent-text) underline">Add client</button>}
+                            {tr('projects:ProjectForm.noClientsAvailableAddA')}
+                            {capabilities.addClient && <button type="button" onClick={() => navigate(rolePath('/clients/add'))} className="ms-2 font-semibold text-(--cms-accent-text) underline">{tr('projects:ProjectForm.addClient')}</button>}
                         </p>
                     )}
                 </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <SelectField label="Site Engineer" name="site_engineer_id" value={values.site_engineer_id} onChange={(site_engineer_id) => set({ site_engineer_id })} options={engineers} placeholder="Unassigned" />
+                <SelectField label={tr('common:shared.siteEngineer')} name="site_engineer_id" value={values.site_engineer_id} onChange={(site_engineer_id) => set({ site_engineer_id })} options={engineers} placeholder={tr('common:shared.unassigned')} />
                 <div className="flex flex-col gap-1.5">
                     <div className="flex items-end gap-2">
-                        <Input className="min-w-0 flex-1" label="Location" name="location" placeholder="Site address or area" value={values.location} maxLength={255} onChange={(e) => set({ location: e.target.value })} />
-                        <Button text="Detect" variant="secondary" icon={FiCrosshair} onClick={detect} />
+                        <Input className="min-w-0 flex-1" label={tr('common:shared.location')} name="location" placeholder={tr('projects:ProjectForm.siteAddressOrArea')} value={values.location} maxLength={255} onChange={(e) => set({ location: e.target.value })} />
+                        <Button text={tr('projects:ProjectForm.detect')} variant="secondary" icon={FiCrosshair} onClick={detect} />
                     </div>
                     {(hasCoords || geoMessage) && (
                         <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-(--cms-muted)" role="status">
-                            {hasCoords && <span>Coordinates: {values.latitude}, {values.longitude}</span>}
-                            {hasCoords && <button type="button" onClick={() => set({ latitude: '', longitude: '' })} className="inline-flex items-center gap-1 font-semibold text-(--cms-accent-text)"><FiX size={12} /> Clear</button>}
+                            {hasCoords && <span>{tr('projects:ProjectForm.coordinates', { latitude: values.latitude, longitude: values.longitude })}</span>}
+                            {hasCoords && <button type="button" onClick={() => set({ latitude: '', longitude: '' })} className="inline-flex items-center gap-1 font-semibold text-(--cms-accent-text)"><FiX size={12} /> {tr('projects:ProjectForm.clear')}</button>}
                             {geoMessage && <span>{geoMessage}</span>}
                         </p>
                     )}
@@ -81,25 +83,25 @@ const ProjectForm = ({ initial, options, submitText, busy, error, onSubmit, onCa
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <Input label="Budget (₹)" name="budget" type="number" min="0" step="0.01" inputMode="decimal" placeholder="0" value={values.budget} onChange={(e) => set({ budget: e.target.value })} error={errors.budget} />
-                <Input label="Planned start" name="planned_start" type="date" value={values.planned_start} onChange={(e) => set({ planned_start: e.target.value })} />
-                <Input label="Planned end" name="planned_end" type="date" value={values.planned_end} min={values.planned_start || undefined} onChange={(e) => set({ planned_end: e.target.value })} error={errors.planned_end} />
+                <Input label={tr('projects:ProjectForm.budget')} name="budget" type="number" min="0" step="0.01" inputMode="decimal" placeholder="0" value={values.budget} onChange={(e) => set({ budget: e.target.value })} error={errors.budget} />
+                <Input label={tr('common:shared.plannedStart')} name="planned_start" type="date" value={values.planned_start} onChange={(e) => set({ planned_start: e.target.value })} />
+                <Input label={tr('common:shared.plannedEnd')} name="planned_end" type="date" value={values.planned_end} min={values.planned_start || undefined} onChange={(e) => set({ planned_end: e.target.value })} error={errors.planned_end} />
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <SelectField label="Status" name="status" value={values.status} onChange={(status) => set({ status })} options={PROJECT_STATUSES.map((s) => ({ value: s, label: s }))} />
+                <SelectField label={tr('common:shared.status')} name="status" value={values.status} onChange={(status) => set({ status })} options={PROJECT_STATUSES.map((s) => ({ value: s, label: s }))} />
             </div>
 
             <label className="flex flex-col gap-1.5 text-xs font-semibold text-(--cms-ink-2)">
-                Description
+                {tr('common:shared.description')}
                 <textarea name="description" rows="3" maxLength={5000} value={values.description} onChange={(e) => set({ description: e.target.value })} className={`${textareaClasses} font-normal`} />
             </label>
 
             {error && <p role="alert" className="text-[13px] font-medium text-(--cms-danger)">{error}</p>}
 
             <div className="flex flex-col-reverse justify-end gap-3 border-t border-(--cms-line) pt-4 sm:flex-row">
-                <Button text="Cancel" variant="secondary" onClick={onCancel} disabled={busy} />
-                <Button text={busy ? 'Saving…' : submitText} variant="primary" type="submit" disabled={busy} />
+                <Button text={tr('common:shared.cancel')} variant="secondary" onClick={onCancel} disabled={busy} />
+                <Button text={busy ? tr('common:shared.saving') : submitText} variant="primary" type="submit" disabled={busy} />
             </div>
         </form>
     );

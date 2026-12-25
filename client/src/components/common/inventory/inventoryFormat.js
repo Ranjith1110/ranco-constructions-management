@@ -1,4 +1,5 @@
 import { formatINR } from '../projects/projectFormat';
+import { tr } from '../../../i18n';
 
 export const qtyText = (n) => (n === null || n === undefined ? '—' : Number(Number(n).toFixed(3)).toLocaleString('en-IN'));
 export const money = (n) => (n === null || n === undefined ? '—' : formatINR(n));
@@ -10,4 +11,4 @@ export const statusLabel = (s) => (s ? s.replaceAll('_', ' ').replace(/^./, (c) 
 export const fieldClass = 'cms-field-control h-10 w-full text-[13px]';
 export const today = () => new Date().toLocaleDateString('en-CA');
 export const opts = (rows = [], label = 'name', value = 'id') => rows.map((r) => ({ value: r[value], label: typeof label === 'function' ? label(r) : r[label] }));
-export const EXPORT_NAMES = { stock: 'Stock', valuation: 'Stock valuation', receipts: 'Goods receipts', issues: 'Issue log', transfers: 'Transfers', approvals: 'Approvals', consumption: 'Material consumption' };
+export const EXPORT_NAMES = { get stock() { return tr('inventory:inventoryFormat.stock'); }, get valuation() { return tr('inventory:inventoryFormat.stockValuation'); }, get receipts() { return tr('inventory:inventoryFormat.goodsReceipts'); }, get issues() { return tr('inventory:inventoryFormat.issueLog'); }, get transfers() { return tr('inventory:inventoryFormat.transfers'); }, get approvals() { return tr('inventory:inventoryFormat.approvals'); }, get consumption() { return tr('inventory:inventoryFormat.materialConsumption'); } };

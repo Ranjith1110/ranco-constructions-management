@@ -1,3 +1,4 @@
+import { tv } from '../../../i18n/values';
 import { useUrlSearch } from '../search/useUrlSearch';
 import { useState } from 'react';
 import Button from '../Button';
@@ -8,8 +9,10 @@ import { inventoryApi } from './inventoryApi';
 import { money, opts, qtyText } from './inventoryFormat';
 import { DataTable, Input, Pager, Select, Skeleton, TextArea, Toolbar } from './inventoryUi';
 import InventoryExport from './InventoryExport';
+import { tr, useLanguage } from '../../../i18n';
 
 const AdjustDialog = ({ row, locations, materials, reasons, onClose, onDone }) => {
+    useLanguage();
     const [v, setV] = useState({ location_id: row?.location_id ?? '', material_id: row?.material_id ?? '', mode: 'decrease', qty: '', reason: 'damaged', notes: '', unit_cost: '' });
     const [key] = useState(newRequestKey);
     const set = (patch) => setV((c) => ({ ...c, ...patch }));
@@ -20,21 +23,22 @@ const AdjustDialog = ({ row, locations, materials, reasons, onClose, onDone }) =
         ...(v.mode !== 'decrease' && v.unit_cost !== '' ? { unit_cost: v.unit_cost } : {}),
     }, key));
     return (
-        <Dialog id="adjust-title" title="Adjust stock" onClose={onClose} footer={<><Button text="Cancel" variant="secondary" onClick={onClose} /><Button text={busy ? 'Saving…' : 'Post adjustment'} onClick={submit} disabled={busy || !v.location_id || !v.material_id || v.qty === ''} /></>}>
-            <p className="text-[13px] text-(--cms-muted)">Adjustments change the stock quantity only. They create no cash entry and no project cost, and are recorded in the movement history.</p>
-            <Select label="Location" value={v.location_id} onChange={(x) => set({ location_id: x })} options={opts(locations)} />
-            <Select label="Material" value={v.material_id} onChange={(x) => set({ material_id: x })} options={opts(materials, (m) => `${m.code} · ${m.name}`)} />
-            <Select label="Type" value={v.mode} onChange={(x) => set({ mode: x })} options={[{ value: 'decrease', label: 'Decrease by quantity' }, { value: 'increase', label: 'Increase by quantity' }, { value: 'count', label: 'Set to counted quantity' }]} placeholder="Type" />
-            <Input label={v.mode === 'count' ? 'Counted quantity' : 'Quantity'} type="number" min="0" step="any" inputMode="decimal" value={v.qty} onChange={(x) => set({ qty: x })} />
-            {v.mode !== 'decrease' && <Input label="Unit cost for added stock (optional, defaults to the average cost)" type="number" min="0" step="any" inputMode="decimal" value={v.unit_cost} onChange={(x) => set({ unit_cost: x })} />}
-            <Select label="Reason" value={v.reason} onChange={(x) => set({ reason: x })} options={Object.entries(reasons).map(([value, label]) => ({ value, label }))} placeholder="Reason" />
-            <TextArea label="Notes" value={v.notes} onChange={(x) => set({ notes: x })} />
+        <Dialog id="adjust-title" title={tr('inventory:InventoryStock.adjustStock')} onClose={onClose} footer={<><Button text={tr('common:shared.cancel')} variant="secondary" onClick={onClose} /><Button text={busy ? tr('common:shared.saving') : tr('inventory:InventoryStock.postAdjustment')} onClick={submit} disabled={busy || !v.location_id || !v.material_id || v.qty === ''} /></>}>
+            <p className="text-[13px] text-(--cms-muted)">{tr('inventory:InventoryStock.adjustmentsChangeTheStockQuantity')}</p>
+            <Select label={tr('common:shared.location')} value={v.location_id} onChange={(x) => set({ location_id: x })} options={opts(locations)} />
+            <Select label={tr('common:shared.material')} value={v.material_id} onChange={(x) => set({ material_id: x })} options={opts(materials, (m) => `${m.code} · ${m.name}`)} />
+            <Select label={tr('common:shared.type')} value={v.mode} onChange={(x) => set({ mode: x })} options={[{ value: 'decrease', label: tr('inventory:InventoryStock.decreaseByQuantity') }, { value: 'increase', label: tr('inventory:InventoryStock.increaseByQuantity') }, { value: 'count', label: tr('inventory:InventoryStock.setToCountedQuantity') }]} placeholder={tr('common:shared.type')} />
+            <Input label={v.mode === 'count' ? tr('inventory:InventoryStock.countedQuantity') : tr('common:shared.quantity')} type="number" min="0" step="any" inputMode="decimal" value={v.qty} onChange={(x) => set({ qty: x })} />
+            {v.mode !== 'decrease' && <Input label={tr('inventory:InventoryStock.unitCostForAddedStock')} type="number" min="0" step="any" inputMode="decimal" value={v.unit_cost} onChange={(x) => set({ unit_cost: x })} />}
+            <Select label={tr('common:shared.reason')} value={v.reason} onChange={(x) => set({ reason: x })} options={Object.entries(reasons).map(([value, label]) => ({ value, label }))} placeholder={tr('common:shared.reason')} />
+            <TextArea label={tr('common:shared.notes')} value={v.notes} onChange={(x) => set({ notes: x })} />
             <FormError message={error} />
         </Dialog>
     );
 };
 
 const InventoryStock = ({ isAdmin, notify }) => {
+    useLanguage();
     const [f, setF] = useState(() => ({ search: new URLSearchParams(window.location.search).get('q') ?? '', location_id: '', category_id: '', availability: '' }));
     useUrlSearch((q) => setF((v) => ({ ...v, search: q })));
     const [page, setPage] = useState(1);
@@ -53,41 +57,41 @@ const InventoryStock = ({ isAdmin, notify }) => {
     const reload = () => { stock.reload(); summary.reload(); };
 
     const cols = [
-        { h: 'Material', f: (r) => <div className="min-w-0"><p className="font-semibold text-(--cms-ink)">{r.material}</p><p className="text-xs text-(--cms-muted)">{r.code} · {r.category ?? 'Uncategorised'}</p></div> },
-        { h: 'Location', f: (r) => r.location },
-        { h: 'On hand', right: true, f: (r) => `${qtyText(r.on_hand)} ${r.unit}` },
-        { h: 'Reserved', right: true, f: (r) => qtyText(r.reserved) },
-        { h: 'Available', right: true, f: (r) => <span className={r.low_stock ? 'font-semibold text-(--cms-danger)' : ''}>{qtyText(r.available)}{r.low_stock && ' · Low'}</span> },
-        { h: 'In transit', right: true, f: (r) => qtyText(r.in_transit) },
-        ...(showCost ? [{ h: 'Avg cost', right: true, f: (r) => money(r.avg_cost) }, { h: 'Value', right: true, f: (r) => <>{money(r.stock_value)}{r.cost_review && <> <Badge tone="warning">Cost review</Badge></>}</> }] : []),
-        ...(isAdmin ? [{ h: 'Action', f: (r) => <Button text="Adjust" variant="secondary" onClick={() => setAdjust(r)} /> }] : []),
+        { h: tv('Material'), f: (r) => <div className="min-w-0"><p className="font-semibold text-(--cms-ink)">{r.material}</p><p className="text-xs text-(--cms-muted)">{r.code} · {r.category ?? tr('inventory:InventoryStock.uncategorised')}</p></div> },
+        { h: tv('Location'), f: (r) => r.location },
+        { h: tv('On hand'), right: true, f: (r) => `${qtyText(r.on_hand)} ${r.unit}` },
+        { h: tv('Reserved'), right: true, f: (r) => qtyText(r.reserved) },
+        { h: tv('Available'), right: true, f: (r) => <span className={r.low_stock ? 'font-semibold text-(--cms-danger)' : ''}>{qtyText(r.available)}{r.low_stock && ` · ${tv('Low')}`}</span> },
+        { h: tv('In transit'), right: true, f: (r) => qtyText(r.in_transit) },
+        ...(showCost ? [{ h: tv('Avg cost'), right: true, f: (r) => money(r.avg_cost) }, { h: tv('Value'), right: true, f: (r) => <>{money(r.stock_value)}{r.cost_review && <> <Badge tone="warning">{tr('inventory:InventoryStock.costReview')}</Badge></>}</> }] : []),
+        ...(isAdmin ? [{ h: tv('Action'), f: (r) => <Button text={tr('inventory:InventoryStock.adjust')} variant="secondary" onClick={() => setAdjust(r)} /> }] : []),
     ];
 
     return (
         <div className="flex min-w-0 flex-col gap-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <StatCard label="Stock lines" value={s?.lines ?? '—'} note={s ? `${s.materials} materials` : undefined} />
-                {showCost !== false && <StatCard label="Stock value" value={s?.value === undefined ? '—' : money(s.value)} note="Weighted average cost" />}
-                <StatCard label="In transit" value={s?.in_transit?.transfers ?? '—'} note={s?.in_transit?.value !== undefined ? money(s.in_transit.value) : 'transfers'} />
-                <StatCard label="Low stock" value={s?.low_stock ?? '—'} tone={s?.low_stock ? 'text-(--cms-danger)' : ''} note={s?.cost_review ? `${s.cost_review} need cost review` : undefined} />
+                <StatCard label={tr('inventory:InventoryStock.stockLines')} value={s?.lines ?? '—'} note={s ? tr('common:more.taf5bd49b', { materials: s.materials }) : undefined} />
+                {showCost !== false && <StatCard label={tr('inventory:InventoryStock.stockValue')} value={s?.value === undefined ? '—' : money(s.value)} note={tr('inventory:InventoryStock.weightedAverageCost')} />}
+                <StatCard label={tr('inventory:InventoryStock.inTransit')} value={s?.in_transit?.transfers ?? '—'} note={s?.in_transit?.value !== undefined ? money(s.in_transit.value) : 'transfers'} />
+                <StatCard label={tr('inventory:InventoryStock.lowStock')} value={s?.low_stock ?? '—'} tone={s?.low_stock ? 'text-(--cms-danger)' : ''} note={s?.cost_review ? tr('common:more.t0a7ac566', { cost_review: s.cost_review }) : undefined} />
             </div>
             <Toolbar>
-                <Input label="Search" value={f.search} onChange={(x) => setFilter({ search: x })} placeholder="Code or name" className="min-w-40 flex-1" />
-                <Select label="Location" value={f.location_id} onChange={(x) => setFilter({ location_id: x })} options={opts(locations.data?.locations)} placeholder="All locations" className="min-w-40" />
-                <Select label="Category" value={f.category_id} onChange={(x) => setFilter({ category_id: x })} options={opts(categories.data?.categories)} placeholder="All categories" className="min-w-36" />
-                <Select label="Availability" value={f.availability} onChange={(x) => setFilter({ availability: x })} options={[{ value: 'in_stock', label: 'In stock' }, { value: 'out_of_stock', label: 'Out of stock' }]} placeholder="All" className="min-w-32" />
+                <Input label={tr('common:shared.search')} value={f.search} onChange={(x) => setFilter({ search: x })} placeholder={tr('inventory:InventoryStock.codeOrName')} className="min-w-40 flex-1" />
+                <Select label={tr('common:shared.location')} value={f.location_id} onChange={(x) => setFilter({ location_id: x })} options={opts(locations.data?.locations)} placeholder={tr('inventory:InventoryStock.allLocations')} className="min-w-40" />
+                <Select label={tr('common:shared.category')} value={f.category_id} onChange={(x) => setFilter({ category_id: x })} options={opts(categories.data?.categories)} placeholder={tr('common:shared.allCategories')} className="min-w-36" />
+                <Select label={tr('inventory:InventoryStock.availability')} value={f.availability} onChange={(x) => setFilter({ availability: x })} options={[{ value: 'in_stock', label: tr('inventory:InventoryStock.inStock') }, { value: 'out_of_stock', label: tr('inventory:InventoryStock.outOfStock') }]} placeholder={tr('common:shared.all')} className="min-w-32" />
                 <InventoryExport report="stock" params={params} notify={notify} />
-                {isAdmin && <Button text="Adjust stock" onClick={() => setAdjust({})} />}
+                {isAdmin && <Button text={tr('inventory:InventoryStock.adjustStock')} onClick={() => setAdjust({})} />}
             </Toolbar>
             {stock.error ? <ErrorNotice message={stock.error} onRetry={stock.reload} /> : stock.loading ? <Skeleton /> : (
                 <>
-                    <DataTable rows={stock.data.rows} cols={cols} rowKey={(r) => `${r.material_id}-${r.location_id}`} empty={{ title: 'No stock to show', text: 'Receive goods into a warehouse to create stock. Site stores start empty and fill when a transfer is received.' }} />
+                    <DataTable rows={stock.data.rows} cols={cols} rowKey={(r) => `${r.material_id}-${r.location_id}`} empty={{ title: tr('inventory:InventoryStock.noStockToShow'), text: tr('inventory:InventoryStock.receiveGoodsIntoAWarehouse') }} />
                     <Pager total={stock.data.total} page={page} limit={25} onPage={setPage} />
                 </>
             )}
             {adjust && (
                 <AdjustDialog row={adjust} locations={locations.data?.locations ?? []} materials={materials.data?.materials ?? []} reasons={adjustments.data?.reasons ?? {}}
-                    onClose={() => setAdjust(null)} onDone={() => { setAdjust(null); reload(); notify('Stock adjustment posted'); }} />
+                    onClose={() => setAdjust(null)} onDone={() => { setAdjust(null); reload(); notify(tr('inventory:InventoryStock.stockAdjustmentPosted')); }} />
             )}
         </div>
     );

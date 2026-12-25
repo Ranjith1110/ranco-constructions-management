@@ -1,24 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
+import { tr } from '../../../i18n';
 
 // Browser location is requested only when the person presses "Use my current location" - never on page load - and
 // it is read once (no watching), shown for review and never saved automatically.
 export const ACCURACY_WARN_M = 100;
 
 const MESSAGES = {
-    1: 'Location permission was denied. Allow location access for this site in the browser settings, or type the coordinates yourself.',
-    2: 'The device could not determine its location. Move somewhere with a clearer GPS signal or type the coordinates yourself.',
-    3: 'Finding the location took too long. Try again, ideally outdoors or near a window.',
+    get 1() { return tr('settings:locationHooks.locationPermissionWasDeniedAllow'); },
+    get 2() { return tr('settings:locationHooks.theDeviceCouldNotDetermine'); },
+    get 3() { return tr('settings:locationHooks.findingTheLocationTookToo'); },
 };
 
 export function useCurrentLocation() {
     const [state, setState] = useState({ busy: false, error: '', result: null });
     const locate = useCallback(() => {
-        if (typeof navigator === 'undefined' || !navigator.geolocation) { setState({ busy: false, error: 'This browser does not support location. Type the coordinates yourself.', result: null }); return; }
-        if (typeof window !== 'undefined' && window.isSecureContext === false) { setState({ busy: false, error: 'Browsers only share location on secure (https) pages. Open the app over https or type the coordinates yourself.', result: null }); return; }
+        if (typeof navigator === 'undefined' || !navigator.geolocation) { setState({ busy: false, error: tr('common:more.t70006888'), result: null }); return; }
+        if (typeof window !== 'undefined' && window.isSecureContext === false) { setState({ busy: false, error: tr('common:more.t23625556'), result: null }); return; }
         setState({ busy: true, error: '', result: null });
         navigator.geolocation.getCurrentPosition(
             (position) => setState({ busy: false, error: '', result: { latitude: Number(position.coords.latitude.toFixed(6)), longitude: Number(position.coords.longitude.toFixed(6)), accuracy: Number.isFinite(position.coords.accuracy) ? Math.round(position.coords.accuracy) : null } }),
-            (error) => setState({ busy: false, error: MESSAGES[error.code] ?? 'The location could not be read. Try again.', result: null }),
+            (error) => setState({ busy: false, error: MESSAGES[error.code] ?? tr('settings:locationHooks.theLocationCouldNotBe'), result: null }),
             { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
         );
     }, []);

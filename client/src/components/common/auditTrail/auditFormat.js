@@ -1,9 +1,10 @@
+import { activeLocale } from '../../../i18n/format';
 // Pure helpers for the audit screens (kept free of React so they are easy to test).
 
-const dayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
-const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
-const fullFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Kolkata' });
-const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' });
+const dayFormat = { format: (value) => new Intl.DateTimeFormat(activeLocale('en-GB'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(value) };
+const timeFormat = { format: (value) => new Intl.DateTimeFormat(activeLocale('en-GB'), { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(value) };
+const fullFormat = { format: (value) => new Intl.DateTimeFormat(activeLocale('en-GB'), { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(value) };
+const dayKey = { format: (value) => new Intl.DateTimeFormat(activeLocale('en-CA'), { timeZone: 'Asia/Kolkata' }).format(value) };
 
 export const formatTime = (iso) => timeFormat.format(new Date(iso));
 export const formatFull = (iso) => fullFormat.format(new Date(iso));

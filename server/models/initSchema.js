@@ -1,3 +1,4 @@
+import { languageSchemaSQL } from './languageSchema.js';
 import { auditSchemaSQL } from './auditSchema.js';
 import { procurementSchemaSQL } from './procurementSchema.js';
 import { estimatesSchemaSQL } from './estimatesSchema.js';
@@ -537,6 +538,7 @@ export const initSchema = async () => {
         await client.query(themeSchemaSQL);
         await client.query(companyBrandingSchemaSQL); // after users, company_settings and theme_settings
         await client.query(companyPermissionSchemaSQL); // after companies
+        await client.query(languageSchemaSQL); // after companies
         await seedBuiltinTemplates(client); // idempotent master data: the built-in Setup Library template
         await client.query('COMMIT');
     } catch (error) {

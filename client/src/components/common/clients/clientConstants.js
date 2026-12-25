@@ -1,14 +1,15 @@
+import { tr } from '../../../i18n';
 export const CLIENT_STATUSES = ['Active', 'Inactive'];
 export const CLIENT_TYPES = ['Individual', 'Company', 'Government', 'Other'];
 
-export const ORIGIN_LABELS = { direct: 'Direct', lead_conversion: 'Lead Conversion' };
-export const originLabel = (origin) => ORIGIN_LABELS[origin] ?? 'Not recorded';
+export const ORIGIN_LABELS = { get direct() { return tr('clients:clientConstants.direct'); }, get lead_conversion() { return tr('clients:clientConstants.leadConversion'); } };
+export const originLabel = (origin) => ORIGIN_LABELS[origin] ?? tr('common:shared.notRecorded');
 
 export const ORIGIN_FILTERS = [
-    { value: '', label: 'All sources' },
-    { value: 'direct', label: 'Direct' },
-    { value: 'lead_conversion', label: 'Lead Conversion' },
-    { value: 'unknown', label: 'Not recorded' },
+    { value: '', get label() { return tr('common:shared.allSources'); } },
+    { value: 'direct', get label() { return tr('clients:clientConstants.direct'); } },
+    { value: 'lead_conversion', get label() { return tr('clients:clientConstants.leadConversion'); } },
+    { value: 'unknown', get label() { return tr('common:shared.notRecorded'); } },
 ];
 
 export const clientLocation = (client) => [client.city, client.state].filter(Boolean).join(', ') || client.address || '';
@@ -23,13 +24,13 @@ export const whatsappDigits = (phone) => {
 
 // Customer Pipeline display: the stored lead stage ids are unchanged (server/utils/leadConstants.js); only the labels differ here.
 export const PIPELINE_STAGES = [
-    { id: 'new', label: 'New', tone: 'info' },
-    { id: 'contacted', label: 'Contacted', tone: 'neutral' },
-    { id: 'qualified', label: 'Qualified', tone: 'indigo' },
-    { id: 'site_visit', label: 'Site Visit', tone: 'warning' },
-    { id: 'proposal_sent', label: 'Proposal Sent', tone: 'orange' },
-    { id: 'negotiation', label: 'Negotiations', tone: 'purple' },
-    { id: 'won', label: 'Won · Convert', tone: 'success' },
-    { id: 'lost', label: 'Lost', tone: 'danger' },
+    { id: 'new', get label() { return tr('clients:clientConstants.new'); }, tone: 'info' },
+    { id: 'contacted', get label() { return tr('clients:clientConstants.contacted'); }, tone: 'neutral' },
+    { id: 'qualified', get label() { return tr('clients:clientConstants.qualified'); }, tone: 'indigo' },
+    { id: 'site_visit', get label() { return tr('clients:clientConstants.siteVisit'); }, tone: 'warning' },
+    { id: 'proposal_sent', get label() { return tr('clients:clientConstants.proposalSent'); }, tone: 'orange' },
+    { id: 'negotiation', get label() { return tr('clients:clientConstants.negotiations'); }, tone: 'purple' },
+    { id: 'won', get label() { return tr('common:shared.wonConvert'); }, tone: 'success' },
+    { id: 'lost', get label() { return tr('common:shared.lost'); }, tone: 'danger' },
 ];
 export const pipelineStage = (id) => PIPELINE_STAGES.find((stage) => stage.id === id) ?? { id, label: id, tone: 'neutral' };

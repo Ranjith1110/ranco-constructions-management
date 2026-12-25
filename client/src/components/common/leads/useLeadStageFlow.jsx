@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { leadApi } from './leadApi';
 import { ConvertDialog, LostDialog, ReopenDialog } from './LeadDialogs';
 import { stageLabel } from './leadConstants';
+import { tr } from '../../../i18n';
 
 /**
  * The one client-side path for moving a lead between stages. The overview stage bar, the Kanban board and the list
@@ -19,10 +20,10 @@ export function useLeadStageFlow({ notify, onUpdated }) {
 
     const finish = (lead, target, result, kind) => {
         onUpdated(result.lead);
-        if (kind === 'convert') notify(`${lead.name} converted to a client.`);
-        else if (target === 'lost') notify(`${lead.name} marked as Lost.`);
-        else if (kind === 'reopen') notify(`Lead reopened in ${stageLabel(target)}.`);
-        else notify(`Lead moved to ${stageLabel(target)}.`);
+        if (kind === 'convert') notify(tr('common:more.t30b7651b', { name: lead.name }));
+        else if (target === 'lost') notify(tr('common:more.t39a32c10', { name: lead.name }));
+        else if (kind === 'reopen') notify(tr('leads:useLeadStageFlow.leadReopenedIn', { target: stageLabel(target) }));
+        else notify(tr('leads:useLeadStageFlow.leadMovedTo', { target: stageLabel(target) }));
     };
 
     const save = async (lead, target, kind, extra) => {
@@ -43,11 +44,11 @@ export function useLeadStageFlow({ notify, onUpdated }) {
     const requestStage = async (lead, target, hooks = {}) => {
         if (busyId !== null || lead.stage === target) return;
         if (target === 'won') {
-            if (lead.stage === 'lost') return notify('Move the lost lead back to an active stage before converting it.', 'error');
+            if (lead.stage === 'lost') return notify(tr('leads:useLeadStageFlow.moveTheLostLeadBack'), 'error');
             return setPending({ lead, target, kind: 'convert' });
         }
         if (target === 'lost') {
-            if (lead.stage === 'won') return notify('Reopen the converted lead before marking it Lost.', 'error');
+            if (lead.stage === 'won') return notify(tr('leads:useLeadStageFlow.reopenTheConvertedLeadBefore'), 'error');
             return setPending({ lead, target, kind: 'lost' });
         }
         if (lead.stage === 'won' || lead.stage === 'lost') return setPending({ lead, target, kind: 'reopen' });

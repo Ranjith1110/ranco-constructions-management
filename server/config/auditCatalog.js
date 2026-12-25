@@ -2,6 +2,7 @@
 // labelled. Adding a module = add its events here (or call auditService.record directly with these keys).
 
 export const AUDIT_MODULES = Object.freeze({
+    language: 'Language Management',
     auth: 'Authentication',
     users: 'Users',
     leads: 'Leads',
@@ -23,6 +24,7 @@ export const AUDIT_MODULES = Object.freeze({
 });
 
 export const ENTITY_TYPES = Object.freeze({
+    language_setting: 'Language settings',
     user: 'User', session: 'Sign-in', lead: 'Lead', client: 'Client', client_document: 'Client document', project: 'Project',
     project_phase: 'Project phase', project_progress: 'Progress update', project_document: 'Project document', change_order: 'Change order',
     labour_assignment: 'Labour assignment', labour_worker: 'Worker', labour_category: 'Labour category', labour_payment: 'Labour payment',
